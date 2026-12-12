@@ -14,6 +14,9 @@ function num(s, d) { const m = s.match(/\b(\d{1,3})\b/); return m ? parseInt(m[1
 
 function parseRules(msg) {
   const m = msg.toLowerCase().replace(/[!?.,]/g, ' ').replace(/\s+/g, ' ').trim()
+  if (/^(hi+|hello+|hey+|hlo|helo|namaste|salaam|sup|yo|kya haal|kaise ho|kya hal)\b/.test(m)) return { action: 'chat', reply: 'Hello! Main ' + 'Builder_Bot' + ' hoon. Bolo kya karna hai: build, mine, bring, scan, pvp NAME... ya "help" likho.' }
+  if (/\b(thanks|thank you|shukriya|dhanyavad|thx)\b/.test(m)) return { action: 'chat', reply: 'Koi baat nahi!' }
+  if (/\b(who are you|tum kaun|kaun ho|tera naam|naam kya)\b/.test(m)) return { action: 'chat', reply: 'Main Builder_Bot hoon, tumhara Minecraft helper: mining, building, khana, ladai sab.' }
   if (/\b(stop|ruk|ruko|ruk ja|cancel|band kar|bas)\b/.test(m)) return { action: 'stop' }
   const pv = msg.match(/\b(?:pvp|fight|duel)\s+(?:with\s+)?([A-Za-z0-9_]{3,16})/i)
   if (pv && !/^(me|with|pro|please)$/i.test(pv[1])) return { action: 'pvp', args: { name: pv[1] } }
