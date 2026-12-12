@@ -12,6 +12,7 @@ const RAW_TO_COOKED = { beef: 'cooked_beef', porkchop: 'cooked_porkchop', chicke
 class Cancelled extends Error { constructor() { super('cancelled'); this.cancelled = true } }
 function checkCancel(bot) { if (bot.__cancel) throw new Cancelled() }
 
+const invStr = bot => bot.inventory.items().map(i => i.name + 'x' + i.count).join(',') || 'empty'
 const count = (bot, name) => bot.inventory.items().filter(i => i.name === name).reduce((a, i) => a + i.count, 0)
 const countRe = (bot, re) => bot.inventory.items().filter(i => re.test(i.name)).reduce((a, i) => a + i.count, 0)
 const hasItem = (bot, name) => count(bot, name) > 0
@@ -145,9 +146,11 @@ async function placeItemNearby(bot, itemName) {
 async function ensureTable(bot) {
   let t = nearestTable(bot, 24)
   if (t) return t
+  log('ensureTable inv:', invStr(bot))
   if (!hasItem(bot, 'crafting_table')) {
-    await ensurePlanks(bot, 4)
-    await craftRaw(bot, 'crafting_table', 1, null)
+    const okP = await ensurePlanks(bot, 4)
+    const okC = await craftRaw(bot, 'crafting_table', 1, null)
+    log('table craft: planks', okP, 'crafted', okC, 'inv:', invStr(bot))
   }
   t = await placeItemNearby(bot, 'crafting_table')
   return t || nearestTable(bot, 8)
@@ -346,7 +349,7 @@ async function placeAt(bot, pos, itemName, { dig = true } = {}) {
 }
 
 module.exports = {
-  HOSTILE, FOOD_ANIMALS, RAW_TO_COOKED, Cancelled, checkCancel, count, countRe, hasItem, hasAny,
+  invStr, HOSTILE, FOOD_ANIMALS, RAW_TO_COOKED, Cancelled, checkCancel, count, countRe, hasItem, hasAny,
   setupMovements, goto, gotoNear, findBlocks, explore, pickupDrops, mineUntil, LOGS, logCount, plankCount, getLogs,
   nearestTable, placeItemNearby, ensureTable, ensurePlanks, craft, craftRaw, ensureSticks, foodItems, foodCount, eat,
   equipWeapon, nearestHostile, fight, huntFood, ensureFurnace, smelt, placeAt, REPLACEABLE, goals, Vec3,
