@@ -9,6 +9,9 @@ on:
       minutes:
         description: "Kitne minute chalana hai (max 340)"
         default: "340"
+      version:
+        description: "Minecraft version jis se join karna hai (ViaVersion ke saath)"
+        default: "1.21.11"
       autonomous:
         description: "Bot khud survival khele? (1/0)"
         default: "1"
@@ -28,6 +31,7 @@ jobs:
       MC_HOST: LendiSMP-gCV4.aternos.me
       MC_PORT: "42829"
       MC_USER: Builder_Bot
+      MC_VERSION: ${{ github.event.inputs.version }}
       MC_AUTO: ${{ github.event.inputs.autonomous }}
     steps:
       - uses: actions/checkout@v4
