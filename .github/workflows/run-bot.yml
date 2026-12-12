@@ -1,0 +1,67 @@
+name: Run Minecraft Bot (test run)
+
+# Manual start: Actions tab -> "Run Minecraft Bot" -> Run workflow
+# NOTE: GitHub free runner me ek job max 6 ghante chal sakta hai. Ye sirf TEST ke liye hai,
+# 24x7 hosting ke liye phone (Termux) ya VPS use karo.
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Kitne minute chalana hai (max 340)"
+        default: "340"
+      autonomous:
+        description: "Bot khud survival khele? (1/0)"
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mc-bot
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      MC_HOST: LendiSMP-gCV4.aternos.me
+      MC_PORT: "42829"
+      MC_USER: Builder_Bot
+      MC_AUTO: ${{ github.event.inputs.autonomous }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - name: Run bot + push logs to 'logs' branch every 2 minutes
+        run: |
+          mkdir -p logs
+          git config user.name "mc-bot"
+          git config user.email "mc-bot@users.noreply.github.com"
+          (
+            while true; do
+              sleep 120
+              tmp=$(mktemp -d)
+              tail -n 400 logs/bot.log > "$tmp/latest.log" 2>/dev/null || echo "no log yet" > "$tmp/latest.log"
+              cp "$tmp/latest.log" /tmp/latest.log
+              git checkout --orphan logs-tmp >/dev/null 2>&1 || git checkout logs-tmp >/dev/null 2>&1
+              git rm -rf . >/dev/null 2>&1 || true
+              cp /tmp/latest.log latest.log
+              git add latest.log
+              git commit -m "logs $(date -u +%H:%M:%S)" >/dev/null 2>&1 || true
+              git push -f origin HEAD:logs >/dev/null 2>&1 || true
+              git checkout -f "$GITHUB_SHA" >/dev/null 2>&1 || true
+              git branch -D logs-tmp >/dev/null 2>&1 || true
+              git checkout -f "$GITHUB_SHA" >/dev/null 2>&1 || true
+            done
+          ) &
+          timeout "$(( ${{ github.event.inputs.minutes }} * 60 ))" node index.js || true
+          echo "---- final log tail ----"
+          tail -n 100 logs/bot.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bot-log
+          path: logs/

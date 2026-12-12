@@ -1,0 +1,348 @@
+// Basic skills: movement, mining, crafting, smelting, eating, fighting, placing.
+const { goals, Movements } = require('mineflayer-pathfinder')
+const { Vec3 } = require('vec3')
+const { sleep, withTimeout } = require('./util')
+const log = require('./log')
+
+const HOSTILE = new Set(['zombie', 'skeleton', 'spider', 'cave_spider', 'witch', 'drowned', 'husk', 'stray', 'pillager', 'vindicator', 'slime', 'zombie_villager', 'phantom', 'silverfish', 'blaze', 'ghast'])
+const FOOD_ANIMALS = new Set(['cow', 'pig', 'sheep', 'chicken', 'rabbit'])
+const BAD_FOOD = new Set(['rotten_flesh', 'spider_eye', 'poisonous_potato', 'pufferfish', 'suspicious_stew', 'chorus_fruit', 'golden_apple', 'enchanted_golden_apple', 'golden_carrot'])
+const RAW_TO_COOKED = { beef: 'cooked_beef', porkchop: 'cooked_porkchop', chicken: 'cooked_chicken', mutton: 'cooked_mutton', rabbit: 'cooked_rabbit', cod: 'cooked_cod', salmon: 'cooked_salmon', potato: 'baked_potato' }
+
+class Cancelled extends Error { constructor() { super('cancelled'); this.cancelled = true } }
+function checkCancel(bot) { if (bot.__cancel) throw new Cancelled() }
+
+const count = (bot, name) => bot.inventory.items().filter(i => i.name === name).reduce((a, i) => a + i.count, 0)
+const countRe = (bot, re) => bot.inventory.items().filter(i => re.test(i.name)).reduce((a, i) => a + i.count, 0)
+const hasItem = (bot, name) => count(bot, name) > 0
+const hasAny = (bot, re) => countRe(bot, re) > 0
+
+function setupMovements(bot) {
+  const m = new Movements(bot)
+  m.canDig = true
+  m.allow1by1towers = true
+  m.allowParkour = true
+  m.allowSprinting = true
+  m.maxDropDown = 4
+  // build material ko pathfinder scaffolding me waste na kare: sirf dirt/cobble
+  m.scafoldingBlocks = ['dirt', 'cobblestone', 'netherrack'].map(n => bot.registry.itemsByName[n]).filter(Boolean).map(i => i.id)
+  bot.pathfinder.setMovements(m)
+  bot.__movements = m
+}
+
+async function goto(bot, goal, timeoutMs = 60000) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    checkCancel(bot)
+    while (bot.__state && bot.__state.fighting) { await sleep(300); checkCancel(bot) }
+    try {
+      await withTimeout(bot.pathfinder.goto(goal), timeoutMs, 'goto timeout')
+      return true
+    } catch (e) {
+      if (e.message === 'goto timeout') { bot.pathfinder.stop(); return false }
+      if (/goal was changed|interrupted|stopped/i.test(e.message)) { await sleep(400); continue }
+      if (/No path|noPath|Took too long/i.test(e.message)) return false
+      await sleep(300)
+    }
+  }
+  return false
+}
+
+const gotoNear = (bot, p, r = 2, t) => goto(bot, new goals.GoalNear(p.x, p.y, p.z, r), t)
+
+function blockIds(bot, names) { return names.map(n => bot.registry.blocksByName[n]).filter(Boolean).map(b => b.id) }
+
+function findBlocks(bot, names, maxDistance = 64, n = 16) {
+  const ids = blockIds(bot, names)
+  if (!ids.length) return []
+  return bot.findBlocks({ matching: ids, maxDistance, count: n })
+}
+
+// Random jagah walk karke naye chunks load karo
+async function explore(bot, dist = 40) {
+  const p = bot.entity.position
+  const a = Math.random() * Math.PI * 2
+  const tx = p.x + Math.cos(a) * dist, tz = p.z + Math.sin(a) * dist
+  return goto(bot, new goals.GoalXZ(Math.floor(tx), Math.floor(tz)), 45000)
+}
+
+async function pickupDrops(bot, radius = 8) {
+  for (let i = 0; i < 6; i++) {
+    checkCancel(bot)
+    const drops = Object.values(bot.entities).filter(e => e.name === 'item' && e.position.distanceTo(bot.entity.position) < radius)
+    if (!drops.length) return
+    drops.sort((a, b) => a.position.distanceTo(bot.entity.position) - b.position.distanceTo(bot.entity.position))
+    const d = drops[0]
+    await gotoNear(bot, d.position, 0.5, 8000)
+    await sleep(150)
+  }
+}
+
+// block names ko mine karo jab tak itemCounter() >= target
+async function mineUntil(bot, blockNames, itemCounter, target, { maxMs = 240000, maxDistance = 64 } = {}) {
+  const t0 = Date.now()
+  let fails = 0
+  while (itemCounter() < target && Date.now() - t0 < maxMs) {
+    checkCancel(bot)
+    while (bot.__state && bot.__state.fighting) await sleep(300)
+    const pos = findBlocks(bot, blockNames, maxDistance, 24)
+    if (!pos.length) {
+      if (fails++ > 6) return false
+      await explore(bot, 35)
+      continue
+    }
+    const blocks = pos.map(p => bot.blockAt(p)).filter(Boolean)
+      .sort((a, b) => a.position.distanceTo(bot.entity.position) - b.position.distanceTo(bot.entity.position))
+    const before = itemCounter()
+    try {
+      await withTimeout(bot.collectBlock.collect(blocks[0], { ignoreNoPath: true, count: 1 }), 30000, 'collect timeout')
+    } catch (e) {
+      if (e.cancelled) throw e
+      bot.pathfinder.stop()
+      fails++
+      if (fails > 12) return false
+      await sleep(300)
+    }
+    if (itemCounter() > before) fails = 0
+  }
+  await pickupDrops(bot).catch(() => {})
+  return itemCounter() >= target
+}
+
+const LOGS = ['oak_log', 'birch_log', 'spruce_log', 'jungle_log', 'acacia_log', 'dark_oak_log', 'mangrove_log', 'cherry_log']
+const logCount = bot => countRe(bot, /_log$/)
+const plankCount = bot => countRe(bot, /_planks$/)
+
+async function getLogs(bot, n) { return mineUntil(bot, LOGS, () => logCount(bot), n, { maxMs: 200000 }) }
+
+function nearestTable(bot, dist = 32) {
+  const id = bot.registry.blocksByName.crafting_table.id
+  return bot.findBlock({ matching: id, maxDistance: dist })
+}
+
+async function placeItemNearby(bot, itemName) {
+  const item = bot.inventory.items().find(i => i.name === itemName)
+  if (!item) return null
+  await bot.equip(item, 'hand')
+  const p = bot.entity.position.floored()
+  const spots = []
+  for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) {
+    if (!dx && !dz) continue
+    spots.push(new Vec3(p.x + dx, p.y, p.z + dz))
+  }
+  spots.sort(() => Math.random() - 0.5)
+  for (const s of spots) {
+    const target = bot.blockAt(s), below = bot.blockAt(s.offset(0, -1, 0))
+    if (target && target.name === 'air' && below && below.boundingBox === 'block') {
+      try { await bot.placeBlock(below, new Vec3(0, 1, 0)); await sleep(250); return bot.blockAt(s) } catch (_) {}
+    }
+  }
+  return null
+}
+
+async function ensureTable(bot) {
+  let t = nearestTable(bot, 24)
+  if (t) return t
+  if (!hasItem(bot, 'crafting_table')) {
+    await ensurePlanks(bot, 4)
+    await craftRaw(bot, 'crafting_table', 1, null)
+  }
+  t = await placeItemNearby(bot, 'crafting_table')
+  return t || nearestTable(bot, 8)
+}
+
+// Koi bhi log -> planks
+async function ensurePlanks(bot, n) {
+  let guard = 0
+  while (plankCount(bot) < n && guard++ < 10) {
+    const log = bot.inventory.items().find(i => /_log$/.test(i.name))
+    if (!log) return false
+    await craftRaw(bot, log.name.replace('_log', '_planks'), 1, null)
+  }
+  return plankCount(bot) >= n
+}
+
+async function craftRaw(bot, itemName, times, table) {
+  const item = bot.registry.itemsByName[itemName]
+  if (!item) return false
+  const recipes = bot.recipesFor(item.id, null, 1, table)
+  if (!recipes.length) return false
+  try { await bot.craft(recipes[0], times, table || undefined); return true } catch (e) { log('craft fail', itemName, e.message); return false }
+}
+
+// Generic craft: jarurat ho to table dhundh/laga ke
+async function craft(bot, itemName, wanted = 1) {
+  const item = bot.registry.itemsByName[itemName]
+  if (!item) return false
+  const have0 = count(bot, itemName)
+  let recipes = bot.recipesFor(item.id, null, 1, null)
+  let table = null
+  if (!recipes.length) {
+    table = await ensureTable(bot)
+    if (!table) return false
+    recipes = bot.recipesFor(item.id, null, 1, table)
+    if (!recipes.length) return false
+    if (bot.entity.position.distanceTo(table.position) > 3.5) await gotoNear(bot, table.position, 2, 20000)
+  }
+  const per = recipes[0].result.count || 1
+  const times = Math.max(1, Math.ceil(wanted / per))
+  try { await bot.craft(recipes[0], times, table || undefined) } catch (e) { log('craft error', itemName, e.message); return count(bot, itemName) > have0 }
+  return count(bot, itemName) > have0
+}
+
+async function ensureSticks(bot, n) {
+  if (count(bot, 'stick') >= n) return true
+  await ensurePlanks(bot, 2)
+  return craft(bot, 'stick', n - count(bot, 'stick'))
+}
+
+// ---------- Eating ----------
+function foodItems(bot, allowBad = false) {
+  return bot.inventory.items().filter(i => bot.registry.foodsByName[i.name] && (allowBad || !BAD_FOOD.has(i.name)) && !(i.name === 'chicken' && !allowBad))
+    .sort((a, b) => bot.registry.foodsByName[b.name].foodPoints - bot.registry.foodsByName[a.name].foodPoints)
+}
+const foodCount = bot => foodItems(bot).reduce((a, i) => a + i.count, 0)
+
+async function eat(bot) {
+  if (bot.__eating) return false
+  let foods = foodItems(bot)
+  if (!foods.length && bot.food < 6) foods = foodItems(bot, true)
+  if (!foods.length) return false
+  bot.__eating = true
+  try {
+    const prev = bot.heldItem
+    await bot.equip(foods[0], 'hand')
+    await withTimeout(bot.consume(), 6000, 'eat timeout')
+    if (prev && prev.name !== foods[0].name) bot.equip(prev, 'hand').catch(() => {})
+    return true
+  } catch (e) { return false } finally { bot.__eating = false }
+}
+
+// ---------- Combat ----------
+const SWORD_ORDER = ['netherite_sword', 'diamond_sword', 'iron_sword', 'stone_sword', 'golden_sword', 'wooden_sword', 'netherite_axe', 'diamond_axe', 'iron_axe', 'stone_axe', 'wooden_axe']
+async function equipWeapon(bot) {
+  for (const n of SWORD_ORDER) {
+    const it = bot.inventory.items().find(i => i.name === n)
+    if (it) { try { await bot.equip(it, 'hand') } catch (_) {} return }
+  }
+}
+
+function nearestHostile(bot, range = 8) {
+  let best = null, bd = range
+  for (const e of Object.values(bot.entities)) {
+    if (!e.position || e === bot.entity) continue
+    const n = e.name
+    if (!HOSTILE.has(n) && !(n === 'creeper')) continue
+    const d = e.position.distanceTo(bot.entity.position)
+    if (d < bd) { bd = d; best = e }
+  }
+  return best
+}
+
+async function fight(bot, target, maxMs = 20000) {
+  const t0 = Date.now()
+  await equipWeapon(bot)
+  bot.pvp.attack(target)
+  while (Date.now() - t0 < maxMs) {
+    await sleep(250)
+    if (!target.isValid || !bot.entities[target.id]) break
+    if (bot.health < 7 && foodCount(bot) > 0) eat(bot)
+  }
+  bot.pvp.stop()
+}
+
+async function huntFood(bot, need = 6, maxMs = 150000) {
+  const t0 = Date.now()
+  while (foodCount(bot) < need && Date.now() - t0 < maxMs) {
+    checkCancel(bot)
+    const animals = Object.values(bot.entities).filter(e => FOOD_ANIMALS.has(e.name) && e.position.distanceTo(bot.entity.position) < 48)
+      .sort((a, b) => a.position.distanceTo(bot.entity.position) - b.position.distanceTo(bot.entity.position))
+    if (!animals.length) { await explore(bot, 40); continue }
+    const a = animals[0]
+    await gotoNear(bot, a.position, 2, 15000)
+    await fight(bot, a, 12000)
+    await sleep(400)
+    await pickupDrops(bot, 6)
+  }
+  return foodCount(bot) >= need
+}
+
+// ---------- Smelting ----------
+async function ensureFurnace(bot) {
+  const id = bot.registry.blocksByName.furnace.id
+  let f = bot.findBlock({ matching: id, maxDistance: 24 })
+  if (f) return f
+  if (!hasItem(bot, 'furnace')) {
+    if (count(bot, 'cobblestone') < 8) return null
+    await craft(bot, 'furnace', 1)
+  }
+  f = await placeItemNearby(bot, 'furnace')
+  return f || bot.findBlock({ matching: id, maxDistance: 8 })
+}
+
+async function smelt(bot, inputName, n) {
+  const input = bot.inventory.items().find(i => i.name === inputName)
+  if (!input) return false
+  n = Math.min(n, input.count)
+  const furnaceBlock = await ensureFurnace(bot)
+  if (!furnaceBlock) return false
+  await gotoNear(bot, furnaceBlock.position, 2, 20000)
+  const furnace = await bot.openFurnace(furnaceBlock)
+  try {
+    const fuel = bot.inventory.items().find(i => /^(coal|charcoal)$/.test(i.name)) || bot.inventory.items().find(i => /_planks$/.test(i.name)) || bot.inventory.items().find(i => /_log$/.test(i.name))
+    if (!fuel) return false
+    const fuelNeeded = fuel.name === 'coal' || fuel.name === 'charcoal' ? Math.ceil(n / 8) : Math.ceil(n / 1.5)
+    await furnace.putFuel(fuel.type, null, Math.min(fuel.count, fuelNeeded + 1))
+    await furnace.putInput(input.type, null, n)
+    const t0 = Date.now()
+    while (Date.now() - t0 < n * 11000 + 8000) {
+      checkCancel(bot)
+      await sleep(2000)
+      if (furnace.outputItem()) { try { await furnace.takeOutput() } catch (_) {} }
+      if (!furnace.inputItem() && !furnace.outputItem()) break
+    }
+    if (furnace.outputItem()) { try { await furnace.takeOutput() } catch (_) {} }
+  } finally { try { furnace.close() } catch (_) {} }
+  return true
+}
+
+// ---------- Placing ----------
+const DIRS = [new Vec3(0, -1, 0), new Vec3(-1, 0, 0), new Vec3(1, 0, 0), new Vec3(0, 0, -1), new Vec3(0, 0, 1), new Vec3(0, 1, 0)]
+const REPLACEABLE = /^(air|cave_air|void_air|short_grass|tall_grass|grass|fern|large_fern|dead_bush|snow|vine|water|flowing_water|seagrass|tall_seagrass)$|_flower|poppy|dandelion|tulip|orchid|allium|bluet|cornflower|lily/
+
+async function placeAt(bot, pos, itemName, { dig = true } = {}) {
+  checkCancel(bot)
+  const cur = bot.blockAt(pos)
+  if (!cur) return false
+  if (cur.name === itemName) return true
+  if (!REPLACEABLE.test(cur.name)) {
+    if (!dig) return false
+    try { await gotoNear(bot, pos, 3, 15000); await bot.tool.equipForBlock(cur, {}); await bot.dig(cur) } catch (_) { return false }
+  }
+  const item = bot.inventory.items().find(i => i.name === itemName)
+  if (!item) return false
+  for (let attempt = 0; attempt < 3; attempt++) {
+    checkCancel(bot)
+    const ref = DIRS.map(d => ({ d, b: bot.blockAt(pos.plus(d)) })).find(x => x.b && x.b.boundingBox === 'block')
+    if (!ref) return false
+    const dist = bot.entity.position.distanceTo(pos.offset(0.5, 0.5, 0.5))
+    if (dist > 4.2 || dist < 1.2) {
+      await goto(bot, new goals.GoalPlaceBlock(pos, bot.world, { range: 4 }), 20000)
+    }
+    try {
+      await bot.equip(item, 'hand')
+      await bot.lookAt(pos.offset(0.5, 0.5, 0.5), true)
+      await bot.placeBlock(ref.b, ref.d.scaled(-1))
+      await sleep(60)
+      const nb = bot.blockAt(pos)
+      if (nb && nb.name !== 'air') return true
+    } catch (e) { await sleep(150) }
+  }
+  return false
+}
+
+module.exports = {
+  HOSTILE, FOOD_ANIMALS, RAW_TO_COOKED, Cancelled, checkCancel, count, countRe, hasItem, hasAny,
+  setupMovements, goto, gotoNear, findBlocks, explore, pickupDrops, mineUntil, LOGS, logCount, plankCount, getLogs,
+  nearestTable, placeItemNearby, ensureTable, ensurePlanks, craft, craftRaw, ensureSticks, foodItems, foodCount, eat,
+  equipWeapon, nearestHostile, fight, huntFood, ensureFurnace, smelt, placeAt, REPLACEABLE, goals, Vec3,
+}
