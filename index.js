@@ -11,6 +11,7 @@ const S = require('./src/skills')
 const { createBrain } = require('./src/brain')
 const { makeChat } = require('./src/chat')
 
+const SAFE = process.env.MC_SAFE === '1', DEBUG = process.env.MC_DEBUG === '1'
 let delay = cfg.reconnectBaseMs
 process.on('uncaughtException', e => log('uncaught', e))
 process.on('unhandledRejection', e => log('unhandled', e))
@@ -22,12 +23,19 @@ function start() {
     checkTimeoutInterval: 90000, hideErrors: false,
   })
   let brain = null, ended = false
+  if (DEBUG) {
+    let n = 0, w = 0
+    const js = o => { try { return JSON.stringify(o, (k, v) => typeof v === 'bigint' ? String(v) : v).slice(0, 260) } catch (_) { return '?' } }
+    bot._client.on('packet', (d, m) => { if (/position|teleport|look|respawn|login|abilities/.test(m.name) && n++ < 14) log('IN', m.name, js(d)) })
+    bot._client.on('writePacket', (name, p) => { if (w++ < 40 && /position|look|teleport|flying|move|settings|brand|input|command/.test(name)) log('OUT', name, js(p)) })
+  }
 
   bot.loadPlugin(pathfinder); bot.loadPlugin(tool); bot.loadPlugin(collectBlock); bot.loadPlugin(pvp); bot.loadPlugin(armorManager)
 
   bot.once('spawn', () => {
     log('Spawned at', bot.entity.position.floored().toString(), 'version', bot.version)
     delay = cfg.reconnectBaseMs
+    if (SAFE) { log('SAFE mode: brain off'); return }
     S.setupMovements(bot)
     let sayFn = () => {}
     brain = createBrain(bot, cfg, t => sayFn(t))

@@ -1,0 +1,25 @@
+name: Probe versions
+on:
+  workflow_dispatch:
+    inputs:
+      versions:
+        description: "Space-separated versions"
+        default: "1.21.11 1.21.8 1.21.4 1.20.4"
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MC_HOST: LendiSMP-gCV4.aternos.me
+      MC_PORT: "42829"
+      MC_USER: Builder_Bot
+      VERSIONS: ${{ github.event.inputs.versions }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: bash scripts/probe.sh
