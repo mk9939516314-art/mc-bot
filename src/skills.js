@@ -134,10 +134,11 @@ async function placeItemNearby(bot, itemName) {
   spots.sort(() => Math.random() - 0.5)
   for (const s of spots) {
     const target = bot.blockAt(s), below = bot.blockAt(s.offset(0, -1, 0))
-    if (target && target.name === 'air' && below && below.boundingBox === 'block') {
-      try { await bot.placeBlock(below, new Vec3(0, 1, 0)); await sleep(250); return bot.blockAt(s) } catch (_) {}
+    if (target && REPLACEABLE.test(target.name) && below && below.boundingBox === 'block' && !/leaves/.test(below.name)) {
+      try { await bot.lookAt(s.offset(0.5, 0.5, 0.5), true); await bot.placeBlock(below, new Vec3(0, 1, 0)); await sleep(300); const nb = bot.blockAt(s); if (nb && nb.name === itemName) return nb } catch (e) { log('place fail', itemName, e.message) }
     }
   }
+  log('placeItemNearby: jagah nahi mili for', itemName)
   return null
 }
 
