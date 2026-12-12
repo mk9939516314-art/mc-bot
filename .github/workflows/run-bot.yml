@@ -39,26 +39,22 @@ jobs:
         with:
           node-version: 20
       - run: npm install --no-audit --no-fund
-      - name: Run bot + push logs to 'logs' branch every 2 minutes
+      - name: Run bot + push logs to 'logs' branch every 25 seconds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           mkdir -p logs
-          git config user.name "mc-bot"
-          git config user.email "mc-bot@users.noreply.github.com"
+          rm -rf /tmp/logrepo && mkdir /tmp/logrepo && cd /tmp/logrepo
+          git init -q -b logs
+          git config user.name mc-bot && git config user.email mc-bot@users.noreply.github.com
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          cd "$GITHUB_WORKSPACE"
           (
             while true; do
               sleep 25
-              tmp=$(mktemp -d)
-              tail -n 400 logs/bot.log > "$tmp/latest.log" 2>/dev/null || echo "no log yet" > "$tmp/latest.log"
-              cp "$tmp/latest.log" /tmp/latest.log
-              git checkout --orphan logs-tmp >/dev/null 2>&1 || git checkout logs-tmp >/dev/null 2>&1
-              git rm -rf . >/dev/null 2>&1 || true
-              cp /tmp/latest.log latest.log
-              git add latest.log
-              git commit -m "logs $(date -u +%H:%M:%S)" >/dev/null 2>&1 || true
-              git push -f origin HEAD:logs >/dev/null 2>&1 || true
-              git checkout -f "$GITHUB_SHA" >/dev/null 2>&1 || true
-              git branch -D logs-tmp >/dev/null 2>&1 || true
-              git checkout -f "$GITHUB_SHA" >/dev/null 2>&1 || true
+              tail -n 300 logs/bot.log > /tmp/logrepo/latest.log 2>/dev/null || echo "no log yet" > /tmp/logrepo/latest.log
+              (cd /tmp/logrepo && git add latest.log && git commit -qm "logs $(date -u +%T)" --allow-empty && git push -q -f origin logs) >/dev/null 2>&1 || true
             done
           ) &
           timeout "$(( ${{ github.event.inputs.minutes }} * 60 ))" node index.js || true
