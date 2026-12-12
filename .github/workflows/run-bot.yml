@@ -11,7 +11,7 @@ on:
         default: "340"
       version:
         description: "Minecraft version jis se join karna hai (ViaVersion ke saath)"
-        default: "1.21.11"
+        default: "1.20.4"
       autonomous:
         description: "Bot khud survival khele? (1/0)"
         default: "1"
@@ -46,7 +46,7 @@ jobs:
           git config user.email "mc-bot@users.noreply.github.com"
           (
             while true; do
-              sleep 120
+              sleep 25
               tmp=$(mktemp -d)
               tail -n 400 logs/bot.log > "$tmp/latest.log" 2>/dev/null || echo "no log yet" > "$tmp/latest.log"
               cp "$tmp/latest.log" /tmp/latest.log

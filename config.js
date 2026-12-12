@@ -4,7 +4,7 @@ module.exports = {
   port: parseInt(process.env.MC_PORT || '42829', 10),
   username: process.env.MC_USER || 'Builder_Bot',
   auth: 'offline',                       // server online-mode=false hai
-  version: process.env.MC_VERSION || '1.21.11', // ViaVersion ke saath purana version chalta hai; server jaisa ho waisa badlo
+  version: process.env.MC_VERSION || '1.20.4', // ViaVersion ke saath purana version chalta hai; server jaisa ho waisa badlo
   owners: (process.env.MC_OWNERS || '').split(',').map(s => s.trim()).filter(Boolean), // khali = sab commands de sakte hain
   autonomous: process.env.MC_AUTO !== '0', // true = khud survival khelta rahe
   chatReplies: true,
