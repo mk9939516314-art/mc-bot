@@ -86,6 +86,7 @@ async function mineUntil(bot, blockNames, itemCounter, target, { maxMs = 240000,
     while (bot.__state && bot.__state.fighting) await sleep(300)
     const pos = findBlocks(bot, blockNames, maxDistance, 24)
     if (!pos.length) {
+      log('mine: koi', blockNames[0], 'nahi mila, explore (fails', fails + ')')
       if (fails++ > 6) return false
       await explore(bot, 35)
       continue
@@ -97,12 +98,13 @@ async function mineUntil(bot, blockNames, itemCounter, target, { maxMs = 240000,
       await withTimeout(bot.collectBlock.collect(blocks[0], { ignoreNoPath: true, count: 1 }), 30000, 'collect timeout')
     } catch (e) {
       if (e.cancelled) throw e
+      log('mine: collect fail', blocks[0].name, 'at', blocks[0].position.toString(), e.message)
       bot.pathfinder.stop()
       fails++
       if (fails > 12) return false
       await sleep(300)
     }
-    if (itemCounter() > before) fails = 0
+    if (itemCounter() > before) { fails = 0; log('mine: +1', blockNames[0], 'total', itemCounter()) }
   }
   await pickupDrops(bot).catch(() => {})
   return itemCounter() >= target
