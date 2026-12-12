@@ -169,24 +169,26 @@ async function craftRaw(bot, itemName, times, table) {
   try { await bot.craft(recipes[0], times, table || undefined); return true } catch (e) { log('craft fail', itemName, e.message); return false }
 }
 
-// Generic craft: jarurat ho to table dhundh/laga ke
+// Generic craft: pehle inventory (2x2), fail ho to crafting table se
 async function craft(bot, itemName, wanted = 1) {
   const item = bot.registry.itemsByName[itemName]
   if (!item) return false
   const have0 = count(bot, itemName)
-  let recipes = bot.recipesFor(item.id, null, 1, null)
-  let table = null
-  if (!recipes.length) {
-    table = await ensureTable(bot)
-    if (!table) return false
-    recipes = bot.recipesFor(item.id, null, 1, table)
-    if (!recipes.length) return false
-    if (bot.entity.position.distanceTo(table.position) > 3.5) await gotoNear(bot, table.position, 2, 20000)
+  const attempt = async (table) => {
+    const recipes = bot.recipesFor(item.id, null, 1, table)
+    for (const r of recipes.slice(0, 3)) {
+      const per = r.result.count || 1
+      const times = Math.max(1, Math.ceil(wanted / per))
+      try { await bot.craft(r, times, table || undefined); if (count(bot, itemName) > have0) return true }
+      catch (e) { log('craft error', itemName, table ? 'table' : 'inv', e.message) }
+    }
+    return false
   }
-  const per = recipes[0].result.count || 1
-  const times = Math.max(1, Math.ceil(wanted / per))
-  try { await bot.craft(recipes[0], times, table || undefined) } catch (e) { log('craft error', itemName, e.message); return count(bot, itemName) > have0 }
-  return count(bot, itemName) > have0
+  if (bot.recipesFor(item.id, null, 1, null).length && await attempt(null)) return true
+  const table = await ensureTable(bot)
+  if (!table) { log('craft: no table for', itemName); return false }
+  if (bot.entity.position.distanceTo(table.position) > 3.5) await gotoNear(bot, table.position, 2, 20000)
+  return attempt(table)
 }
 
 async function ensureSticks(bot, n) {
