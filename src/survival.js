@@ -32,13 +32,28 @@ function install(bot, st) {
     catch (e) { log('hazard err', name, e.message) }
     finally { bot.pathfinder.stop(); for (const c of ['jump', 'forward', 'back', 'sprint']) bot.setControlState(c, false); st.fighting = false; bot.__hazardBusy = false; busy = false }
   }
+  // pathfinder pani me bharosemand nahi: seedha controls se tairo
+  let safeCache = { t: 0, v: null }
+  const swimTo = async (maxMs = 15000) => {
+    const t0 = Date.now()
+    while (Date.now() - t0 < maxMs && bot.entity.isInWater) {
+      if (Date.now() - safeCache.t > 1500) safeCache = { t: Date.now(), v: nearestSafe(Date.now() - t0 > 6000 ? 40 : 20) }
+      bot.setControlState('jump', true)
+      const t = safeCache.v
+      if (t) { try { await bot.lookAt(t.offset(0.5, 0.6, 0.5), true) } catch (_) {} bot.setControlState('forward', true); bot.setControlState('sprint', true) }
+      else { bot.setControlState('forward', true) }
+      await sleep(150)
+    }
+    // kinare par aake thoda aage badho
+    bot.setControlState('jump', false); await sleep(200)
+  }
   const toSafe = async (r = 18) => {
     const t = nearestSafe(r)
     if (t) { bot.setControlState('jump', true); await bot.pathfinder.goto(new goals.GoalNear(t.x, t.y, t.z, 1)).catch(() => {}) }
     else { bot.setControlState('jump', true); bot.setControlState('forward', true); await sleep(2500) }
   }
 
-  const leaveWater = () => lock('water/drowning', toSafe, 12000)
+  const leaveWater = () => lock('water/drowning', () => swimTo(15000), 17000)
   const fleeFire = () => lock('fire/lava', async () => {
     const water = bot.onFire ? bot.findBlock({ matching: bot.registry.blocksByName.water.id, maxDistance: 8 }) : null
     if (water) await bot.pathfinder.goto(new goals.GoalNear(water.position.x, water.position.y, water.position.z, 0)).catch(() => {})
