@@ -3,6 +3,7 @@ const S = require('./skills')
 const { Vec3 } = S
 const { sleep } = require('./util')
 const log = require('./log')
+const ST = require('./structures')
 
 const BUILD_RE = /^(cobblestone|stone|stone_bricks|bricks|.*_planks|dirt|andesite|diorite|granite|deepslate|cobbled_deepslate|sandstone|netherrack|terracotta)$/
 const buildCount = bot => bot.inventory.items().filter(i => BUILD_RE.test(i.name)).reduce((a, i) => a + i.count, 0)
@@ -34,6 +35,18 @@ async function gatherMaterials(bot, n) {
     }
   }
   return buildCount(bot) >= n
+}
+
+const HAS = (bot, n) => bot.inventory.items().some(i => i.name === n && i.count > 0)
+// block/role -> kaunsa item rakhna hai ('SKIP' = chhod do, null = material nahi)
+function matFor(bot, b) {
+  const n = b.name
+  if (!n || n === 'main' || n === 'roof' || n === 'floor' || n === 'wall') return pickMaterial(bot)
+  if (n === 'torch' || /torch|lantern/.test(n)) return HAS(bot, 'torch') ? 'torch' : 'SKIP'
+  if (n === 'glass' || /glass/.test(n)) return HAS(bot, 'glass') ? 'glass' : pickMaterial(bot)
+  if (n === 'door' || /door|ladder|sign|banner|carpet|flower|leaves|grass|vine|fern|_bed$|chest|barrel|button|pressure|lever|rail|water|lava/.test(n)) return 'SKIP'
+  if (HAS(bot, n)) return n
+  return pickMaterial(bot)
 }
 
 // ---- blueprint generators: relative coords (x,y,z) y=0 pehli wall layer ----
@@ -132,7 +145,7 @@ function facingVector(bot, who) {
 }
 
 async function build(bot, kind, opts = {}, say = () => {}) {
-  const bp = makeBlueprint(kind, opts)
+  const bp = opts.blueprint || makeBlueprint(kind, opts)
   if (!bp) { say(`Mujhe "${kind}" banana nahi aata. Try: house, tower, wall, platform, pillar, pyramid`); return false }
   const total = bp.blocks.length + (bp.door ? 0 : 0)
   say(`${kind} banane ke liye ~${total} blocks chahiye, material jama kar raha hoon...`)
@@ -172,8 +185,9 @@ async function build(bot, kind, opts = {}, say = () => {}) {
   for (const b of blocks) {
     S.checkCancel(bot)
     while (bot.__state && bot.__state.fighting) await sleep(300)
-    let mat = pickMaterial(bot)
-    if (!mat) { await gatherMaterials(bot, 20); mat = pickMaterial(bot); if (!mat) { say('Material khatam ho gaya.'); break } }
+    let mat = matFor(bot, b)
+    if (mat === 'SKIP') continue
+    if (!mat) { await gatherMaterials(bot, 20); mat = matFor(bot, b); if (!mat) { say('Material khatam ho gaya.'); break } if (mat === 'SKIP') continue }
     const pos = new Vec3(x0 + b.x, y0 + b.y, z0 + b.z)
     const ok = await S.placeAt(bot, pos, mat)
     if (ok) placed++; else failed++
@@ -195,4 +209,20 @@ async function build(bot, kind, opts = {}, say = () => {}) {
   return placed > 0
 }
 
-module.exports = { build, makeBlueprint, buildCount, gatherMaterials, pickMaterial }
+async function buildAny(bot, spec, say = () => {}) {
+  let bp = null, label = spec.kind || spec.name || 'structure'
+  try {
+    if (spec.url) { say('Schematic download kar raha hoon...'); bp = await ST.importUrl(spec.url); label = 'schematic' }
+    else if (spec.name && ST.load(spec.name)) { bp = ST.load(spec.name); label = spec.name }
+    else if (spec.description) {
+      say('Design bana raha hoon (AI)...')
+      const r = await ST.design(spec.description)
+      if (!r) { say('AI design nahi bana paya (limit ya key). Built-in house/tower/wall/pyramid try karo.'); return false }
+      bp = r.bp; label = r.name
+    }
+  } catch (e) { say('Structure load nahi hua: ' + e.message); return false }
+  if (bp) { say(`"${label}" ban raha hai: ${bp.blocks.length} blocks, ${bp.w}x${bp.h}x${bp.d}`); return build(bot, label, { blueprint: bp, who: spec.who }, say) }
+  return build(bot, spec.kind || 'house', { w: spec.w, d: spec.d, h: spec.h, who: spec.who }, say)
+}
+
+module.exports = { buildAny, build, makeBlueprint, buildCount, gatherMaterials, pickMaterial }

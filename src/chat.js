@@ -7,6 +7,8 @@ const { Vec3 } = S
 const { ITEMS, ORES, findItem } = require('./items')
 const X = require('./skills2')
 const P = require('./pvp')
+const ST = require('./structures')
+const B2 = B
 
 function num(s, d) { const m = s.match(/\b(\d{1,3})\b/); return m ? parseInt(m[1], 10) : d }
 
@@ -17,6 +19,7 @@ function parseRules(msg) {
   if (pv && !/^(me|with|pro|please)$/i.test(pv[1])) return { action: 'pvp', args: { name: pv[1] } }
   if (/\b(sort|sorting|arrange|organize|organise)\b/.test(m)) return { action: 'sort' }
   if (/\b(stash|store everything|chest me rakh)\b/.test(m)) return { action: 'stash' }
+  if (/\b(scan|aas paas|around|nearby|kya kya hai|what do you see|dikh raha)\b/.test(m)) return { action: 'scan' }
   if (/\b(help|commands|madad)\b/.test(m)) return { action: 'help' }
   if (/\b(status|kya kar raha|kya kr rha|health|hp)\b/.test(m)) return { action: 'status' }
   if (/\b(inventory|inv|bag|saman)\b/.test(m)) return { action: 'inventory' }
@@ -24,6 +27,11 @@ function parseRules(msg) {
   if (/\b(auto off|autonomous off|khud mat)\b/.test(m)) return { action: 'auto_off' }
   const g = m.match(/(?:goto|go to|jao|chal)\s+(-?\d+)\s+(-?\d+)\s+(-?\d+)/)
   if (g) return { action: 'goto', args: { x: +g[1], y: +g[2], z: +g[3] } }
+  const url = msg.match(/https?:\/\/\S+\.(?:schem|nbt)\b\S*/i)
+  if (url) return { action: 'build', args: { url: url[0] } }
+  const dz = msg.match(/\b(?:design|imagine|invent)\b\s+(?:me\s+|a\s+|an\s+)?(.{4,120})/i)
+  if (dz) return { action: 'design', args: { description: dz[1].trim() } }
+  for (const nm of ST.list()) if (m.includes(nm.replace(/-/g, ' ')) || m.includes(nm)) if (/\b(build|bana|banao|bna)\b/.test(m)) return { action: 'build', args: { name: nm } }
   if (/\b(build|bana|banao|bna|construct|make me)\b/.test(m)) {
     const kinds = [['house', /(house|ghar|home|hut|makaan)/], ['tower', /(tower|minar)/], ['wall', /(wall|deewar|diwar)/], ['platform', /(platform|floor|chabutra)/], ['pillar', /(pillar|pole|khamba)/], ['pyramid', /(pyramid)/]]
     for (const [k, re] of kinds) if (re.test(m)) {
@@ -74,7 +82,7 @@ function makeChat(bot, brain, cfg, log) {
     const player = bot.players[username] && bot.players[username].entity
     switch (cmd.action) {
       case 'stop': brain.cancelAll(); say('Ruk gaya.'); break
-      case 'help': say('build house/tower/wall/pyramid | collect wood 20 | mine iron 5 | bring diamond 3 | pvp NAME | sort | stash | come | follow | stop | status | sleep | goto x y z | auto on/off'); break
+      case 'help': say('build house/tower/wall/pyramid/<saved name> | build <url.schem> | design a small castle | collect wood 20 | mine iron 5 | bring diamond 3 | pvp NAME | sort | stash | come | follow | stop | status | sleep | goto x y z | auto on/off'); break
       case 'status': say(`HP ${Math.round(bot.health)}/20, food ${bot.food}/20, task: ${brain.currentName() || 'idle'}, pos ${bot.entity.position.floored()}`); break
       case 'inventory': { const inv = {}; bot.inventory.items().forEach(i => inv[i.name] = (inv[i.name] || 0) + i.count); say('Inv: ' + (Object.entries(inv).slice(0, 14).map(([k, v]) => `${k}x${v}`).join(', ') || 'khali')); break }
       case 'auto_on': brain.setAutonomous(true); say('Ab khud khelunga.'); break
@@ -95,6 +103,7 @@ function makeChat(bot, brain, cfg, log) {
         brain.enqueue('collect ' + it.label, async () => { const ok = await S.mineUntil(bot, it.blocks, () => it.count(bot), target, { maxMs: 300000 }); say(ok ? `${it.label} le aaya.` : `${it.label} poora nahi mila (${it.count(bot)}).`) }, true)
         say(`${it.label} collect kar raha hoon.`); break
       }
+      case 'scan': say((bot.__world && bot.__world.describe(true)) || 'scan ready nahi'); break
       case 'sort': brain.enqueue('sort', async () => { await X.sortInventory(bot); say('Inventory sort ho gayi.') }, true); break
       case 'stash': brain.enqueue('stash', () => X.stash(bot, say), true); break
       case 'mine_ore': brain.enqueue('mine ' + a.ore, async () => { const ok = await X.mineOre(bot, a.ore, a.n || 5, say); say(ok ? `${a.ore} mil gaya.` : `${a.ore} poora nahi mila.`) }, true); break
@@ -106,7 +115,8 @@ function makeChat(bot, brain, cfg, log) {
         const name = a.ore ? ORES[a.ore].item : (a.item === 'logs' ? 'logs' : (findItem(a.item) || {}).label === 'cobblestone' ? 'cobblestone' : a.item)
         const ok = await X.giveTo(bot, username, name, n); say(ok ? 'Ye lo!' : 'Tumhe de nahi paaya.')
       }, true); say('Le aa raha hoon.'); break
-      case 'build': brain.enqueue('build ' + a.kind, async () => { await B.build(bot, a.kind, { w: a.w, d: a.d, h: a.h, who: bot.players[username] }, say) }, true); break
+      case 'build': brain.enqueue('build ' + (a.kind || a.name || 'schem'), async () => { await B.buildAny(bot, { ...a, who: bot.players[username] }, say) }, true); break
+      case 'design': brain.enqueue('design', async () => { await B.buildAny(bot, { description: a.description, who: bot.players[username] }, say) }, true); break
       case 'chat': break
       default: say('Samajh nahi aaya. "help" likho.')
     }
@@ -121,7 +131,7 @@ function makeChat(bot, brain, cfg, log) {
     if (k === lastMsg.k && Date.now() - lastMsg.t < 1500) return // kuch servers chat do baar bhejte hain
     lastMsg = { k, t: Date.now() }
     if (cfg.owners.length && !cfg.owners.includes(username)) return
-    const addressed = /^!/.test(message) || new RegExp(bot.username.replace(/_/g, '[_ ]?'), 'i').test(message) || /\bbot\b/i.test(message)
+    const addressed = cfg.owners.includes(username) || /^!/.test(message) || new RegExp(bot.username.replace(/_/g, '[_ ]?'), 'i').test(message) || /\bbot\b/i.test(message)
     if (!addressed) return
     const text = message.replace(/^!/, '').replace(new RegExp(bot.username.replace(/_/g, '[_ ]?'), 'ig'), '').trim()
     log('CHAT', username, text)

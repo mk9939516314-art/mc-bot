@@ -38,3 +38,19 @@ Model badalna ho to `LLM_MODEL`. AI har kuch second me game state dekh ke agla k
 ## New commands
 `!mine iron 5`, `!bring diamond 3` (khud nikaal ke tumhe deta hai), `!pvp NAME` (sirf bolne par),
 `!sort`, `!stash`. Bot khud: gadde se nikalta hai, MLG water bucket (bucket ho to), inventory sort.
+
+## Survival instincts (khud react karta hai)
+Pani me der/dam ghutna -> kinare par; lava/aag -> hat ke paani ya safe jagah; block ke andar -> khodke;
+cobweb; creeper -> door bhaagna; kam HP + dushman -> khana/golden apple + bhaagna; bhukh -> shikaar;
+anjaan damage -> jagah badalna. Pathfinder lava/aag/cactus/berries/cobweb se bachta hai aur paani se (liquid cost).
+
+## World awareness
+Bot roz ~56 block tak ore/lava/paani/ped/chest/spawner/village scan karta hai, aur ore ke liye 128 block tak.
+`!scan` bolo to batata hai kya kahan hai. Khule (exposed) ore pehle, paani ke neeche wale baad me.
+
+## Tools
+Har kaam ka sahi tool: pickaxe/axe/shovel/sword (wooden->stone->iron), shield, bucket, shears; MLG ke liye bucket.
+
+## Structures
+`!design a small castle` (AI), `!build <saved-name>`, `!build https://.../file.schem` (.schem / vanilla .nbt).
+AI designs `data/library` me save hoti hain. Limit: MAX_BUILD_BLOCKS (default 1500).

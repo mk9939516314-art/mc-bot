@@ -27,6 +27,11 @@ function setupMovements(bot) {
   m.maxDropDown = 4
   // build material ko pathfinder scaffolding me waste na kare: sirf dirt/cobble
   m.scafoldingBlocks = []
+  m.liquidCost = 14                       // paani se bachna (swim sirf majboori me)
+  for (const n of ['lava', 'fire', 'soul_fire', 'magma_block', 'cactus', 'sweet_berry_bush', 'campfire', 'soul_campfire', 'wither_rose', 'powder_snow', 'cobweb']) {
+    const b = bot.registry.blocksByName[n]; if (b) m.blocksToAvoid.add(b.id)
+  }
+  for (const n of ['chest', 'barrel', 'crafting_table', 'furnace', 'bed', 'white_bed', 'red_bed', 'spawner']) { const b = bot.registry.blocksByName[n]; if (b) m.blocksCantBreak.add(b.id) }
   bot.pathfinder.setMovements(m)
   bot.__movements = m
 }
@@ -52,7 +57,7 @@ const gotoNear = (bot, p, r = 2, t) => goto(bot, new goals.GoalNear(p.x, p.y, p.
 
 function blockIds(bot, names) { return names.map(n => bot.registry.blocksByName[n]).filter(Boolean).map(b => b.id) }
 
-function findBlocks(bot, names, maxDistance = 64, n = 16) {
+function findBlocks(bot, names, maxDistance = 48, n = 16) {
   const ids = blockIds(bot, names)
   if (!ids.length) return []
   return bot.findBlocks({ matching: ids, maxDistance, count: n })
@@ -79,7 +84,7 @@ async function pickupDrops(bot, radius = 8) {
 }
 
 // block names ko mine karo jab tak itemCounter() >= target
-async function mineUntil(bot, blockNames, itemCounter, target, { maxMs = 240000, maxDistance = 64 } = {}) {
+async function mineUntil(bot, blockNames, itemCounter, target, { maxMs = 240000, maxDistance = 56 } = {}) {
   const t0 = Date.now()
   let fails = 0
   while (itemCounter() < target && Date.now() - t0 < maxMs) {
@@ -92,11 +97,19 @@ async function mineUntil(bot, blockNames, itemCounter, target, { maxMs = 240000,
       await explore(bot, 35)
       continue
     }
-    const blocks = pos.map(p => bot.blockAt(p)).filter(Boolean)
-      .sort((a, b) => a.position.distanceTo(bot.entity.position) - b.position.distanceTo(bot.entity.position))
+    // aar-paar ka gyaan: khule (exposed) ore pehle, paani ke neeche wale baad me
+    const AIR6 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]
+    const cost = b => {
+      const d = b.position.distanceTo(bot.entity.position)
+      const ex = AIR6.some(v => { const n = bot.blockAt(b.position.offset(v[0], v[1], v[2])); return n && n.boundingBox === 'empty' && !/water|lava/.test(n.name) })
+      const up = bot.blockAt(b.position.offset(0, 1, 0))
+      return d + (ex ? 0 : 6) + (up && /water|lava/.test(up.name) ? 60 : 0)
+    }
+    const blocks = pos.map(p => bot.blockAt(p)).filter(Boolean).sort((a, b) => cost(a) - cost(b))
     const before = itemCounter()
+    const dist0 = blocks[0].position.distanceTo(bot.entity.position)
     try {
-      await withTimeout(bot.collectBlock.collect(blocks[0], { ignoreNoPath: true, count: 1 }), 30000, 'collect timeout')
+      await withTimeout(bot.collectBlock.collect(blocks[0], { ignoreNoPath: true, count: 1 }), Math.min(120000, 25000 + dist0 * 1200), 'collect timeout')
     } catch (e) {
       if (e.cancelled) throw e
       log('mine: collect fail', blocks[0].name, 'at', blocks[0].position.toString(), e.message)
@@ -241,6 +254,7 @@ function nearestHostile(bot, range = 8) {
     const n = e.name
     if (!HOSTILE.has(n) && !(n === 'creeper')) continue
     const d = e.position.distanceTo(bot.entity.position)
+    if (n === 'creeper' && d > 3.5) continue // creeper se door rehte hain (survival.js flee)
     if (d < bd) { bd = d; best = e }
   }
   return best
@@ -252,7 +266,7 @@ async function fight(bot, target, maxMs = 20000) {
   bot.pvp.attack(target)
   while (Date.now() - t0 < maxMs) {
     await sleep(250)
-    if (!target.isValid || !bot.entities[target.id]) break
+    if (!target.isValid || !bot.entities[target.id] || bot.__hazardBusy) break
     if (bot.health < 7 && foodCount(bot) > 0) eat(bot)
   }
   bot.pvp.stop()

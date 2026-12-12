@@ -1,62 +1,59 @@
-// LLM planner: game state dekh ke agla high-level action chunta hai. Wiki lookup bhi kar sakta hai.
+// LLM planner: ek call = 1-5 actions ka plan (token bachane ke liye). Wiki lookup cached.
 const llm = require('./llm')
 const S = require('./skills')
 const B = require('./builder')
 const X = require('./skills2')
-const { findItem, ORES } = require('./items')
+const ST = require('./structures')
+const { findItem } = require('./items')
 const log = require('./log')
 
-const SYSTEM = `You control a Minecraft survival bot (Java 1.20.4) that plays like a smart human. Pick the ONE best next high-level action.
-Reply with JSON only: {"action":"...","args":{...},"why":"short reason"}
-Actions:
-- autopilot {}: continue the default survival progression (wood->tools->food->stone->shelter->torches->iron->armor->bed). Use when unsure.
-- collect {item,n}: item = logs|cobblestone|coal|iron|diamond|sand|dirt or an exact block name
-- mine_ore {ore,n}: ore = coal|copper|iron|lapis|gold|redstone|diamond (strip-mines at the right Y, then returns to surface)
-- craft {item,n} | smelt {item} | build {kind: house|tower|wall|platform|pillar|pyramid}
-- hunt_food {} | sort_inventory {} | stash {} | escape_surface {} | goto {x,y,z} | explore {} | sleep {} | wait {seconds}
-- lookup {query}: search the Minecraft Wiki; the result is given back to you, then choose again.
-- say {text}
-Rules: health<8 => eat or avoid danger; night => shelter/sleep; do not repeat an action that just failed; prefer progress (better tools, armor, food, base).`
+const SYSTEM = `Minecraft survival bot (Java 1.20.4), plays like a smart human. Reply JSON only:
+{"plan":[{"action":"..","args":{..}}],"why":"short"}  (1-5 actions, run in order)
+Actions: autopilot{} (default progression wood>tools>food>stone>shelter>torches>iron>armor>bed; use when unsure) | collect{item,n} | mine_ore{ore:coal|copper|iron|lapis|gold|redstone|diamond,n} | craft{item,n} | smelt{item} | build{kind:house|tower|wall|platform|pillar|pyramid} or build{name:<saved>} | design{description} (AI designs+saves a new structure) | hunt_food{} | sort_inventory{} | stash{} | escape_surface{} | goto{x,y,z} | explore{} | sleep{} | wait{seconds} | say{text} | lookup{query} (Minecraft Wiki; answer comes back, then plan again)
+Rules: hp<8 => eat/avoid fights; night => shelter/sleep; never repeat what just failed; prefer progress (tools, armor, food, base).`
 
+const wikiCache = new Map()
 async function lookup(q) {
+  const k = q.toLowerCase().trim()
+  if (wikiCache.has(k)) return wikiCache.get(k)
   try {
-    const url = 'https://minecraft.wiki/api.php?action=query&format=json&prop=extracts&exintro=1&explaintext=1&exchars=900&generator=search&gsrlimit=1&gsrsearch=' + encodeURIComponent(q)
+    const url = 'https://minecraft.wiki/api.php?action=query&format=json&prop=extracts&exintro=1&explaintext=1&exchars=700&generator=search&gsrlimit=1&gsrsearch=' + encodeURIComponent(q)
     const r = await fetch(url, { headers: { 'User-Agent': 'mc-bot/1.0' }, signal: AbortSignal.timeout(8000) })
     const j = await r.json()
-    const pages = j.query && j.query.pages
-    const p = pages && Object.values(pages)[0]
-    return p ? `${p.title}: ${(p.extract || '').slice(0, 900)}` : 'no result'
+    const p = j.query && j.query.pages && Object.values(j.query.pages)[0]
+    const t = p ? `${p.title}: ${(p.extract || '').slice(0, 700)}` : 'no result'
+    wikiCache.set(k, t); return t
   } catch (e) { return 'lookup failed: ' + e.message }
 }
 
 function snapshot(bot, info) {
   const inv = {}
   bot.inventory.items().forEach(i => inv[i.name] = (inv[i.name] || 0) + i.count)
-  const hostile = Object.values(bot.entities).filter(e => e.position && S.HOSTILE.has(e.name) && e.position.distanceTo(bot.entity.position) < 16).map(e => e.name)
-  const p = bot.entity.position
-  return [
-    `pos=${p.floored()} underground=${!X.atSurface(bot)} time=${bot.time ? bot.time.timeOfDay : '?'} (night=12600-23000)`,
-    `hp=${Math.round(bot.health)}/20 food=${bot.food}/20 foodItems=${S.foodCount(bot)}`,
-    `inventory: ${Object.entries(inv).slice(0, 30).map(([k, v]) => k + 'x' + v).join(', ') || 'empty'}`,
-    `nearby hostiles: ${hostile.join(',') || 'none'}`,
-    `home built: ${info.home ? 'yes at ' + info.home : 'no'}; autopilot next goal: ${info.nextGoal || 'none (all done)'}`,
-    `recent results: ${(bot.__lessons || []).slice(-6).join(' | ') || 'none'}`,
-  ].join('\n')
+  const top = Object.entries(inv).sort((a, b) => b[1] - a[1]).slice(0, 14).map(([k, v]) => k + 'x' + v).join(',')
+  const hostile = [...new Set(Object.values(bot.entities).filter(e => e.position && S.HOSTILE.has(e.name) && e.position.distanceTo(bot.entity.position) < 16).map(e => e.name))]
+  const lib = ST.list().slice(0, 12).join(',')
+  return `y=${Math.round(bot.entity.position.y)} ${X.atSurface(bot) ? 'surface' : 'underground'} t=${bot.time ? bot.time.timeOfDay : '?'} hp=${Math.round(bot.health)} food=${bot.food} foodItems=${S.foodCount(bot)}
+inv: ${top || 'empty'}
+hostile: ${hostile.join(',') || 'none'} | home: ${info.home ? 'yes' : 'no'} | autopilot next: ${info.nextGoal || 'none'}
+map(128 blocks): ${(bot.__world && bot.__world.describe(true)) || 'n/a'}
+saved structures: ${lib || 'none'}
+recent: ${(bot.__lessons || []).slice(-5).join(' | ') || 'none'}`
 }
 
 async function decide(bot, info) {
   if (!(await llm.check())) return null
   let extra = ''
   for (let i = 0; i < 3; i++) {
-    const out = await llm.json(SYSTEM, snapshot(bot, info) + extra, { maxTokens: 220 })
-    if (!out || !out.action) return null
-    if (out.action === 'lookup' && out.args && out.args.query && i < 2) {
-      const t = await lookup(String(out.args.query))
-      log('LOOKUP', out.args.query, '->', t.slice(0, 120))
-      extra += `\nWIKI(${out.args.query}): ${t}`
-      continue
+    const out = await llm.json(SYSTEM, snapshot(bot, info) + extra, { tier: 'fast', maxTokens: 260 })
+    if (!out) return null
+    let plan = Array.isArray(out.plan) ? out.plan : (out.action ? [{ action: out.action, args: out.args }] : [])
+    plan = plan.filter(a => a && typeof a.action === 'string').slice(0, 5)
+    const lk = plan.find(a => a.action === 'lookup')
+    if (lk && lk.args && lk.args.query && i < 2) {
+      const t = await lookup(String(lk.args.query))
+      log('LOOKUP', lk.args.query, '->', t.slice(0, 100)); extra += `\nWIKI(${lk.args.query}): ${t}`; continue
     }
-    return out
+    return { plan: plan.filter(a => a.action !== 'lookup'), why: out.why || '' }
   }
   return null
 }
@@ -73,7 +70,8 @@ async function execute(bot, brain, act, say) {
     case 'mine_ore': return X.mineOre(bot, String(a.ore), n, say)
     case 'craft': return S.craft(bot, String(a.item), n)
     case 'smelt': return S.smelt(bot, String(a.item), n)
-    case 'build': return B.build(bot, String(a.kind || 'house'), {}, say)
+    case 'build': return B.buildAny(bot, { kind: a.kind, name: a.name, url: a.url }, say)
+    case 'design': return B.buildAny(bot, { description: String(a.description || 'small house') }, say)
     case 'hunt_food': return S.huntFood(bot, 8)
     case 'sort_inventory': return X.sortInventory(bot)
     case 'stash': return X.stash(bot, say)
@@ -86,5 +84,4 @@ async function execute(bot, brain, act, say) {
     default: return false
   }
 }
-
 module.exports = { decide, execute, lookup }

@@ -172,12 +172,17 @@ async function mineOre(bot, key, n = 5, say = () => {}) {
   const target = have() + n
   const t0 = Date.now()
   say(`${key} mine kar raha hoon (Y ~${o.y}).`)
-  if (!S.findBlocks(bot, o.blocks, 24, 1).length) await descendTo(bot, o.y)
+  const FAR = 128
+  const seen = () => bot.__world ? bot.__world.far(key) : (S.findBlocks(bot, o.blocks, 48, 1)[0] ? { dist: 0 } : null)
+  const k0 = seen()
+  if (k0) say(`${key} dikh raha hai (~${k0.dist} blocks ${k0.dir || ''}), seedha ja raha hoon.`)
+  else await descendTo(bot, o.y)
   let dir = DIRS4[Math.floor(Math.random() * 4)], tunnels = 0
   while (have() < target && Date.now() - t0 < 420000) {
     checkCancel(bot)
-    if (S.findBlocks(bot, o.blocks, 24, 1).length) {
-      await S.mineUntil(bot, o.blocks, have, target, { maxMs: 60000, maxDistance: 24 })
+    const sd = seen()
+    if (sd) {
+      await S.mineUntil(bot, o.blocks, have, Math.min(target, have() + 3), { maxMs: 60000, maxDistance: Math.min(FAR, (sd.dist || 48) + 12) })
       continue
     }
     const r = await tunnel(bot, dir, 10)
@@ -281,4 +286,34 @@ async function giveTo(bot, username, itemName, n) {
   return left < n
 }
 
-module.exports = { surfaceTopY, atSurface, digAt, stairUp, pillarUp, stairDown, descendTo, escapeToSurface, tunnel, mineOre, sortInventory, stash, installMLG, giveTo }
+// ---------- har kaam ka sahi tool ----------
+const KINDS = { pickaxe: 3, axe: 3, shovel: 1, sword: 2 }
+async function ensureToolset(bot, { minTier = 'wooden' } = {}) {
+  const order = ['iron', 'stone', 'wooden']
+  const mat = { iron: () => count(bot, 'iron_ingot'), stone: () => count(bot, 'cobblestone'), wooden: () => S.plankCount(bot) }
+  const crafted = []
+  for (const kind of Object.keys(KINDS)) {
+    const have = bestOf(bot, new RegExp('_' + kind + '$'))
+    const haveTier = have ? tierOf(have.name) : 99
+    for (const tier of order) {
+      if (tierOf(tier + '_') >= haveTier) break          // already equal/better
+      if (mat[tier]() >= KINDS[kind]) {
+        if (tier !== 'wooden' || mat.wooden() >= KINDS[kind]) { await S.ensureSticks(bot, 2); if (await S.craft(bot, `${tier}_${kind}`, 1)) crafted.push(`${tier}_${kind}`) }
+        break
+      }
+    }
+  }
+  return crafted
+}
+async function ensureIronGear(bot) {
+  const out = []
+  const ing = () => count(bot, 'iron_ingot')
+  if (!S.hasItem(bot, 'shield') && ing() >= 1 && S.plankCount(bot) >= 6) { if (await S.craft(bot, 'shield', 1)) out.push('shield') }
+  if (!S.hasItem(bot, 'bucket') && !S.hasItem(bot, 'water_bucket') && ing() >= 3) { if (await S.craft(bot, 'bucket', 1)) out.push('bucket') }
+  if (!S.hasItem(bot, 'shears') && ing() >= 2) { if (await S.craft(bot, 'shears', 1)) out.push('shears') }
+  out.push(...await ensureToolset(bot))
+  const sh = bot.inventory.items().find(i => i.name === 'shield'); if (sh) { try { await bot.equip(sh, 'off-hand') } catch (_) {} }
+  return out
+}
+
+module.exports = { ensureToolset, ensureIronGear, surfaceTopY, atSurface, digAt, stairUp, pillarUp, stairDown, descendTo, escapeToSurface, tunnel, mineOre, sortInventory, stash, installMLG, giveTo }

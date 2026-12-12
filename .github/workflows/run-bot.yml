@@ -1,40 +1,54 @@
-name: Run Minecraft Bot (test run)
+name: Run Minecraft Bot
 
-# Manual start: Actions tab -> "Run Minecraft Bot" -> Run workflow
-# NOTE: GitHub free runner me ek job max 6 ghante chal sakta hai. Ye sirf TEST ke liye hai,
-# 24x7 hosting ke liye phone (Termux) ya VPS use karo.
+# Chalane ke tareeke:
+#  - Actions tab -> Run workflow (manual)
+#  - Har 30 min schedule: pichla run (max ~5h45m) khatam hote hi agla khud shuru (queue)
+#  - Job ke end me khud agla run dispatch karta hai (seamless)
+# Band karne ke liye: repo Settings -> Secrets and variables -> Actions -> Variables -> BOT_ENABLED = false
+# NOTE: GitHub Actions asli me CI/testing ke liye hai. Lagatar 24x7 chalana unki policy ke khilaf ho sakta hai,
+# isliye ise testing ke liye use karo aur permanent hosting ke liye phone (Termux)/VPS.
 on:
   workflow_dispatch:
     inputs:
       minutes:
-        description: "Kitne minute chalana hai (max 340)"
-        default: "340"
+        description: "Kitne minute chalana hai (max 345)"
+        default: "345"
       version:
-        description: "Minecraft version jis se join karna hai (ViaVersion ke saath)"
+        description: "Minecraft version (ViaVersion ke saath)"
         default: "1.20.4"
       autonomous:
         description: "Bot khud survival khele? (1/0)"
         default: "1"
+      chain:
+        description: "Khatam hone par agla run khud shuru? (true/false)"
+        default: "true"
+  schedule:
+    - cron: "*/30 * * * *"
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: mc-bot
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   run:
+    if: ${{ vars.BOT_ENABLED != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     env:
       MC_HOST: LendiSMP-gCV4.aternos.me
       MC_PORT: "42829"
       MC_USER: Builder_Bot
-      MC_VERSION: ${{ github.event.inputs.version }}
-      LLM_KEY: ${{ secrets.LLM_KEY }}
+      MC_VERSION: ${{ github.event.inputs.version || '1.20.4' }}
+      MC_AUTO: ${{ github.event.inputs.autonomous || '1' }}
+      MC_OWNERS: ${{ vars.MC_OWNERS }}
+      LLM_KEY: ${{ secrets.LLM_KEY || secrets.GROQ_API_KEY || secrets.GROK_API_KEY || secrets.GROQ_KEY }}
       LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
-      MC_AUTO: ${{ github.event.inputs.autonomous }}
+      LLM_MODEL: ${{ vars.LLM_MODEL }}
+      LLM_FAST_MODEL: ${{ vars.LLM_FAST_MODEL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -45,6 +59,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          MINUTES: ${{ github.event.inputs.minutes || '345' }}
         run: |
           mkdir -p logs
           rm -rf /tmp/logrepo && mkdir /tmp/logrepo && cd /tmp/logrepo
@@ -52,6 +67,7 @@ jobs:
           git config user.name mc-bot && git config user.email mc-bot@users.noreply.github.com
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
           cd "$GITHUB_WORKSPACE"
+          echo "llm key present: $([ -n "$LLM_KEY" ] && echo yes || echo NO)" 
           (
             while true; do
               sleep 25
@@ -59,7 +75,7 @@ jobs:
               (cd /tmp/logrepo && git add latest.log && git commit -qm "logs $(date -u +%T)" --allow-empty && git push -q -f origin logs) >/dev/null 2>&1 || true
             done
           ) &
-          timeout "$(( ${{ github.event.inputs.minutes }} * 60 ))" node index.js || true
+          timeout "$(( MINUTES * 60 ))" node index.js || true
           echo "---- final log tail ----"
           tail -n 100 logs/bot.log || true
       - uses: actions/upload-artifact@v4
@@ -67,3 +83,11 @@ jobs:
         with:
           name: bot-log
           path: logs/
+      - name: Start next run (chain)
+        if: ${{ always() && vars.BOT_ENABLED != 'false' && github.event.inputs.chain != 'false' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/run-bot.yml/dispatches" \
+            -d '{"ref":"${{ github.ref_name }}","inputs":{"minutes":"345","version":"${{ github.event.inputs.version || '1.20.4' }}","autonomous":"${{ github.event.inputs.autonomous || '1' }}","chain":"true"}}' -w "chain dispatch http %{http_code}\n"

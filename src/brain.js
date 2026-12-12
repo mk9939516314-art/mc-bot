@@ -4,6 +4,8 @@ const B = require('./builder')
 const X = require('./skills2')
 const agent = require('./agent')
 const llm = require('./llm')
+const Surv = require('./survival')
+const World = require('./world')
 const { sleep } = require('./util')
 const log = require('./log')
 const { Vec3 } = S
@@ -14,9 +16,12 @@ function createBrain(bot, cfg, say) {
   let current = null
   const fails = {}   // goal -> { n, until }
   let home = null
-  let lastSort = Date.now(), lastStash = Date.now(), lastPlan = 0
+  let lastSort = Date.now(), lastStash = Date.now(), lastPlan = 0, aiQueue = []
+  const PLAN_GAP = parseInt(process.env.AI_PLAN_GAP_MS || '45000', 10)
   const api = { trySleep: (f) => trySleep(f) }
 
+  const surv = Surv.install(bot, st)
+  const world = World.install(bot)
   const isNight = () => bot.time && bot.time.timeOfDay >= 12600 && bot.time.timeOfDay <= 23000
 
   // ---------- reflexes ----------
@@ -82,6 +87,10 @@ function createBrain(bot, cfg, say) {
       }
     },
     {
+      name: 'toolset', done: () => has(/^(stone|iron|diamond)_axe$/) && has(/^(stone|iron|diamond)_shovel$/) && has(/^(stone|iron|diamond)_sword$/),
+      run: async () => { await S.mineUntil(bot, ['stone', 'cobblestone'], () => S.count(bot, 'cobblestone'), 10, { maxMs: 120000 }); const c = await X.ensureToolset(bot); log('toolset crafted', c.join(',')) }
+    },
+    {
       name: 'shelter', done: () => !!home,
       run: async () => {
         const ok = await B.build(bot, 'house', { who: null }, say)
@@ -110,6 +119,15 @@ function createBrain(bot, cfg, say) {
         await S.ensureSticks(bot, 4)
         if (S.count(bot, 'iron_ingot') >= 3) await S.craft(bot, 'iron_pickaxe', 1)
         if (S.count(bot, 'iron_ingot') >= 2) await S.craft(bot, 'iron_sword', 1)
+      }
+    },
+    {
+      name: 'iron_gear', done: () => S.count(bot, 'iron_axe') > 0 && S.count(bot, 'iron_shovel') > 0 && S.hasItem(bot, 'shield') && (S.hasItem(bot, 'bucket') || S.hasItem(bot, 'water_bucket')),
+      run: async () => {
+        const ing = () => S.count(bot, 'iron_ingot') + S.count(bot, 'raw_iron')
+        if (ing() < 10) await X.mineOre(bot, 'iron', 10 - ing(), say)
+        if (S.count(bot, 'raw_iron') > 0) await S.smelt(bot, 'raw_iron', S.count(bot, 'raw_iron'))
+        const c = await X.ensureIronGear(bot); log('iron gear crafted', c.join(','))
       }
     },
     {
@@ -149,20 +167,24 @@ function createBrain(bot, cfg, say) {
     if (isNight() && home && S.hasAny(bot, /_bed$/)) { if (await trySleep()) return }
     if (now - lastSort > 300000) { lastSort = now; await X.sortInventory(bot).catch(() => {}) }
     if (home && bot.inventory.emptySlotCount() < 4 && now - lastStash > 600000) { lastStash = now; current = { name: 'stash' }; await S.gotoNear(bot, home, 3, 40000).catch(() => {}); await X.stash(bot, say).catch(() => {}); current = null; return }
-    // ---- AI planner (agar LLM available ho) ----
-    if (now - lastPlan > 12000 && await llm.check()) {
-      lastPlan = now
+    // ---- AI planner: 1 call = multi-step plan; limit/error par autopilot ----
+    if (!aiQueue.length && now - lastPlan > PLAN_GAP && await llm.check()) {
+      lastPlan = Date.now()
       const nextGoal = (goals.find(g => { const f = fails[g.name]; if (f && f.until > now) return false; try { return !g.done() } catch (_) { return true } }) || {}).name
-      const act = await agent.decide(bot, { home: home && home.toString(), nextGoal })
-      if (act && act.action && act.action !== 'autopilot') {
-        current = { name: 'AI:' + act.action }
-        log('AI', act.action, JSON.stringify(act.args || {}), '-', act.why || '')
-        let ok = false
-        try { ok = await agent.execute(bot, api, act, say) } catch (e) { if (e.cancelled) { current = null; return } log('ai action error', e.message) }
-        bot.__lessons = (bot.__lessons || []).concat(`${act.action} ${JSON.stringify(act.args || {})} -> ${ok ? 'ok' : 'failed'}`).slice(-12)
-        current = null
-        return
-      }
+      const res = await agent.decide(bot, { home: home && home.toString(), nextGoal })
+      if (res && res.plan.length) { aiQueue = res.plan; log('AI PLAN', JSON.stringify(res.plan.map(a => a.action)), '-', res.why) }
+    }
+    while (aiQueue.length) {
+      const act = aiQueue.shift()
+      if (act.action === 'autopilot') { aiQueue.length = 0; break }
+      current = { name: 'AI:' + act.action }
+      log('AI', act.action, JSON.stringify(act.args || {}))
+      let ok = false
+      try { ok = await agent.execute(bot, api, act, say) } catch (e) { if (e.cancelled) { current = null; aiQueue.length = 0; return } log('ai action error', e.message) }
+      bot.__lessons = (bot.__lessons || []).concat(`${act.action} ${JSON.stringify(act.args || {})} -> ${ok ? 'ok' : 'FAILED'}`).slice(-12)
+      if (!ok) aiQueue.length = 0
+      current = null
+      return
     }
     for (const g of goals) {
       const f = fails[g.name]
@@ -240,7 +262,7 @@ function createBrain(bot, cfg, say) {
   loop()
   return {
     enqueue, cancelAll, trySleep, currentName: () => current && current.name,
-    setAutonomous: v => { st.autonomous = v }, stop: () => { st.running = false; clearInterval(reflex); clearInterval(statusTimer); clearInterval(watchdog); cancelAll() },
+    setAutonomous: v => { st.autonomous = v }, stop: () => { st.running = false; clearInterval(reflex); clearInterval(statusTimer); clearInterval(watchdog); try { surv.stop(); world.stop() } catch (_) {} cancelAll() },
   }
 }
 
