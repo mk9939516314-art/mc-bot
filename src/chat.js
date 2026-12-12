@@ -4,21 +4,19 @@ const S = require('./skills')
 const llm = require('./llm')
 const { Vec3 } = S
 
-const ITEMS = [
-  { re: /\b(wood|log|logs|lakdi|lakri|tree|ped)\b/, blocks: S.LOGS, count: bot => S.logCount(bot), label: 'logs' },
-  { re: /\b(stone|cobble|cobblestone|patthar|pathar)\b/, blocks: ['stone', 'cobblestone'], count: bot => S.count(bot, 'cobblestone'), label: 'cobblestone' },
-  { re: /\b(coal|koyla)\b/, blocks: ['coal_ore', 'deepslate_coal_ore'], count: bot => S.count(bot, 'coal'), label: 'coal' },
-  { re: /\b(iron|loha)\b/, blocks: ['iron_ore', 'deepslate_iron_ore'], count: bot => S.count(bot, 'raw_iron') + S.count(bot, 'iron_ingot'), label: 'iron' },
-  { re: /\b(diamond|heera)\b/, blocks: ['diamond_ore', 'deepslate_diamond_ore'], count: bot => S.count(bot, 'diamond'), label: 'diamond' },
-  { re: /\b(sand|ret)\b/, blocks: ['sand'], count: bot => S.count(bot, 'sand'), label: 'sand' },
-  { re: /\b(dirt|mitti)\b/, blocks: ['dirt', 'grass_block'], count: bot => S.count(bot, 'dirt'), label: 'dirt' },
-]
+const { ITEMS, ORES, findItem } = require('./items')
+const X = require('./skills2')
+const P = require('./pvp')
 
 function num(s, d) { const m = s.match(/\b(\d{1,3})\b/); return m ? parseInt(m[1], 10) : d }
 
 function parseRules(msg) {
   const m = msg.toLowerCase().replace(/[!?.,]/g, ' ').replace(/\s+/g, ' ').trim()
   if (/\b(stop|ruk|ruko|ruk ja|cancel|band kar|bas)\b/.test(m)) return { action: 'stop' }
+  const pv = msg.match(/\b(?:pvp|fight|duel)\s+(?:with\s+)?([A-Za-z0-9_]{3,16})/i)
+  if (pv && !/^(me|with|pro|please)$/i.test(pv[1])) return { action: 'pvp', args: { name: pv[1] } }
+  if (/\b(sort|sorting|arrange|organize|organise)\b/.test(m)) return { action: 'sort' }
+  if (/\b(stash|store everything|chest me rakh)\b/.test(m)) return { action: 'stash' }
   if (/\b(help|commands|madad)\b/.test(m)) return { action: 'help' }
   if (/\b(status|kya kar raha|kya kr rha|health|hp)\b/.test(m)) return { action: 'status' }
   if (/\b(inventory|inv|bag|saman)\b/.test(m)) return { action: 'inventory' }
@@ -38,6 +36,13 @@ function parseRules(msg) {
       return { action: 'build', args }
     }
   }
+  const ore = m.match(/\b(coal|copper|iron|lapis|gold|redstone|diamond|koyla|loha|heera)\b/)
+  const oreKey = ore && ({ koyla: 'coal', loha: 'iron', heera: 'diamond' }[ore[1]] || ore[1])
+  if (/\b(bring|give me|de do|dedo|de de|chahiye|laa ke do|le ke aa)\b/.test(m)) {
+    if (oreKey) return { action: 'bring', args: { item: ORES[oreKey].item, ore: oreKey, n: num(m, 5) } }
+    for (const it of ITEMS) if (it.re.test(m)) return { action: 'bring', args: { item: it.label, n: num(m, 16) } }
+  }
+  if (oreKey && /\b(mine|dig|khod|khodo|nikal|find|dhund)\b/.test(m)) return { action: 'mine_ore', args: { ore: oreKey, n: num(m, 5) } }
   if (/\b(collect|mine|gather|le aa|laao|lao|nikal|kaat|chop|get me|laa)\b/.test(m)) {
     for (const it of ITEMS) if (it.re.test(m)) return { action: 'collect', args: { item: it.label, n: num(m, 16) } }
     if (/\b(food|khana|meat)\b/.test(m)) return { action: 'collect', args: { item: 'food', n: num(m, 8) } }
@@ -69,7 +74,7 @@ function makeChat(bot, brain, cfg, log) {
     const player = bot.players[username] && bot.players[username].entity
     switch (cmd.action) {
       case 'stop': brain.cancelAll(); say('Ruk gaya.'); break
-      case 'help': say('Commands: build house/tower/wall/platform/pyramid | collect wood/stone/coal/iron 20 | come | follow | stop | status | sleep | goto x y z | auto on/off'); break
+      case 'help': say('build house/tower/wall/pyramid | collect wood 20 | mine iron 5 | bring diamond 3 | pvp NAME | sort | stash | come | follow | stop | status | sleep | goto x y z | auto on/off'); break
       case 'status': say(`HP ${Math.round(bot.health)}/20, food ${bot.food}/20, task: ${brain.currentName() || 'idle'}, pos ${bot.entity.position.floored()}`); break
       case 'inventory': { const inv = {}; bot.inventory.items().forEach(i => inv[i.name] = (inv[i.name] || 0) + i.count); say('Inv: ' + (Object.entries(inv).slice(0, 14).map(([k, v]) => `${k}x${v}`).join(', ') || 'khali')); break }
       case 'auto_on': brain.setAutonomous(true); say('Ab khud khelunga.'); break
@@ -90,6 +95,17 @@ function makeChat(bot, brain, cfg, log) {
         brain.enqueue('collect ' + it.label, async () => { const ok = await S.mineUntil(bot, it.blocks, () => it.count(bot), target, { maxMs: 300000 }); say(ok ? `${it.label} le aaya.` : `${it.label} poora nahi mila (${it.count(bot)}).`) }, true)
         say(`${it.label} collect kar raha hoon.`); break
       }
+      case 'sort': brain.enqueue('sort', async () => { await X.sortInventory(bot); say('Inventory sort ho gayi.') }, true); break
+      case 'stash': brain.enqueue('stash', () => X.stash(bot, say), true); break
+      case 'mine_ore': brain.enqueue('mine ' + a.ore, async () => { const ok = await X.mineOre(bot, a.ore, a.n || 5, say); say(ok ? `${a.ore} mil gaya.` : `${a.ore} poora nahi mila.`) }, true); break
+      case 'pvp': brain.enqueue('pvp ' + a.name, () => P.duel(bot, a.name, say), true); break
+      case 'bring': brain.enqueue('bring ' + a.item, async () => {
+        const n = a.n || 8
+        if (a.ore) { await X.mineOre(bot, a.ore, n, say) }
+        else { const it = findItem(a.item); if (!it) return say('Ye item mujhe nahi pata.'); const t = it.count(bot) + n; await S.mineUntil(bot, it.blocks, () => it.count(bot), t, { maxMs: 240000 }) }
+        const name = a.ore ? ORES[a.ore].item : (a.item === 'logs' ? 'logs' : (findItem(a.item) || {}).label === 'cobblestone' ? 'cobblestone' : a.item)
+        const ok = await X.giveTo(bot, username, name, n); say(ok ? 'Ye lo!' : 'Tumhe de nahi paaya.')
+      }, true); say('Le aa raha hoon.'); break
       case 'build': brain.enqueue('build ' + a.kind, async () => { await B.build(bot, a.kind, { w: a.w, d: a.d, h: a.h, who: bot.players[username] }, say) }, true); break
       case 'chat': break
       default: say('Samajh nahi aaya. "help" likho.')

@@ -24,3 +24,17 @@ rules se command samajhta hai; na samjhe to local AI se. AI na ho to bhi sab cha
 ## GitHub Actions
 Actions tab -> "Run Minecraft Bot" -> Run workflow. Logs `logs` branch ki `latest.log` file me
 har 2 minute me update hote hain.
+
+## Real AI planner (free API key, optional)
+Bina key ke bot rules + chhote local AI se chalta hai. Smart mode ke liye free key lo
+(Groq: console.groq.com, Gemini: aistudio.google.com) aur chalane se pehle:
+    export LLM_PROVIDER=groq   # ya gemini / openrouter
+    export LLM_KEY=your_key
+    bash scripts/run-forever.sh
+GitHub Actions me: repo Settings -> Secrets -> `LLM_KEY` (aur Variables -> `LLM_PROVIDER`).
+Model badalna ho to `LLM_MODEL`. AI har kuch second me game state dekh ke agla kaam chunta hai
+(mine_ore, collect, craft, build, sort, stash, escape, wiki lookup...). Na samjhe to autopilot.
+
+## New commands
+`!mine iron 5`, `!bring diamond 3` (khud nikaal ke tumhe deta hai), `!pvp NAME` (sirf bolne par),
+`!sort`, `!stash`. Bot khud: gadde se nikalta hai, MLG water bucket (bucket ho to), inventory sort.

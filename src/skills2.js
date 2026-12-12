@@ -1,0 +1,284 @@
+// Advanced skills: pit escape, strip mining, inventory sort/stash, MLG, bring items
+const S = require('./skills')
+const { ORES } = require('./items')
+const { Vec3, goals, checkCancel, count } = S
+const { sleep } = require('./util')
+const log = require('./log')
+
+const SOLID_IGNORE = /leaves|_log$|_wood$|vine|snow$|grass$|fern/
+const bn = (bot, p) => { const b = bot.blockAt(p); return b ? b.name : 'unknown' }
+const isLiquid = n => /^(lava|water|flowing_lava|flowing_water)$/.test(n)
+
+// ---------- surface detection ----------
+function surfaceTopY(bot) {
+  const p = bot.entity.position.floored()
+  let best = -999
+  for (const [dx, dz] of [[2, 0], [-2, 0], [0, 2], [0, -2], [3, 3], [-3, -3], [3, -3], [-3, 3]]) {
+    for (let y = p.y + 50; y > p.y - 40; y--) {
+      const b = bot.blockAt(new Vec3(p.x + dx, y, p.z + dz))
+      if (b && b.boundingBox === 'block' && !SOLID_IGNORE.test(b.name)) { best = Math.max(best, y); break }
+    }
+  }
+  return best
+}
+function atSurface(bot) {
+  const top = surfaceTopY(bot)
+  if (top === -999) return false
+  const p = bot.entity.position
+  return p.y >= top + 0.9 && openAbove(bot)
+}
+function openAbove(bot) {
+  const p = bot.entity.position.floored()
+  for (let y = p.y + 2; y < p.y + 40; y++) { const b = bot.blockAt(new Vec3(p.x, y, p.z)); if (b && b.boundingBox === 'block' && !/leaves/.test(b.name)) return false }
+  return true
+}
+
+async function digAt(bot, pos) {
+  const b = bot.blockAt(pos)
+  if (!b || b.boundingBox === 'empty' && !isLiquid(b.name)) return true
+  if (isLiquid(b.name)) return false
+  if (!bot.canDigBlock(b)) return false
+  try { await bot.tool.equipForBlock(b, { requireHarvest: false }) } catch (_) {}
+  try { await bot.dig(b); return true } catch (e) { return false }
+}
+
+const DIRS4 = [[1, 0], [-1, 0], [0, 1], [0, -1]]
+function dirOrder(bot) {
+  const pref = bot.__climbDir || DIRS4[Math.floor(Math.random() * 4)]
+  return [pref, ...DIRS4.filter(d => d !== pref).sort(() => Math.random() - 0.5)]
+}
+
+// ek step upar: seedhi staircase (neeche solid hona chahiye)
+async function stairUp(bot) {
+  const p = bot.entity.position.floored()
+  for (const d of dirOrder(bot)) {
+    const [dx, dz] = d
+    const a = p.offset(0, 2, 0), b = p.offset(dx, 1, dz), c = p.offset(dx, 2, dz), floor = p.offset(dx, 0, dz)
+    if ([a, b, c].some(v => isLiquid(bn(bot, v)))) continue
+    const fl = bot.blockAt(floor)
+    if (!fl || fl.boundingBox !== 'block') continue
+    if (!(await digAt(bot, a)) || !(await digAt(bot, b)) || !(await digAt(bot, c))) continue
+    await bot.lookAt(new Vec3(p.x + dx + 0.5, p.y + 1.6, p.z + dz + 0.5), true)
+    bot.setControlState('forward', true); bot.setControlState('jump', true)
+    await sleep(420)
+    bot.setControlState('forward', false); bot.setControlState('jump', false)
+    await sleep(250)
+    if (bot.entity.position.y > p.y + 0.6) { bot.__climbDir = d; return true }
+  }
+  return false
+}
+
+const BLOCK_ITEM = /^(cobblestone|stone|dirt|.*_planks|netherrack|andesite|diorite|granite|deepslate|cobbled_deepslate|sand|gravel)$/
+// pillar: jump + neeche block rakho
+async function pillarUp(bot, n = 1) {
+  for (let i = 0; i < n; i++) {
+    checkCancel(bot)
+    const item = bot.inventory.items().find(it => BLOCK_ITEM.test(it.name))
+    if (!item) return false
+    const above = bot.entity.position.floored().offset(0, 2, 0)
+    if (!(await digAt(bot, above))) return false
+    await bot.equip(item, 'hand')
+    const base = bot.entity.position.floored()
+    const ref = bot.blockAt(base.offset(0, -1, 0))
+    if (!ref) return false
+    await bot.look(bot.entity.yaw, -Math.PI / 2, true)
+    bot.setControlState('jump', true)
+    let placed = false
+    for (let t = 0; t < 12 && !placed; t++) {
+      await sleep(50)
+      if (bot.entity.position.y >= base.y + 1.05) {
+        try { await bot.placeBlock(ref, new Vec3(0, 1, 0)); placed = true } catch (_) {}
+      }
+    }
+    bot.setControlState('jump', false)
+    await sleep(200)
+    if (!placed) return false
+  }
+  return true
+}
+
+// Gadde/shaft/cave se bahar
+async function escapeToSurface(bot, { maxMs = 150000 } = {}) {
+  const t0 = Date.now(); let fails = 0
+  log('ESCAPE: surface ki taraf')
+  while (Date.now() - t0 < maxMs) {
+    checkCancel(bot)
+    if (atSurface(bot)) { log('ESCAPE: surface par'); return true }
+    const y0 = bot.entity.position.y
+    let ok = await stairUp(bot)
+    if (!ok) ok = await pillarUp(bot, 1)
+    if (!ok) { // dono fail: kisi aur disha me khodo
+      bot.__climbDir = null; fails++
+      await S.goto(bot, new goals.GoalNear(bot.entity.position.x + (Math.random() * 6 - 3), y0 + 3, bot.entity.position.z + (Math.random() * 6 - 3), 1), 8000).catch(() => {})
+      if (fails > 25) break
+    }
+  }
+  return atSurface(bot)
+}
+
+async function stairDown(bot) {
+  const p = bot.entity.position.floored()
+  for (const d of dirOrder(bot)) {
+    const [dx, dz] = d
+    const targets = [p.offset(dx, 0, dz), p.offset(dx, 1, dz), p.offset(dx, -1, dz)]
+    const under = p.offset(dx, -2, dz)
+    if (targets.some(v => isLiquid(bn(bot, v))) || isLiquid(bn(bot, under)) || bn(bot, under) === 'air') continue
+    let ok = true
+    for (const t of targets) if (!(await digAt(bot, t))) { ok = false; break }
+    if (!ok) continue
+    await S.goto(bot, new goals.GoalBlock(p.x + dx, p.y - 1, p.z + dz), 6000)
+    if (bot.entity.position.y < p.y - 0.5) { bot.__climbDir = d; return true }
+  }
+  return false
+}
+
+async function descendTo(bot, y, maxMs = 120000) {
+  const t0 = Date.now()
+  while (bot.entity.position.y > y + 1 && Date.now() - t0 < maxMs) {
+    checkCancel(bot)
+    if (!(await stairDown(bot))) { await S.explore(bot, 6); if (Date.now() - t0 > maxMs / 2) break }
+  }
+  return bot.entity.position.y <= y + 2
+}
+
+// seedhi tunnel khodo; hazard milne par false
+async function tunnel(bot, dir, len) {
+  for (let i = 0; i < len; i++) {
+    checkCancel(bot)
+    while (bot.__state && bot.__state.fighting) await sleep(300)
+    const p = bot.entity.position.floored()
+    const [dx, dz] = dir
+    const feet = p.offset(dx, 0, dz), head = p.offset(dx, 1, dz), floor = p.offset(dx, -1, dz)
+    const around = [feet, head, floor, feet.offset(dx, 0, dz), head.offset(0, 1, 0), feet.offset(dz, 0, dx), feet.offset(-dz, 0, -dx)]
+    if (around.some(v => isLiquid(bn(bot, v)))) return 'hazard'
+    if (!(await digAt(bot, feet)) || !(await digAt(bot, head))) return 'blocked'
+    const fl = bot.blockAt(floor)
+    if (!fl || fl.boundingBox !== 'block') { // neeche gap: bharne ki koshish
+      const item = bot.inventory.items().find(it => BLOCK_ITEM.test(it.name))
+      if (!item || !(await S.placeAt(bot, floor, item.name, { dig: false }))) return 'gap'
+    }
+    await S.goto(bot, new goals.GoalBlock(feet.x, feet.y, feet.z), 6000)
+    if (i % 7 === 6 && S.hasItem(bot, 'torch')) await S.placeAt(bot, p, 'torch', { dig: false }).catch(() => {})
+  }
+  return 'ok'
+}
+
+// Ore mining: sahi Y level pe ja ke tunnel, ore dikhe to nikalo, phir surface wapas
+async function mineOre(bot, key, n = 5, say = () => {}) {
+  const o = ORES[key]
+  if (!o) return false
+  if (!S.hasAny(bot, o.pick)) { say(`${key} ke liye behtar pickaxe chahiye.`); return false }
+  const have = () => count(bot, o.item) + (key === 'iron' ? count(bot, 'iron_ingot') : 0)
+  const target = have() + n
+  const t0 = Date.now()
+  say(`${key} mine kar raha hoon (Y ~${o.y}).`)
+  if (!S.findBlocks(bot, o.blocks, 24, 1).length) await descendTo(bot, o.y)
+  let dir = DIRS4[Math.floor(Math.random() * 4)], tunnels = 0
+  while (have() < target && Date.now() - t0 < 420000) {
+    checkCancel(bot)
+    if (S.findBlocks(bot, o.blocks, 24, 1).length) {
+      await S.mineUntil(bot, o.blocks, have, target, { maxMs: 60000, maxDistance: 24 })
+      continue
+    }
+    const r = await tunnel(bot, dir, 10)
+    if (r !== 'ok') dir = DIRS4.filter(d => d[0] !== dir[0] || d[1] !== dir[1])[Math.floor(Math.random() * 3)]
+    if (++tunnels > 40) break
+  }
+  const ok = have() >= target
+  await escapeToSurface(bot).catch(e => { if (e.cancelled) throw e })
+  return ok
+}
+
+// ---------- inventory ----------
+const TIER = ['netherite', 'diamond', 'iron', 'stone', 'golden', 'wooden']
+const tierOf = name => { const i = TIER.findIndex(t => name.startsWith(t)); return i < 0 ? 99 : i }
+function bestOf(bot, re) { return bot.inventory.items().filter(i => re.test(i.name)).sort((a, b) => tierOf(a.name) - tierOf(b.name))[0] }
+
+async function sortInventory(bot) {
+  const slots = [
+    [bestOf(bot, /_sword$/), 36], [bestOf(bot, /_pickaxe$/), 37], [bestOf(bot, /_axe$/), 38], [bestOf(bot, /_shovel$/), 39],
+    [S.foodItems(bot)[0], 40], [bot.inventory.items().find(i => /^(cobblestone|stone|dirt)$/.test(i.name)), 41],
+    [bot.inventory.items().find(i => i.name === 'torch'), 42], [bot.inventory.items().find(i => i.name === 'water_bucket'), 43],
+  ]
+  for (const [it, slot] of slots) {
+    if (!it || it.slot === slot) continue
+    try { await bot.moveSlotItem(it.slot, slot) } catch (_) {}
+    await sleep(120)
+  }
+  const junk = bot.inventory.items().filter(i => /^(rotten_flesh|poisonous_potato|spider_eye|dead_bush|wheat_seeds|beetroot_seeds)$/.test(i.name))
+  for (const j of junk) { try { await bot.tossStack(j) } catch (_) {} await sleep(100) }
+  log('inventory sorted')
+  return true
+}
+
+const KEEP = /(_sword|_pickaxe|_axe|_shovel|_helmet|_chestplate|_leggings|_boots|^shield|^torch|water_bucket|bucket|crafting_table|furnace|_bed|^chest)$|^(torch|shield|water_bucket|bucket|crafting_table|furnace|chest|stick)$/
+async function stash(bot, say = () => {}) {
+  const id = bot.registry.blocksByName.chest.id
+  let chest = bot.findBlock({ matching: id, maxDistance: 24 })
+  if (!chest) {
+    if (!S.hasItem(bot, 'chest')) { await S.ensurePlanks(bot, 8); await S.craft(bot, 'chest', 1) }
+    chest = await S.placeItemNearby(bot, 'chest')
+  }
+  if (!chest) { say('Chest nahi mila/rakh paaya.'); return false }
+  await S.gotoNear(bot, chest.position, 2, 20000)
+  const c = await bot.openContainer(chest)
+  let n = 0
+  try {
+    for (const it of bot.inventory.items()) {
+      if (KEEP.test(it.name) || S.foodItems(bot).includes(it)) continue
+      const keep = /^(cobblestone|dirt)$/.test(it.name) ? 64 : 0
+      const amount = it.count - keep
+      if (amount > 0) { try { await c.deposit(it.type, null, amount); n++ } catch (_) {} }
+    }
+  } finally { try { c.close() } catch (_) {} }
+  say(`Chest me ${n} cheezein rakh di.`)
+  return true
+}
+
+// ---------- MLG water bucket ----------
+function installMLG(bot) {
+  let busy = false
+  bot.on('physicsTick', async () => {
+    if (busy || !bot.entity) return
+    const e = bot.entity
+    if (e.velocity.y > -0.55 || e.onGround || e.isInWater) return
+    const bucket = bot.inventory.items().find(i => i.name === 'water_bucket')
+    if (!bucket) return
+    let drop = 0
+    for (let i = 1; i <= 8; i++) { const b = bot.blockAt(e.position.offset(0, -i, 0)); if (b && b.boundingBox === 'block') { drop = i; break } if (b && isLiquid(b.name)) return }
+    if (!drop || drop > 7) return
+    busy = true
+    try {
+      await bot.equip(bucket, 'hand')
+      await bot.look(e.yaw, -Math.PI / 2, true)
+      for (let t = 0; t < 40; t++) {
+        const dd = (() => { for (let i = 0; i <= 5; i++) { const b = bot.blockAt(e.position.offset(0, -i - 0.1, 0)); if (b && b.boundingBox === 'block') return i } return 9 })()
+        if (dd <= 2.6 || e.onGround) break
+        await sleep(25)
+      }
+      bot.activateItem()          // paani rakho
+      log('MLG: water placed')
+      await sleep(450)
+      await bot.look(e.yaw, -Math.PI / 2, true)
+      const b2 = bot.inventory.items().find(i => i.name === 'bucket')
+      if (b2) { await bot.equip(b2, 'hand'); bot.activateItem(); log('MLG: water picked up') }
+    } catch (err) { log('mlg err', err.message) } finally { busy = false }
+  })
+}
+
+// ---------- bring: item le aao aur player ko do ----------
+async function giveTo(bot, username, itemName, n) {
+  const target = bot.players[username] && bot.players[username].entity
+  if (!target) return false
+  await S.gotoNear(bot, target.position, 2, 60000)
+  await bot.lookAt(target.position.offset(0, 1.6, 0), true)
+  let left = n
+  for (const it of bot.inventory.items().filter(i => i.name === itemName || (itemName === 'logs' && /_log$/.test(i.name)))) {
+    const give = Math.min(it.count, left)
+    if (give > 0) { await bot.toss(it.type, null, give); left -= give }
+    if (left <= 0) break
+  }
+  return left < n
+}
+
+module.exports = { surfaceTopY, atSurface, digAt, stairUp, pillarUp, stairDown, descendTo, escapeToSurface, tunnel, mineOre, sortInventory, stash, installMLG, giveTo }

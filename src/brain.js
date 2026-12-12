@@ -1,6 +1,9 @@
 // Brain: reflexes (khana, ladai, tairna) + task queue + autonomous survival goals
 const S = require('./skills')
 const B = require('./builder')
+const X = require('./skills2')
+const agent = require('./agent')
+const llm = require('./llm')
 const { sleep } = require('./util')
 const log = require('./log')
 const { Vec3 } = S
@@ -11,6 +14,8 @@ function createBrain(bot, cfg, say) {
   let current = null
   const fails = {}   // goal -> { n, until }
   let home = null
+  let lastSort = Date.now(), lastStash = Date.now(), lastPlan = 0
+  const api = { trySleep: (f) => trySleep(f) }
 
   const isNight = () => bot.time && bot.time.timeOfDay >= 12600 && bot.time.timeOfDay <= 23000
 
@@ -91,7 +96,7 @@ function createBrain(bot, cfg, say) {
     {
       name: 'torches', done: () => S.count(bot, 'torch') >= 12,
       run: async () => {
-        await S.mineUntil(bot, ['coal_ore', 'deepslate_coal_ore'], () => S.count(bot, 'coal') + S.count(bot, 'torch') / 4, 4, { maxMs: 180000 })
+        await X.mineOre(bot, 'coal', 4, say)
         await S.ensureSticks(bot, 4)
         if (S.count(bot, 'coal') > 0) await S.craft(bot, 'torch', 8)
       }
@@ -100,10 +105,7 @@ function createBrain(bot, cfg, say) {
       name: 'iron_tools', done: () => has(/^(iron|diamond|netherite)_pickaxe$/),
       run: async () => {
         const raw = () => S.count(bot, 'raw_iron') + S.count(bot, 'iron_ingot')
-        if (raw() < 5) {
-          if (!bot.findBlock({ matching: S.findBlocks(bot, ['iron_ore', 'deepslate_iron_ore'], 64, 1).length ? bot.registry.blocksByName.iron_ore.id : -1, maxDistance: 64 })) await S.goto(bot, new S.goals.GoalY(24), 90000)
-          await S.mineUntil(bot, ['iron_ore', 'deepslate_iron_ore'], raw, 5, { maxMs: 300000 })
-        }
+        if (raw() < 5) await X.mineOre(bot, 'iron', 5 - raw(), say)
         if (S.count(bot, 'raw_iron') > 0) await S.smelt(bot, 'raw_iron', S.count(bot, 'raw_iron'))
         await S.ensureSticks(bot, 4)
         if (S.count(bot, 'iron_ingot') >= 3) await S.craft(bot, 'iron_pickaxe', 1)
@@ -114,8 +116,7 @@ function createBrain(bot, cfg, say) {
       name: 'iron_armor', done: () => has(/iron_chestplate|diamond_chestplate|netherite_chestplate/) || S.count(bot, 'iron_chestplate') > 0,
       run: async () => {
         const raw = () => S.count(bot, 'raw_iron') + S.count(bot, 'iron_ingot')
-        await S.goto(bot, new S.goals.GoalY(24), 90000)
-        await S.mineUntil(bot, ['iron_ore', 'deepslate_iron_ore'], raw, 24, { maxMs: 420000 })
+        await X.mineOre(bot, 'iron', Math.max(1, 24 - raw()), say)
         if (S.count(bot, 'raw_iron') > 0) await S.smelt(bot, 'raw_iron', S.count(bot, 'raw_iron'))
         for (const p of ['iron_chestplate', 'iron_leggings', 'iron_helmet', 'iron_boots']) await S.craft(bot, p, 1)
         for (const [slot, re] of [['torso', /chestplate/], ['legs', /leggings/], ['head', /helmet/], ['feet', /boots/]]) {
@@ -146,6 +147,23 @@ function createBrain(bot, cfg, say) {
   async function runGoal() {
     const now = Date.now()
     if (isNight() && home && S.hasAny(bot, /_bed$/)) { if (await trySleep()) return }
+    if (now - lastSort > 300000) { lastSort = now; await X.sortInventory(bot).catch(() => {}) }
+    if (home && bot.inventory.emptySlotCount() < 4 && now - lastStash > 600000) { lastStash = now; current = { name: 'stash' }; await S.gotoNear(bot, home, 3, 40000).catch(() => {}); await X.stash(bot, say).catch(() => {}); current = null; return }
+    // ---- AI planner (agar LLM available ho) ----
+    if (now - lastPlan > 12000 && await llm.check()) {
+      lastPlan = now
+      const nextGoal = (goals.find(g => { const f = fails[g.name]; if (f && f.until > now) return false; try { return !g.done() } catch (_) { return true } }) || {}).name
+      const act = await agent.decide(bot, { home: home && home.toString(), nextGoal })
+      if (act && act.action && act.action !== 'autopilot') {
+        current = { name: 'AI:' + act.action }
+        log('AI', act.action, JSON.stringify(act.args || {}), '-', act.why || '')
+        let ok = false
+        try { ok = await agent.execute(bot, api, act, say) } catch (e) { if (e.cancelled) { current = null; return } log('ai action error', e.message) }
+        bot.__lessons = (bot.__lessons || []).concat(`${act.action} ${JSON.stringify(act.args || {})} -> ${ok ? 'ok' : 'failed'}`).slice(-12)
+        current = null
+        return
+      }
+    }
     for (const g of goals) {
       const f = fails[g.name]
       if (f && f.until > now) continue
@@ -184,7 +202,7 @@ function createBrain(bot, cfg, say) {
     if (!lastPos || p.distanceTo(lastPos) > 1.5) { lastPos = p.clone(); lastMove = Date.now(); return }
     if (Date.now() - lastMove > 30000 && current && !bot.isSleeping && !st.fighting && !/smelt|build|follow/.test(current.name)) {
       log('STUCK', current.name, 'at', p.floored().toString(), 'y-block:', (bot.blockAt(p) || {}).name, 'below:', (bot.blockAt(p.offset(0, -1, 0)) || {}).name)
-      lastMove = Date.now(); st.unstick = true
+      lastMove = Date.now(); if (!X.atSurface(bot)) st.escape = true; else st.unstick = true
       bot.__cancel = true; bot.pathfinder.stop(); try { bot.collectBlock.cancelTask && bot.collectBlock.cancelTask() } catch (_) {}
       setTimeout(() => { bot.__cancel = false }, 900)
     }
@@ -193,6 +211,7 @@ function createBrain(bot, cfg, say) {
   async function loop() {
     while (st.running) {
       try {
+        if (st.escape) { st.escape = false; bot.__cancel = false; log('escape: pit/cave se bahar'); await X.escapeToSurface(bot).catch(() => {}) }
         if (st.unstick) { st.unstick = false; bot.__cancel = false; log('unstick: exploring'); await S.explore(bot, 18).catch(() => {}) }
         bot.__cancel = false
         if (queue.length) {

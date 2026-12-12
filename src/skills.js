@@ -21,12 +21,12 @@ const hasAny = (bot, re) => countRe(bot, re) > 0
 function setupMovements(bot) {
   const m = new Movements(bot)
   m.canDig = true
-  m.allow1by1towers = true
-  m.allowParkour = true
+  m.allow1by1towers = false // bridging/tower loops se bachne ke liye
+  m.allowParkour = false
   m.allowSprinting = true
   m.maxDropDown = 4
   // build material ko pathfinder scaffolding me waste na kare: sirf dirt/cobble
-  m.scafoldingBlocks = ['dirt', 'cobblestone', 'netherrack'].map(n => bot.registry.itemsByName[n]).filter(Boolean).map(i => i.id)
+  m.scafoldingBlocks = []
   bot.pathfinder.setMovements(m)
   bot.__movements = m
 }

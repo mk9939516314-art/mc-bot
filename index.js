@@ -8,6 +8,7 @@ const armorManager = require('mineflayer-armor-manager')
 const cfg = require('./config')
 const log = require('./src/log')
 const S = require('./src/skills')
+const X = require('./src/skills2')
 const { createBrain } = require('./src/brain')
 const { makeChat } = require('./src/chat')
 
@@ -37,6 +38,7 @@ function start() {
     delay = cfg.reconnectBaseMs
     if (SAFE) { log('SAFE mode: brain off'); return }
     S.setupMovements(bot)
+    X.installMLG(bot)
     let sayFn = () => {}
     brain = createBrain(bot, cfg, t => sayFn(t))
     const real = makeChat(bot, brain, cfg, log)

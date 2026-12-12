@@ -32,6 +32,8 @@ jobs:
       MC_PORT: "42829"
       MC_USER: Builder_Bot
       MC_VERSION: ${{ github.event.inputs.version }}
+      LLM_KEY: ${{ secrets.LLM_KEY }}
+      LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
       MC_AUTO: ${{ github.event.inputs.autonomous }}
     steps:
       - uses: actions/checkout@v4
