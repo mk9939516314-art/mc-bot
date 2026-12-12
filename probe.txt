@@ -1,0 +1,102 @@
+=================== VERSION 1.21.11 ===================
+spawns: 4  kicks: 4
+[2026-12-12T07:47:53.344Z] IN login {"entityId":668,"isHardcore":false,"worldNames":["minecraft:overworld","minecraft:the_nether","minecraft:the_end"],"maxPlayers":20,"viewDistance":5,"simulationDistance":5,"reducedDebugInfo":false,"enableRespawnScreen":true,"doLimitedCrafting":false,"worldState
+[2026-12-12T07:47:53.347Z] IN abilities {"flags":0,"flyingSpeed":0.05000000074505806,"walkingSpeed":0.10000000149011612}
+[2026-12-12T07:47:53.355Z] IN position {"teleportId":1,"x":41.5,"y":65,"z":38.5,"dx":0,"dy":0,"dz":0,"yaw":45.071834564208984,"pitch":0,"flags":{"_value":0,"x":false,"y":false,"z":false,"yaw":false,"pitch":false,"dx":false,"dy":false,"dz":false,"yawDelta":false}}
+[2026-12-12T07:47:53.356Z] IN spawn_position {"globalPos":{"dimensionName":"minecraft:overworld","location":{"x":48,"z":32,"y":68}},"yaw":0,"pitch":0}
+[2026-12-12T07:47:53.359Z] IN update_view_position {"chunkX":2,"chunkZ":2}
+[2026-12-12T07:47:53.359Z] IN spawn_position {"globalPos":{"dimensionName":"minecraft:overworld","location":{"x":48,"z":32,"y":68}},"yaw":0,"pitch":0}
+[2026-12-12T07:47:53.362Z] Spawned at (41, 65, 38) version 1.21.11
+[2026-12-12T07:47:53.362Z] SAFE mode: brain off
+[2026-12-12T07:47:53.697Z] IN entity_move_look {"entityId":646,"dX":2805,"dY":722,"dZ":-2608,"yaw":-88,"pitch":0,"onGround":false}
+[2026-12-12T07:47:53.745Z] IN entity_move_look {"entityId":645,"dX":-543,"dY":-12,"dZ":0,"yaw":12,"pitch":0,"onGround":false}
+[2026-12-12T07:47:53.798Z] IN entity_move_look {"entityId":253,"dX":-1438,"dY":155,"dZ":-2033,"yaw":112,"pitch":0,"onGround":false}
+[2026-12-12T07:47:53.846Z] IN entity_move_look {"entityId":646,"dX":1642,"dY":722,"dZ":-1198,"yaw":-76,"pitch":0,"onGround":false}
+[2026-12-12T07:47:53.896Z] IN entity_move_look {"entityId":592,"dX":990,"dY":600,"dZ":1610,"yaw":-27,"pitch":0,"onGround":false}
+[2026-12-12T07:47:53.896Z] IN entity_move_look {"entityId":645,"dX":547,"dY":149,"dZ":0,"yaw":-13,"pitch":0,"onGround":false}
+[2026-12-12T07:47:53.945Z] IN sync_entity_position {"entityId":253,"x":31.35834183782172,"y":41,"z":39.292344453515575,"dx":0,"dy":0,"dz":0,"yaw":-2262.82861328125,"pitch":0,"onGround":true}
+[2026-12-12T07:47:53.945Z] IN entity_move_look {"entityId":667,"dX":-2556,"dY":-398,"dZ":-659,"yaw":82,"pitch":0,"onGround":false}
+[2026-12-12T07:47:54.685Z] KICKED {"type":"compound","value":{"translate":{"type":"string","value":"multiplayer.disconnect.invalid_player_movement"}}}
+[2026-12-12T07:47:54.686Z] Disconnected: socketClosed -> reconnect in 5s
+[2026-12-12T07:48:00.647Z] IN login {"entityId":673,"isHardcore":false,"worldNames":["minecraft:overworld","minecraft:the_nether","minecraft:the_end"],"maxPlayers":20,"viewDistance":5,"simulationDistance":5,"reducedDebugInfo":false,"enableRespawnScreen":true,"doLimitedCrafting":false,"worldState
+[2026-12-12T07:48:00.648Z] IN abilities {"flags":0,"flyingSpeed":0.05000000074505806,"walkingSpeed":0.10000000149011612}
+[2026-12-12T07:48:00.650Z] IN position {"teleportId":1,"x":41.5,"y":65,"z":38.5,"dx":0,"dy":0,"dz":0,"yaw":45.071834564208984,"pitch":0,"flags":{"_value":0,"x":false,"y":false,"z":false,"yaw":false,"pitch":false,"dx":false,"dy":false,"dz":false,"yawDelta":false}}
+[2026-12-12T07:48:00.651Z] IN spawn_position {"globalPos":{"dimensionName":"minecraft:overworld","location":{"x":48,"z":32,"y":68}},"yaw":0,"pitch":0}
+[2026-12-12T07:48:00.652Z] IN update_view_position {"chunkX":2,"chunkZ":2}
+[2026-12-12T07:48:00.652Z] IN spawn_position {"globalPos":{"dimensionName":"minecraft:overworld","location":{"x":48,"z":32,"y":68}},"yaw":0,"pitch":0}
+[2026-12-12T07:48:00.653Z] Spawned at (41, 65, 38) version 1.21.11
+[2026-12-12T07:48:00.653Z] SAFE mode: brain off
+=================== VERSION 1.21.8 ===================
+spawns: 3  kicks: 4
+[2026-12-12T07:48:17.780Z] KICKED "Connection throttled! Please wait before reconnecting."
+[2026-12-12T07:48:17.781Z] Disconnected: socketClosed -> reconnect in 5s
+[2026-12-12T07:48:23.744Z] IN login {"entityId":695,"isHardcore":false,"worldNames":["minecraft:overworld","minecraft:the_nether","minecraft:the_end"],"maxPlayers":20,"viewDistance":5,"simulationDistance":5,"reducedDebugInfo":false,"enableRespawnScreen":true,"doLimitedCrafting":false,"worldState
+[2026-12-12T07:48:23.746Z] IN abilities {"flags":0,"flyingSpeed":0.05000000074505806,"walkingSpeed":0.10000000149011612}
+[2026-12-12T07:48:23.752Z] IN position {"teleportId":1,"x":41.5,"y":65,"z":38.5,"dx":0,"dy":0,"dz":0,"yaw":45.071834564208984,"pitch":0,"flags":{"_value":0,"x":false,"y":false,"z":false,"yaw":false,"pitch":false,"dx":false,"dy":false,"dz":false,"yawDelta":false}}
+[2026-12-12T07:48:23.753Z] IN spawn_position {"location":{"x":48,"z":32,"y":68},"angle":0}
+[2026-12-12T07:48:23.756Z] IN update_view_position {"chunkX":2,"chunkZ":2}
+[2026-12-12T07:48:23.756Z] IN spawn_position {"location":{"x":48,"z":32,"y":68},"angle":0}
+[2026-12-12T07:48:23.758Z] Spawned at (41, 65, 38) version 1.21.8
+[2026-12-12T07:48:23.758Z] SAFE mode: brain off
+[2026-12-12T07:48:24.050Z] IN entity_move_look {"entityId":645,"dX":1621,"dY":220,"dZ":2,"yaw":-55,"pitch":0,"onGround":false}
+[2026-12-12T07:48:24.097Z] IN entity_move_look {"entityId":692,"dX":577,"dY":-583,"dZ":-2182,"yaw":-125,"pitch":0,"onGround":false}
+[2026-12-12T07:48:24.097Z] IN entity_move_look {"entityId":253,"dX":-2318,"dY":600,"dZ":193,"yaw":51,"pitch":0,"onGround":false}
+[2026-12-12T07:48:24.097Z] IN entity_move_look {"entityId":672,"dX":2616,"dY":-2845,"dZ":-171,"yaw":-76,"pitch":0,"onGround":false}
+[2026-12-12T07:48:24.195Z] IN entity_move_look {"entityId":677,"dX":-71,"dY":4096,"dZ":-677,"yaw":124,"pitch":0,"onGround":true}
+[2026-12-12T07:48:24.195Z] IN entity_move_look {"entityId":645,"dX":966,"dY":657,"dZ":1337,"yaw":-4,"pitch":0,"onGround":false}
+[2026-12-12T07:48:24.245Z] IN entity_move_look {"entityId":627,"dX":138,"dY":723,"dZ":205,"yaw":-22,"pitch":0,"onGround":false}
+[2026-12-12T07:48:24.245Z] IN entity_move_look {"entityId":692,"dX":-193,"dY":-510,"dZ":-1984,"yaw":119,"pitch":0,"onGround":false}
+[2026-12-12T07:48:25.079Z] KICKED {"type":"compound","value":{"translate":{"type":"string","value":"multiplayer.disconnect.invalid_player_movement"}}}
+[2026-12-12T07:48:25.079Z] Disconnected: socketClosed -> reconnect in 5s
+[2026-12-12T07:48:30.984Z] IN login {"entityId":704,"isHardcore":false,"worldNames":["minecraft:overworld","minecraft:the_nether","minecraft:the_end"],"maxPlayers":20,"viewDistance":5,"simulationDistance":5,"reducedDebugInfo":false,"enableRespawnScreen":true,"doLimitedCrafting":false,"worldState
+[2026-12-12T07:48:30.985Z] IN abilities {"flags":0,"flyingSpeed":0.05000000074505806,"walkingSpeed":0.10000000149011612}
+[2026-12-12T07:48:30.987Z] IN position {"teleportId":1,"x":41.5,"y":65,"z":38.5,"dx":0,"dy":0,"dz":0,"yaw":45.071834564208984,"pitch":0,"flags":{"_value":0,"x":false,"y":false,"z":false,"yaw":false,"pitch":false,"dx":false,"dy":false,"dz":false,"yawDelta":false}}
+[2026-12-12T07:48:30.987Z] IN spawn_position {"location":{"x":48,"z":32,"y":68},"angle":0}
+[2026-12-12T07:48:30.988Z] IN update_view_position {"chunkX":2,"chunkZ":2}
+[2026-12-12T07:48:30.988Z] IN spawn_position {"location":{"x":48,"z":32,"y":68},"angle":0}
+=================== VERSION 1.21.4 ===================
+spawns: 4  kicks: 4
+[2026-12-12T07:48:43.347Z] IN login {"entityId":712,"isHardcore":false,"worldNames":["minecraft:overworld","minecraft:the_nether","minecraft:the_end"],"maxPlayers":20,"viewDistance":5,"simulationDistance":5,"reducedDebugInfo":false,"enableRespawnScreen":true,"doLimitedCrafting":false,"worldState
+[2026-12-12T07:48:43.349Z] IN abilities {"flags":0,"flyingSpeed":0.05000000074505806,"walkingSpeed":0.10000000149011612}
+[2026-12-12T07:48:43.354Z] IN position {"teleportId":1,"x":41.5,"y":65,"z":38.5,"dx":0,"dy":0,"dz":0,"yaw":45.071834564208984,"pitch":0,"flags":{"_value":0,"x":false,"y":false,"z":false,"yaw":false,"pitch":false,"dx":false,"dy":false,"dz":false,"yawDelta":false}}
+[2026-12-12T07:48:43.355Z] IN spawn_position {"location":{"x":48,"z":32,"y":68},"angle":0}
+[2026-12-12T07:48:43.358Z] IN update_view_position {"chunkX":2,"chunkZ":2}
+[2026-12-12T07:48:43.358Z] IN spawn_position {"location":{"x":48,"z":32,"y":68},"angle":0}
+[2026-12-12T07:48:43.360Z] Spawned at (41, 65, 38) version 1.21.4
+[2026-12-12T07:48:43.361Z] SAFE mode: brain off
+[2026-12-12T07:48:43.594Z] IN entity_move_look {"entityId":253,"dX":-188,"dY":-2204,"dZ":577,"yaw":13,"pitch":0,"onGround":false}
+[2026-12-12T07:48:43.743Z] IN entity_move_look {"entityId":253,"dX":406,"dY":-446,"dZ":1102,"yaw":-3,"pitch":0,"onGround":false}
+[2026-12-12T07:48:43.795Z] IN entity_move_look {"entityId":710,"dX":-3138,"dY":116,"dZ":43,"yaw":55,"pitch":0,"onGround":false}
+[2026-12-12T07:48:43.795Z] IN entity_move_look {"entityId":697,"dX":-2085,"dY":-10,"dZ":2168,"yaw":31,"pitch":0,"onGround":false}
+[2026-12-12T07:48:43.795Z] IN entity_move_look {"entityId":707,"dX":2721,"dY":568,"dZ":-577,"yaw":-80,"pitch":0,"onGround":false}
+[2026-12-12T07:48:43.898Z] IN entity_move_look {"entityId":692,"dX":790,"dY":0,"dZ":788,"yaw":-33,"pitch":0,"onGround":false}
+[2026-12-12T07:48:43.898Z] IN entity_move_look {"entityId":253,"dX":123,"dY":-488,"dZ":1860,"yaw":-14,"pitch":0,"onGround":false}
+[2026-12-12T07:48:43.898Z] IN entity_move_look {"entityId":667,"dX":1395,"dY":722,"dZ":-113,"yaw":-52,"pitch":0,"onGround":false}
+[2026-12-12T07:48:43.922Z] KICKED {"type":"compound","value":{"translate":{"type":"string","value":"multiplayer.disconnect.invalid_player_movement"}}}
+[2026-12-12T07:48:43.922Z] Disconnected: socketClosed -> reconnect in 5s
+[2026-12-12T07:48:49.841Z] IN login {"entityId":721,"isHardcore":false,"worldNames":["minecraft:overworld","minecraft:the_nether","minecraft:the_end"],"maxPlayers":20,"viewDistance":5,"simulationDistance":5,"reducedDebugInfo":false,"enableRespawnScreen":true,"doLimitedCrafting":false,"worldState
+[2026-12-12T07:48:49.842Z] IN abilities {"flags":0,"flyingSpeed":0.05000000074505806,"walkingSpeed":0.10000000149011612}
+[2026-12-12T07:48:49.846Z] IN position {"teleportId":1,"x":41.5,"y":65,"z":38.5,"dx":0,"dy":0,"dz":0,"yaw":45.071834564208984,"pitch":0,"flags":{"_value":0,"x":false,"y":false,"z":false,"yaw":false,"pitch":false,"dx":false,"dy":false,"dz":false,"yawDelta":false}}
+[2026-12-12T07:48:49.847Z] IN spawn_position {"location":{"x":48,"z":32,"y":68},"angle":0}
+[2026-12-12T07:48:49.848Z] IN update_view_position {"chunkX":2,"chunkZ":2}
+[2026-12-12T07:48:49.848Z] IN spawn_position {"location":{"x":48,"z":32,"y":68},"angle":0}
+[2026-12-12T07:48:49.849Z] Spawned at (41, 65, 38) version 1.21.4
+[2026-12-12T07:48:49.849Z] SAFE mode: brain off
+=================== VERSION 1.20.4 ===================
+spawns: 1  kicks: 0
+[2026-12-12T07:49:08.193Z] IN login {"entityId":739,"isHardcore":false,"worldNames":["minecraft:overworld","minecraft:the_nether","minecraft:the_end"],"maxPlayers":20,"viewDistance":5,"simulationDistance":5,"reducedDebugInfo":false,"enableRespawnScreen":true,"doLimitedCrafting":false,"worldType"
+[2026-12-12T07:49:08.195Z] IN abilities {"flags":0,"flyingSpeed":0.05000000074505806,"walkingSpeed":0.10000000149011612}
+[2026-12-12T07:49:08.200Z] IN position {"x":41.5,"y":65,"z":38.5,"yaw":45.071834564208984,"pitch":0,"flags":0,"teleportId":1}
+[2026-12-12T07:49:08.201Z] IN spawn_position {"location":{"x":48,"z":32,"y":68},"angle":0}
+[2026-12-12T07:49:08.204Z] IN update_view_position {"chunkX":2,"chunkZ":2}
+[2026-12-12T07:49:08.204Z] IN spawn_position {"location":{"x":48,"z":32,"y":68},"angle":0}
+[2026-12-12T07:49:08.206Z] Spawned at (41, 65, 38) version 1.20.4
+[2026-12-12T07:49:08.206Z] SAFE mode: brain off
+[2026-12-12T07:49:08.510Z] IN entity_teleport {"entityId":253,"x":29.39095000321269,"y":41,"z":40.50111986619215,"yaw":-29,"pitch":0,"onGround":true}
+[2026-12-12T07:49:08.510Z] IN entity_teleport {"entityId":269,"x":40.17763853591596,"y":66,"z":37.14838969405054,"yaw":-34,"pitch":33,"onGround":true}
+[2026-12-12T07:49:08.510Z] IN entity_move_look {"entityId":718,"dX":1665,"dY":722,"dZ":1779,"yaw":-32,"pitch":0,"onGround":false}
+[2026-12-12T07:49:08.510Z] IN entity_teleport {"entityId":732,"x":36.57083459701559,"y":-32.9300322132229,"z":51.62542999533057,"yaw":-99,"pitch":0,"onGround":false}
+[2026-12-12T07:49:08.576Z] IN entity_teleport {"entityId":269,"x":40.17763853591596,"y":66.41999998688698,"z":37.14838969405054,"yaw":-34,"pitch":33,"onGround":false}
+[2026-12-12T07:49:08.576Z] IN entity_move_look {"entityId":697,"dX":837,"dY":-2121,"dZ":1034,"yaw":-48,"pitch":0,"onGround":false}
+[2026-12-12T07:49:08.591Z] IN entity_teleport {"entityId":713,"x":55.30123524133683,"y":-7.487364421628847,"z":63.65433464405907,"yaw":31,"pitch":0,"onGround":false}
+[2026-12-12T07:49:08.646Z] IN entity_teleport {"entityId":253,"x":29.76766254471109,"y":41.12001895071311,"z":40.43305148300862,"yaw":-85,"pitch":0,"onGround":false}
