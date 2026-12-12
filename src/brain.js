@@ -28,6 +28,7 @@ function createBrain(bot, cfg, say) {
         const h = S.nearestHostile(bot, 6)
         if (h) {
           st.fighting = true
+          log('FIGHT', h.name, 'dist', Math.round(h.position.distanceTo(bot.entity.position)), 'hp', Math.round(bot.health))
           bot.pathfinder.stop()
           try { await S.fight(bot, h, 15000) } catch (_) {} finally { st.fighting = false }
         }
@@ -175,9 +176,24 @@ function createBrain(bot, cfg, say) {
     current = null
   }
 
+  // atka hua ho (30s se same jagah) to task cancel karke thoda hatke ghoomo
+  let lastPos = null, lastMove = Date.now()
+  const watchdog = setInterval(() => {
+    if (!bot.entity) return
+    const p = bot.entity.position
+    if (!lastPos || p.distanceTo(lastPos) > 1.5) { lastPos = p.clone(); lastMove = Date.now(); return }
+    if (Date.now() - lastMove > 30000 && current && !bot.isSleeping && !st.fighting && !/smelt|build|follow/.test(current.name)) {
+      log('STUCK', current.name, 'at', p.floored().toString(), 'y-block:', (bot.blockAt(p) || {}).name, 'below:', (bot.blockAt(p.offset(0, -1, 0)) || {}).name)
+      lastMove = Date.now(); st.unstick = true
+      bot.__cancel = true; bot.pathfinder.stop(); try { bot.collectBlock.cancelTask && bot.collectBlock.cancelTask() } catch (_) {}
+      setTimeout(() => { bot.__cancel = false }, 900)
+    }
+  }, 5000)
+
   async function loop() {
     while (st.running) {
       try {
+        if (st.unstick) { st.unstick = false; bot.__cancel = false; log('unstick: exploring'); await S.explore(bot, 18).catch(() => {}) }
         bot.__cancel = false
         if (queue.length) {
           const t = queue.shift(); current = { name: t.name }; log('TASK', t.name)
@@ -205,7 +221,7 @@ function createBrain(bot, cfg, say) {
   loop()
   return {
     enqueue, cancelAll, trySleep, currentName: () => current && current.name,
-    setAutonomous: v => { st.autonomous = v }, stop: () => { st.running = false; clearInterval(reflex); clearInterval(statusTimer); cancelAll() },
+    setAutonomous: v => { st.autonomous = v }, stop: () => { st.running = false; clearInterval(reflex); clearInterval(statusTimer); clearInterval(watchdog); cancelAll() },
   }
 }
 

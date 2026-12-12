@@ -51,7 +51,15 @@ function start() {
   })
   bot.on('death', () => log('DIED'))
   bot.on('respawn', () => { log('respawned'); if (brain) brain.cancelAll() })
-  bot.on('health', () => { if (bot.health <= 0) log('health 0') })
+  let lastHp = 20
+  bot.on('health', () => {
+    if (bot.health < lastHp - 0.5) {
+      const near = Object.values(bot.entities).filter(e => e.position && e !== bot.entity && e.position.distanceTo(bot.entity.position) < 8 && e.type !== 'orb' && e.name !== 'item').map(e => e.name).slice(0, 5)
+      log(`HURT hp=${Math.round(bot.health)} water=${bot.entity.isInWater} lava=${bot.entity.isInLava} oxygen=${bot.oxygenLevel} pos=${bot.entity.position.floored()} near=[${near}]`)
+    }
+    lastHp = bot.health
+    if (bot.health <= 0) log('health 0')
+  })
   bot.on('kicked', r => log('KICKED', typeof r === 'string' ? r : JSON.stringify(r)))
   bot.on('error', e => log('ERROR', e.message))
   bot.on('end', reason => {
