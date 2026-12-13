@@ -41,6 +41,7 @@ jobs:
     env:
       MC_HOST: LendiSMP-gCV4.aternos.me
       MC_PORT: "42829"
+      STOP_AT: "2026-12-14T14:19:27Z"   # 26 ghante ka test; iske baad bot nahi chalega
       MC_USER: Builder_Bot
       MC_VERSION: ${{ github.event.inputs.version || '26.1' }}
       MC_AUTO: ${{ github.event.inputs.autonomous || '1' }}
@@ -82,7 +83,9 @@ jobs:
               if [ -f data/memory.json ] && ! cmp -s data/memory.json /tmp/memrepo/memory.json; then cp data/memory.json /tmp/memrepo/memory.json; (cd /tmp/memrepo && git add memory.json && git commit -qm "memory $(date -u +%T)" && git push -q -f origin memory) >/dev/null 2>&1 || true; fi
             done
           ) &
-          timeout "$(( MINUTES * 60 ))" node index.js || true
+          LEFT=$(( $(date -d "$STOP_AT" +%s) - $(date +%s) ))
+          RUN=$(( MINUTES * 60 )); [ "$LEFT" -lt "$RUN" ] && RUN=$LEFT
+          if [ "$RUN" -gt 0 ]; then timeout "$RUN" node index.js || true; else echo "test window khatam ($STOP_AT)"; fi
           [ -f data/memory.json ] && cp data/memory.json /tmp/memrepo/memory.json && (cd /tmp/memrepo && git add memory.json && git commit -qm "memory final" && git push -q -f origin memory) || true
           echo "---- final log tail ----"
           tail -n 100 logs/bot.log || true
@@ -96,6 +99,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          [ "$(date +%s)" -ge "$(date -d "$STOP_AT" +%s)" ] && { echo "test window khatam, chain band"; exit 0; }
           curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/run-bot.yml/dispatches" \
             -d '{"ref":"${{ github.ref_name }}","inputs":{"minutes":"345","version":"${{ github.event.inputs.version || '26.1' }}","autonomous":"${{ github.event.inputs.autonomous || '1' }}","chain":"true"}}' -w "chain dispatch http %{http_code}\n"
