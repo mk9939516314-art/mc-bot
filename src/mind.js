@@ -153,11 +153,11 @@ function create(bot, st, say, mem, api, cfg) {
     add('kit_wood', 'wooden tools', (pick < 0 && woodUnits() >= 3) ? 92 : (sword < 0 && woodUnits() >= 2 ? 55 : 0), woodKit)
     add('stone_kit', 'stone tools', pick >= 0 && pick < 2 ? 70 : 0, stoneKit, { outdoor: true, hint: () => 'patthar nahi mil raha' })
     add('toolset', 'tools poore karna', pick >= 2 && (tier('axe') < 2 || tier('shovel') < 2 || sword < 2) ? 46 : 0, async () => { await S.mineUntil(bot, ['stone', 'cobblestone'], () => c('cobblestone'), 10, { maxMs: 90000 }); return (await X.ensureToolset(bot)).length > 0 }, { outdoor: true })
-    add('base', 'ghar banana', !h ? (night() ? 94 : 56) : 0, buildHome, { surface: true, outdoor: true, hint: () => 'ghar ke liye khuli samtal jagah/saaman nahi mil raha' })
+    // ghar sirf owner ke bolne par banta hai (chat se build), khud se nahi
     add('stations', 'ghar me table/furnace/chest', h && stationsMissing() && pick >= 0 ? 37 : 0, stations)
     add('torches', 'torches', pick >= 0 && c('torch') < T('torchTarget', 6) ? 35 : 0, torches, { outdoor: true, hint: () => 'coal nahi mil raha' })
     add('blocks', 'building blocks (cobblestone)', pick >= 0 && c('cobblestone') < T('blocksTarget', 24) ? 24 : 0, async () => S.mineUntil(bot, ['stone', 'cobblestone'], () => c('cobblestone'), 48, { maxMs: 100000 }), { outdoor: true })
-    add('iron_kit', 'iron tools', pick >= 2 && pick < 3 && h ? 52 : 0, ironKit, { outdoor: true, hint: () => 'iron nahi mil raha' })
+    add('iron_kit', 'iron tools', pick >= 2 && pick < 3 ? 52 : 0, ironKit, { outdoor: true, hint: () => 'iron nahi mil raha' })
     add('bed', 'bed banana', h && !hasBedItem() && !bedPlaced() && pick >= 0 ? 41 : 0, bedRun, { surface: true, outdoor: true, hint: () => 'bhed (wool) nahi mil rahi' })
     add('iron_gear', 'shield/bucket/iron tools', pick >= 3 && !(S.hasItem(bot, 'shield') && (S.hasItem(bot, 'bucket') || S.hasItem(bot, 'water_bucket')) && tier('axe') >= 3 && tier('shovel') >= 3) ? 40 : 0, ironGear, { outdoor: true })
     add('armor', 'iron armor', pick >= 3 && !hasArmor() ? 39 : 0, armor, { outdoor: true })

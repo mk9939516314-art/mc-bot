@@ -95,6 +95,7 @@ function createBrain(bot, cfg, say) {
     if (llmOn && !aiQueue.length && now - lastPlan > PLAN_GAP) {
       lastPlan = Date.now()
       const res = await agent.decide(bot, { home: homeV() && homeV().toString(), suggest: mind.suggest(4) })
+      if (res) res.plan = res.plan.filter(a => a.action !== 'build' && a.action !== 'design') // khud se ghar nahi
       if (res && res.plan.length) { aiQueue = res.plan; log('AI PLAN', JSON.stringify(aiQueue.map(a => a.action)), '-', res.why) }
     }
     if (aiQueue.length) {

@@ -171,6 +171,7 @@ async function ensurePickaxe(bot, need, say) {
   say('Pehle sahi pickaxe banata hoon.')
   if (!S.hasAny(bot, /_pickaxe$/)) { await wood(); await S.ensurePlanks(bot, 3); await S.craft(bot, 'wooden_pickaxe', 1) }
   if (S.hasAny(bot, need)) return true
+  if (!S.hasAny(bot, /_pickaxe$/)) return false // bina pickaxe patthar se kuch nahi milta
   if (!S.hasAny(bot, stonePlus)) {
     await S.mineUntil(bot, ['stone', 'cobblestone'], () => count(bot, 'cobblestone'), 11, { maxMs: 150000 })
     await wood(); await S.craft(bot, 'stone_pickaxe', 1)

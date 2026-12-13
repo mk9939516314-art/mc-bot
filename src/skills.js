@@ -108,10 +108,11 @@ async function pickupDrops(bot, radius = 8) {
 async function mineUntil(bot, blockNames, itemCounter, target, { maxMs = 240000, maxDistance = 56 } = {}) {
   const t0 = Date.now()
   let fails = 0, got = 0
+  const skip = new Set()
   while (itemCounter() < target && Date.now() - t0 < maxMs) {
     checkCancel(bot)
     while (bot.__state && bot.__state.fighting) await sleep(300)
-    const pos = findBlocks(bot, blockNames, maxDistance, 24)
+    const pos = findBlocks(bot, blockNames, maxDistance, 24).filter(p => !skip.has(p.toString()))
     if (!pos.length) {
       log('mine: koi', blockNames[0], 'nahi mila, explore (fails', fails + ')')
       if (fails++ > 6) return false
@@ -140,7 +141,10 @@ async function mineUntil(bot, blockNames, itemCounter, target, { maxMs = 240000,
       if (fails > 12) return false
       await sleep(300)
     }
-    if (itemCounter() > before) {
+    if (itemCounter() <= before) { // collect chupchap laut aaya: bina ruke dobara ghoomne se memory bhar ke crash hota tha
+      skip.add(blocks[0].position.toString()); await sleep(250)
+      if (++fails > 12) return false
+    } else {
       fails = 0; got++; log('mine: +1', blockNames[0], 'total', itemCounter())
       if (/_ore$|^stone$|^deepslate$/.test(blockNames[0]) && got % 2 === 0 && hasAny(bot, /_pickaxe$/)) await sweep(bot).catch(e => { if (e.cancelled) throw e })
     }
@@ -178,10 +182,13 @@ async function placeItemNearby(bot, itemName) {
       try { await bot.tool.equipForBlock(t, {}); await bot.dig(t); await bot.equip(item, 'hand'); break } catch (_) {}
     }
   }
+  let tries = 0
   for (const s of spots) {
+    if (tries >= 6) break
     const target = bot.blockAt(s), below = bot.blockAt(s.offset(0, -1, 0))
     if (target && REPLACEABLE.test(target.name) && below && below.boundingBox === 'block' && !/leaves/.test(below.name)) {
-      try { await bot.lookAt(s.offset(0.5, 0.5, 0.5), true); await bot.placeBlock(below, new Vec3(0, 1, 0)); await sleep(300); const nb = bot.blockAt(s); if (nb && nb.name === itemName) { notePlaced(bot, itemName, s); return nb } } catch (e) { log('place fail', itemName, e.message) }
+      tries++
+      try { const it = bot.inventory.items().find(i => i.name === itemName); if (!it) break; await bot.equip(it, 'hand'); await bot.lookAt(s.offset(0.5, 0.5, 0.5), true); await bot.placeBlock(below, new Vec3(0, 1, 0)); await sleep(300); const nb = bot.blockAt(s); if (nb && nb.name === itemName) { notePlaced(bot, itemName, s); return nb } } catch (e) { log('place fail', itemName, e.message) }
     }
   }
   log('placeItemNearby: jagah nahi mili for', itemName)
