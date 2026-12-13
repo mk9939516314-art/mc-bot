@@ -133,7 +133,7 @@ function create(bot, st, say, mem, api, cfg) {
     await S.goto(bot, new goals.GoalXZ(Math.floor(best[0]), Math.floor(best[1])), 70000)
     return true
   }
-  const farPlaced = () => { const h = homeV(), me = bot.entity.position; return (mem.data.placed || []).filter(p => /^(crafting_table|furnace)$/.test(p.type) && (!h || Math.hypot(h.x - p.x, h.z - p.z) > 25) && Math.hypot(me.x - p.x, me.z - p.z) < 70) }
+  const farPlaced = () => { const h = homeV(), me = bot.entity.position; return (mem.data.placed || []).filter(p => /^(crafting_table|furnace)$/.test(p.type) && (!h || Math.hypot(h.x - p.x, h.z - p.z) > 25) && Math.hypot(me.x - p.x, me.z - p.z) < 70 && Math.hypot(me.x - p.x, me.z - p.z) > 20) }
   async function reclaim() { const p = farPlaced()[0]; if (!p) return false; return S.reclaimBlock(bot, new Vec3(p.x, p.y, p.z)) }
   async function stash() { await goHome(3); const n = await X.stash(bot, say); const d = await X.dropJunk(bot); return n + d > 0 }
   async function sortInv() { lastSort = Date.now(); await X.sortInventory(bot); return true }

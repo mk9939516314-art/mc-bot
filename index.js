@@ -35,7 +35,9 @@ function start() {
 
   bot.loadPlugin(pathfinder); bot.loadPlugin(tool); bot.loadPlugin(collectBlock); bot.loadPlugin(pvp); bot.loadPlugin(armorManager)
 
+  const joinTimer = setTimeout(() => { log('join timeout: server off/starting ho sakta hai'); try { bot.end() } catch (_) {} finish('join timeout') }, 90000)
   bot.once('spawn', () => {
+    clearTimeout(joinTimer)
     log('Spawned at', bot.entity.position.floored().toString(), 'version', bot.version)
     delay = cfg.reconnectBaseMs
     if (SAFE) { log('SAFE mode: brain off'); return }
@@ -66,11 +68,13 @@ function start() {
   })
   bot.on('kicked', r => log('KICKED', typeof r === 'string' ? r : JSON.stringify(r)))
   bot.on('error', e => log('ERROR', e.message))
-  bot.on('end', reason => {
+  bot.on('end', finish)
+  function finish(reason) {
     if (ended) return; ended = true
+    clearTimeout(joinTimer)
     log('Disconnected:', reason, `-> reconnect in ${delay / 1000}s`)
     if (brain) brain.stop()
     setTimeout(start, delay); delay = Math.min(delay * 2, cfg.reconnectMaxMs)
-  })
+  }
 }
 start()

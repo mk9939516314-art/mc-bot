@@ -163,11 +163,32 @@ async function tunnel(bot, dir, len) {
   return 'ok'
 }
 
+// ore ke liye zaroori pickaxe khud banao: wood -> stone -> iron
+async function ensurePickaxe(bot, need, say) {
+  if (S.hasAny(bot, need)) return true
+  const stonePlus = /^(stone|iron|diamond|netherite)_pickaxe$/
+  const wood = async () => { if (S.logCount(bot) * 4 + S.plankCount(bot) < 12) await S.getLogs(bot, 4); await S.ensureSticks(bot, 4) }
+  say('Pehle sahi pickaxe banata hoon.')
+  if (!S.hasAny(bot, /_pickaxe$/)) { await wood(); await S.ensurePlanks(bot, 3); await S.craft(bot, 'wooden_pickaxe', 1) }
+  if (S.hasAny(bot, need)) return true
+  if (!S.hasAny(bot, stonePlus)) {
+    await S.mineUntil(bot, ['stone', 'cobblestone'], () => count(bot, 'cobblestone'), 11, { maxMs: 150000 })
+    await wood(); await S.craft(bot, 'stone_pickaxe', 1)
+  }
+  if (S.hasAny(bot, need)) return true
+  const iron = () => count(bot, 'raw_iron') + count(bot, 'iron_ingot')
+  if (iron() < 3) await mineOre(bot, 'iron', 3 - iron(), say)
+  if (count(bot, 'cobblestone') < 8) await S.mineUntil(bot, ['stone', 'cobblestone'], () => count(bot, 'cobblestone'), 8, { maxMs: 90000 })
+  if (count(bot, 'iron_ingot') < 3) await S.smelt(bot, 'raw_iron', 3 - count(bot, 'iron_ingot'))
+  await wood(); await S.craft(bot, 'iron_pickaxe', 1)
+  return S.hasAny(bot, need)
+}
+
 // Ore mining: sahi Y level pe ja ke tunnel, ore dikhe to nikalo, phir surface wapas
 async function mineOre(bot, key, n = 5, say = () => {}) {
   const o = ORES[key]
   if (!o) return false
-  if (!S.hasAny(bot, o.pick)) { say(`${key} ke liye behtar pickaxe chahiye.`); return false }
+  if (!(await ensurePickaxe(bot, o.pick, say))) { say(`${key} ke liye pickaxe nahi ban paaya.`); return false }
   const have = () => count(bot, o.item) + (key === 'iron' ? count(bot, 'iron_ingot') : 0)
   const target = have() + n
   const t0 = Date.now()
@@ -177,9 +198,11 @@ async function mineOre(bot, key, n = 5, say = () => {}) {
   const seen = () => bot.__world ? bot.__world.far(key) : (S.findBlocks(bot, o.blocks, 48, 1)[0] ? { dist: 0 } : null)
   const k0 = seen()
   if (k0) say(`${key} dikh raha hai (~${k0.dist} blocks ${k0.dir || ''}), seedha ja raha hoon.`)
-  else await descendTo(bot, mem ? mem.bestY(key, o.y) : o.y)
+  // gehra ore: seedha path nahi banta, pehle staircase se us level tak utro
+  const goalY = k0 && k0.y !== undefined ? k0.y : (mem ? mem.bestY(key, o.y) : o.y)
+  if (bot.entity.position.y - goalY > 8) await descendTo(bot, goalY, 300000)
   let dir = DIRS4[Math.floor(Math.random() * 4)], tunnels = 0
-  while (have() < target && Date.now() - t0 < 200000) {
+  while (have() < target && Date.now() - t0 < 600000) {
     checkCancel(bot)
     const sd = seen()
     if (sd) {

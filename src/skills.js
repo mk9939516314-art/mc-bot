@@ -221,7 +221,6 @@ async function craft(bot, itemName, wanted = 1) {
   const item = bot.registry.itemsByName[itemName]
   if (!item) return false
   const have0 = count(bot, itemName)
-  const hadTable = !!nearestTable(bot, 24)
   const attempt = async (table) => {
     const recipes = bot.recipesFor(item.id, null, 1, table)
     for (const r of recipes.slice(0, 3)) {
@@ -236,9 +235,7 @@ async function craft(bot, itemName, wanted = 1) {
   const table = await ensureTable(bot)
   if (!table) { log('craft: no table for', itemName); return false }
   if (bot.entity.position.distanceTo(table.position) > 3.5) await gotoNear(bot, table.position, 2, 20000)
-  const r = await attempt(table)
-  if (!hadTable && table && farFromHome(bot)) await reclaimBlock(bot, table.position).catch(() => {})
-  return r
+  return attempt(table) // table yahin rehne do; door jaane par mind ka 'reclaim' utha lega
 }
 
 async function ensureSticks(bot, n) {
@@ -399,7 +396,6 @@ async function smelt(bot, inputName, n) {
   const input = bot.inventory.items().find(i => i.name === inputName)
   if (!input) return false
   n = Math.min(n, input.count)
-  const hadFurnace = !!bot.findBlock({ matching: bot.registry.blocksByName.furnace.id, maxDistance: 24 })
   const furnaceBlock = await ensureFurnace(bot)
   if (!furnaceBlock) return false
   await gotoNear(bot, furnaceBlock.position, 2, 20000)
@@ -419,7 +415,6 @@ async function smelt(bot, inputName, n) {
     }
     if (furnace.outputItem()) { try { await furnace.takeOutput() } catch (_) {} }
   } finally { try { furnace.close() } catch (_) {} }
-  if (!hadFurnace && farFromHome(bot)) await reclaimBlock(bot, furnaceBlock.position).catch(() => {})
   return true
 }
 

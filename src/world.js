@@ -55,7 +55,7 @@ function install(bot) {
       const l = map.cats[cat]; if (!l || !l.length) return null
       const me = bot.entity.position
       let best = null, bd = 1e9
-      for (const p of l) { const d = p.distanceTo(me); if (d < bd) { bd = d; best = p } }
+      for (const p of l) { const b = bot.blockAt(p); if (b && !CATS[cat].includes(b.name)) continue; const d = p.distanceTo(me); if (d < bd) { bd = d; best = p } } // khode ja chuke block chhodo
       return best && { pos: best, dist: Math.round(bd), dir: compass(best.x - me.x, best.z - me.z), y: best.y, count: l.length }
     },
     describe(short = false) {
