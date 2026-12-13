@@ -28,6 +28,12 @@ function load() {
     bestY(key, def) { const o = d.oreY[key]; if (!o) return def; const e = Object.entries(o).sort((a, b) => b[1] - a[1])[0]; return e && e[1] >= 3 ? parseInt(e[0], 10) : def },
     lesson(t) { d.lessons.push(`${new Date().toISOString().slice(5, 16)} ${t}`); if (d.lessons.length > 60) d.lessons.shift() },
     unknownMsg(u, t) { d.unknown.push({ u, t, at: Date.now() }); if (d.unknown.length > 30) d.unknown.shift() },
+    // naya world (server reset/shift) ho to world-specific yaaddasht saaf; skills/insights/tune bachaye
+    checkWorld(fp) {
+      if (d.world === fp) return false
+      log('MEMORY: world badla ho sakta hai (', d.world, '->', fp, ') -> ghar/POI/visited reset, skills & seekh safe')
+      d.world = fp; d.home = null; d.stations = {}; d.pois = []; d.placed = []; d.deaths = []; d.oreY = {}; visited.clear(); api.save(); return true
+    },
     save() { try { d.visited = [...visited]; fs.writeFileSync(FILE, JSON.stringify(d)) } catch (e) { log('memory save fail', e.message) } },
   }
   setInterval(() => api.save(), 20000).unref()

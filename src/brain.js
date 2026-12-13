@@ -16,6 +16,7 @@ const { Vec3 } = S
 function createBrain(bot, cfg, say) {
   const st = bot.__state = { fighting: false, autonomous: cfg.autonomous, running: true }
   const mem = bot.__mem = Memory.load()
+  try { mem.checkWorld([bot.game && bot.game.dimension, bot.game && bot.game.hashedSeed != null ? String(bot.game.hashedSeed) : '', bot.spawnPoint ? bot.spawnPoint.floored().toString() : ''].join('|')) } catch (e) { log('world check err', e.message) }
   const queue = []
   let current = null, aiQueue = [], lastPlan = 0
   const PLAN_GAP = parseInt(process.env.AI_PLAN_GAP_MS || '45000', 10)

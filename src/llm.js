@@ -42,6 +42,23 @@ function parseDur(h) { // "7m12.5s" / "1.2s" / "850ms" / seconds
   return ms
 }
 
+let discovered = false
+async function discover() {
+  if (discovered || !KEY) return
+  discovered = true
+  try {
+    const r = await fetch(BASE + '/models', { headers: { Authorization: 'Bearer ' + KEY }, signal: AbortSignal.timeout(8000) })
+    if (!r.ok) { log('llm discover http', r.status); return }
+    const ids = ((await r.json()).data || []).map(m => String(m.id).replace(/^models\//, '')).filter(id => !/whisper|tts|guard|embed|moderation|playai|orpheus|vision|image|safeguard/i.test(id))
+    log('LLM models available:', ids.join(', ').slice(0, 400))
+    const pick = re => ids.find(id => re.test(id))
+    if (!SMART.some(m => ids.includes(m))) { const x = [/llama-3\.3-70b/i, /gpt-oss-120b/i, /70b/i, /qwen.*32b/i, /llama-?4/i, /pro/i].map(pick).find(Boolean); if (x) SMART.splice(0, SMART.length, x) }
+    if (!FAST.some(m => ids.includes(m))) { const x = [/8b-instant/i, /gpt-oss-20b/i, /8b/i, /flash-lite/i, /mini/i, /instant/i, /small/i].map(pick).find(Boolean); if (x) FAST.splice(0, FAST.length, x); else FAST.splice(0, FAST.length, ...SMART) }
+    if (FAST[0] === SMART[0]) GAP.fast = Math.max(GAP.fast, 60000)
+    log('LLM chosen: smart', SMART.join(','), '| fast', FAST.join(','))
+  } catch (e) { log('llm discover fail', e.message) }
+}
+
 async function check() {
   if (KEY) return !authFailed
   if (Date.now() - localChecked < 30000) return localOk
@@ -54,17 +71,19 @@ const info = () => ({ provider, smart: SMART, fast: FAST, hasKey: !!KEY, calls: 
 // tier: 'fast' (routine, sasta) ya 'smart' (design/lookup/chat). smart fast pe gir sakta hai, fast smart pe nahi.
 async function chat(system, user, { tier = 'fast', maxTokens = 250, timeoutMs = 30000, temperature = 0.3 } = {}) {
   if (!(await check())) return null
+  await discover()
   const models = tier === 'smart' ? [...SMART.map(m => [m, 'smart']), ...FAST.map(m => [m, 'fast'])] : FAST.map(m => [m, 'fast'])
   for (const [m, t] of models) {
     const s = S_(m)
     if (s.dead || s.cool > Date.now() || !budgetOk(m, t)) continue
     const wait = GAP[t] - (Date.now() - s.last); if (wait > 0) await new Promise(r => setTimeout(r, wait))
     s.last = Date.now()
+    const reasoning = /gpt-oss|qwen3|deepseek-r1/i.test(m) && !s.noReason
     try {
       const r = await fetch(BASE + '/chat/completions', {
         method: 'POST', signal: AbortSignal.timeout(timeoutMs),
         headers: { 'Content-Type': 'application/json', ...(KEY ? { Authorization: 'Bearer ' + KEY } : {}) },
-        body: JSON.stringify({ model: m, temperature, max_tokens: maxTokens, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] })
+        body: JSON.stringify({ model: m, temperature, max_tokens: maxTokens + (reasoning ? 700 : 0), ...(reasoning ? { reasoning_effort: 'low' } : {}), messages: [{ role: 'system', content: system }, { role: 'user', content: user }] })
       })
       totalCalls++
       if (r.status === 429) {
@@ -75,7 +94,7 @@ async function chat(system, user, { tier = 'fast', maxTokens = 250, timeoutMs = 
         log(`llm ${m}: rate limit, cooldown ${Math.round(ms / 1000)}s -> next model/autopilot`)
         continue
       }
-      if (r.status === 404 || r.status === 400) { const txt = (await r.text()).slice(0, 200); if (/model|decommission|not found/i.test(txt)) { s.dead = true; log('llm model dead:', m, txt) } else log('llm 400', txt); continue }
+      if (r.status === 404 || r.status === 400) { const txt = (await r.text()).slice(0, 200); if (/reasoning/i.test(txt)) { s.noReason = true; log('llm: reasoning_effort support nahi', m); continue } if (/model|decommission|not found/i.test(txt)) { s.dead = true; log('llm model dead:', m, txt) } else log('llm 400', txt); continue }
       if (r.status === 401 || r.status === 403) { authFailed = true; log('llm AUTH FAILED - key check karo (autopilot chalega)'); return null }
       if (!r.ok) { s.cool = Date.now() + 15000; log('llm http', r.status); continue }
       const j = await r.json()
