@@ -141,27 +141,27 @@ function create(bot, st, say, mem, api, cfg) {
     const add = (id, label, u, run, o = {}) => { if (u > 0) N.push({ id, label, u, run, ...o }) }
     const pick = tier('pickaxe'), sword = tier('sword'), hp = bot.health, foodN = S.foodCount(bot), h = homeV()
     const lastDeath = mem.data.deaths[mem.data.deaths.length - 1]
-    add('recover', 'maut wala saaman wapas', lastDeath && !lastDeath.recovered && Date.now() - lastDeath.t < 240000 ? 86 : 0, recover, { outdoor: true })
+    add('recover', 'maut wala saaman wapas', lastDeath && !lastDeath.recovered && Date.now() - lastDeath.t < 240000 ? 86 : 0, recover, { surface: true, outdoor: true })
     add('heal', 'sehat theek kar raha hoon', hp < 10 && !hostileNear() ? 68 : 0, heal, { free: true })
     add('sleep', 'raat hai, so raha hoon', night() && h && (hasBedItem() || bedPlaced()) ? 90 : 0, sleepNight, { free: true })
     add('night_stay', 'raat me ghar ke andar', night() && h && !(hasBedItem() || bedPlaced()) ? (nearHome() ? 34 : 82) : 0, nightStay, { free: true })
     add('food', 'khana jama', foodN < 3 ? 74 + (bot.food < 10 ? 14 : 0) : foodN < 6 ? 38 : 0, async () => S.huntFood(bot, 8, 90000), { outdoor: true, hint: () => 'jaanwar nahi mil rahe' })
-    add('wood', 'lakdi jama', pick < 0 && woodUnits() < 5 ? 88 : woodUnits() < 6 ? 30 : 0, getWood, { outdoor: true, hint: () => 'ped nahi mil rahe' })
+    add('wood', 'lakdi jama', pick < 0 && woodUnits() < 5 ? 88 : woodUnits() < 6 ? 30 : 0, getWood, { surface: true, outdoor: true, hint: () => 'ped nahi mil rahe' })
     add('kit_wood', 'wooden tools', (pick < 0 && woodUnits() >= 3) ? 92 : (sword < 0 && woodUnits() >= 2 ? 55 : 0), woodKit)
     add('stone_kit', 'stone tools', pick >= 0 && pick < 2 ? 70 : 0, stoneKit, { outdoor: true, hint: () => 'patthar nahi mil raha' })
     add('toolset', 'tools poore karna', pick >= 2 && (tier('axe') < 2 || tier('shovel') < 2 || sword < 2) ? 46 : 0, async () => { await S.mineUntil(bot, ['stone', 'cobblestone'], () => c('cobblestone'), 10, { maxMs: 90000 }); return (await X.ensureToolset(bot)).length > 0 }, { outdoor: true })
-    add('base', 'ghar banana', !h ? (night() ? 94 : 56) : 0, buildHome, { outdoor: true, hint: () => 'ghar ke liye khuli samtal jagah/saaman nahi mil raha' })
+    add('base', 'ghar banana', !h ? (night() ? 94 : 56) : 0, buildHome, { surface: true, outdoor: true, hint: () => 'ghar ke liye khuli samtal jagah/saaman nahi mil raha' })
     add('stations', 'ghar me table/furnace/chest', h && stationsMissing() && pick >= 0 ? 37 : 0, stations)
     add('torches', 'torches', pick >= 0 && c('torch') < 6 ? 35 : 0, torches, { outdoor: true, hint: () => 'coal nahi mil raha' })
     add('blocks', 'building blocks (cobblestone)', pick >= 0 && c('cobblestone') < 24 ? 24 : 0, async () => S.mineUntil(bot, ['stone', 'cobblestone'], () => c('cobblestone'), 48, { maxMs: 100000 }), { outdoor: true })
     add('iron_kit', 'iron tools', pick >= 2 && pick < 3 && h ? 52 : 0, ironKit, { outdoor: true, hint: () => 'iron nahi mil raha' })
-    add('bed', 'bed banana', h && !hasBedItem() && !bedPlaced() && pick >= 0 ? 41 : 0, bedRun, { outdoor: true, hint: () => 'bhed (wool) nahi mil rahi' })
+    add('bed', 'bed banana', h && !hasBedItem() && !bedPlaced() && pick >= 0 ? 41 : 0, bedRun, { surface: true, outdoor: true, hint: () => 'bhed (wool) nahi mil rahi' })
     add('iron_gear', 'shield/bucket/iron tools', pick >= 3 && !(S.hasItem(bot, 'shield') && (S.hasItem(bot, 'bucket') || S.hasItem(bot, 'water_bucket')) && tier('axe') >= 3 && tier('shovel') >= 3) ? 40 : 0, ironGear, { outdoor: true })
     add('armor', 'iron armor', pick >= 3 && !hasArmor() ? 39 : 0, armor, { outdoor: true })
     add('diamond', 'diamond dhundhna', pick >= 3 && hasArmor() && c('diamond') < 5 ? 31 : 0, diamonds, { outdoor: true, hint: () => 'diamond nahi dikha' })
     add('stash', 'saaman chest me rakhna', h && bot.inventory.emptySlotCount() < 4 ? 62 : 0, stash)
     add('sort', 'inventory sort', Date.now() - lastSort > 300000 ? 14 : 0, sortInv, { free: true })
-    add('explore', 'nayi jagah dekhna / seekhna', 17, exploreLearn, { outdoor: true, free: false })
+    add('explore', 'nayi jagah dekhna / seekhna', 17, exploreLearn, { surface: true, outdoor: true, free: false })
     return N
   }
 
@@ -170,7 +170,7 @@ function create(bot, st, say, mem, api, cfg) {
   async function step() {
     const now = Date.now()
     let list = compute()
-    if (night()) list.forEach(n => { if (n.outdoor && n.id !== 'food') n.u *= 0.3 })
+    if (night()) list.forEach(n => { if (n.surface) n.u *= 0.3 })
     list = list.filter(n => !(cd[n.id] && cd[n.id].until > now)).map(n => ({ ...n, score: n.u + Math.random() * 3 - (n.id === lastId ? Math.min(repeat, 4) * 2 : 0) }))
     list.sort((a, b) => b.score - a.score)
     const n = list[0]
