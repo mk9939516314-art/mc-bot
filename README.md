@@ -60,3 +60,14 @@ Fixed goal-list hata di. Ab bot har cycle me halat dekh ke sabse zaroori need ch
 saaman, iron/diamond, explore...), chhota step karta hai aur phir dobara sochta hai. Fail ho to cooldown + naya tareeka + owner se madad.
 Yaad rakhta hai (data/memory.json; GitHub me `memory` branch par save hota hai): ghar, table/furnace/chest/bed, ore/village/lava jagah,
 kahan ghooma, kab-kahan mara (saaman wapas lata hai), kis Y par kaunsa ore mila. Owner: MC_OWNERS (default RedshotOG) ki baat bina prefix ke sunta hai.
+
+## AI controller + self-development (LLM key ke saath)
+- `LLM_KEY` (Groq/Gemini/OpenRouter) hone par LLM bot ko control karta hai: har ~45s me game state + mind ke suggestions dekh ke 1-5 action ka plan
+  (1 call = kai minute ka kaam, token bachta hai). Limit (429) aane par model badalta hai, phir mind akela chalta hai - bot kabhi rukta nahi.
+- Owner (`MC_OWNERS`) ki har baat LLM samajhta hai: jawab + plan. Bina key ke rules/small-talk.
+- `new_skill`: bot khud JS skill likhta hai, worker-thread sandbox me test karta hai, kaam kare to `data/memory.json` me save (baad me `run_skill`).
+  Skill sirf `api` (goto, dig, place, mine, craft, attack...) use kar sakta hai: require/process/fetch/eval band, timeout, call limit.
+- Reflection: har ~25 min / maut ke baad LLM lessons dekh ke insights + tune (food/torch/blocks targets, night mining, explore range) badalta hai.
+- Core code (src/) bot khud nahi badalta - jaan boojh kar (ek galat patch bot ko hamesha ke liye maar sakta hai). Naye kaam skills se aate hain.
+- Raste me kimti ore (coal/iron/diamond...) bhi nikalta hai; inventory bhari ho to sabse sasti cheez phenkta hai; remote table/furnace wapas utha leta hai.
+- Version: server 26.x ho to `MC_VERSION=26.1` (mineflayer ka latest; ViaBackwards chahiye).

@@ -22,6 +22,7 @@ function create(bot, st, say, mem, api, cfg) {
   const tier = kind => { const t = bot.inventory.items().filter(i => i.name.endsWith('_' + kind)).map(i => TIERS.findIndex(x => i.name.startsWith(x))); return t.length ? Math.max(...t) : -1 }
   const F = id => (cd[id] && cd[id].fails) || 0
   const owner = (cfg.owners && cfg.owners[0]) || ''
+  const T = (k, d) => { const v = mem.data.tune && mem.data.tune[k]; return Number.isFinite(v) ? v : d }
   const hasBedItem = () => has(/_bed$/)
   const bedPlaced = () => !!mem.data.stations.bed
   const hostileNear = () => !!S.nearestHostile(bot, 12)
@@ -121,7 +122,7 @@ function create(bot, st, say, mem, api, cfg) {
   }
   async function heal() { await S.eat(bot).catch(() => {}); await sleep(8000); return true }
   async function exploreLearn() {
-    const me = bot.entity.position, dist = 55 + 15 * Math.min(F('explore'), 6)
+    const me = bot.entity.position, dist = T('exploreBase', 55) + 15 * Math.min(F('explore'), 6)
     let best = null, bs = 1e9
     for (let k = 0; k < 6; k++) {
       const a = (k / 6) * Math.PI * 2 + Math.random() * 0.4
@@ -132,6 +133,8 @@ function create(bot, st, say, mem, api, cfg) {
     await S.goto(bot, new goals.GoalXZ(Math.floor(best[0]), Math.floor(best[1])), 70000)
     return true
   }
+  const farPlaced = () => { const h = homeV(), me = bot.entity.position; return (mem.data.placed || []).filter(p => /^(crafting_table|furnace)$/.test(p.type) && (!h || Math.hypot(h.x - p.x, h.z - p.z) > 25) && Math.hypot(me.x - p.x, me.z - p.z) < 70) }
+  async function reclaim() { const p = farPlaced()[0]; if (!p) return false; return S.reclaimBlock(bot, new Vec3(p.x, p.y, p.z)) }
   async function stash() { await goHome(3); const n = await X.stash(bot, say); const d = await X.dropJunk(bot); return n + d > 0 }
   async function sortInv() { lastSort = Date.now(); await X.sortInventory(bot); return true }
 
@@ -145,20 +148,21 @@ function create(bot, st, say, mem, api, cfg) {
     add('heal', 'sehat theek kar raha hoon', hp < 10 && !hostileNear() ? 68 : 0, heal, { free: true })
     add('sleep', 'raat hai, so raha hoon', night() && h && (hasBedItem() || bedPlaced()) ? 90 : 0, sleepNight, { free: true })
     add('night_stay', 'raat me ghar ke andar', night() && h && !(hasBedItem() || bedPlaced()) ? (nearHome() ? 34 : 82) : 0, nightStay, { free: true })
-    add('food', 'khana jama', foodN < 3 ? 74 + (bot.food < 10 ? 14 : 0) : foodN < 6 ? 38 : 0, async () => S.huntFood(bot, 8, 90000), { outdoor: true, hint: () => 'jaanwar nahi mil rahe' })
+    add('food', 'khana jama', foodN < 3 ? 74 + (bot.food < 10 ? 14 : 0) : foodN < T('foodTarget', 6) ? 38 : 0, async () => S.huntFood(bot, 8, 90000), { outdoor: true, hint: () => 'jaanwar nahi mil rahe' })
     add('wood', 'lakdi jama', pick < 0 && woodUnits() < 5 ? 88 : woodUnits() < 6 ? 30 : 0, getWood, { surface: true, outdoor: true, hint: () => 'ped nahi mil rahe' })
     add('kit_wood', 'wooden tools', (pick < 0 && woodUnits() >= 3) ? 92 : (sword < 0 && woodUnits() >= 2 ? 55 : 0), woodKit)
     add('stone_kit', 'stone tools', pick >= 0 && pick < 2 ? 70 : 0, stoneKit, { outdoor: true, hint: () => 'patthar nahi mil raha' })
     add('toolset', 'tools poore karna', pick >= 2 && (tier('axe') < 2 || tier('shovel') < 2 || sword < 2) ? 46 : 0, async () => { await S.mineUntil(bot, ['stone', 'cobblestone'], () => c('cobblestone'), 10, { maxMs: 90000 }); return (await X.ensureToolset(bot)).length > 0 }, { outdoor: true })
     add('base', 'ghar banana', !h ? (night() ? 94 : 56) : 0, buildHome, { surface: true, outdoor: true, hint: () => 'ghar ke liye khuli samtal jagah/saaman nahi mil raha' })
     add('stations', 'ghar me table/furnace/chest', h && stationsMissing() && pick >= 0 ? 37 : 0, stations)
-    add('torches', 'torches', pick >= 0 && c('torch') < 6 ? 35 : 0, torches, { outdoor: true, hint: () => 'coal nahi mil raha' })
-    add('blocks', 'building blocks (cobblestone)', pick >= 0 && c('cobblestone') < 24 ? 24 : 0, async () => S.mineUntil(bot, ['stone', 'cobblestone'], () => c('cobblestone'), 48, { maxMs: 100000 }), { outdoor: true })
+    add('torches', 'torches', pick >= 0 && c('torch') < T('torchTarget', 6) ? 35 : 0, torches, { outdoor: true, hint: () => 'coal nahi mil raha' })
+    add('blocks', 'building blocks (cobblestone)', pick >= 0 && c('cobblestone') < T('blocksTarget', 24) ? 24 : 0, async () => S.mineUntil(bot, ['stone', 'cobblestone'], () => c('cobblestone'), 48, { maxMs: 100000 }), { outdoor: true })
     add('iron_kit', 'iron tools', pick >= 2 && pick < 3 && h ? 52 : 0, ironKit, { outdoor: true, hint: () => 'iron nahi mil raha' })
     add('bed', 'bed banana', h && !hasBedItem() && !bedPlaced() && pick >= 0 ? 41 : 0, bedRun, { surface: true, outdoor: true, hint: () => 'bhed (wool) nahi mil rahi' })
     add('iron_gear', 'shield/bucket/iron tools', pick >= 3 && !(S.hasItem(bot, 'shield') && (S.hasItem(bot, 'bucket') || S.hasItem(bot, 'water_bucket')) && tier('axe') >= 3 && tier('shovel') >= 3) ? 40 : 0, ironGear, { outdoor: true })
     add('armor', 'iron armor', pick >= 3 && !hasArmor() ? 39 : 0, armor, { outdoor: true })
     add('diamond', 'diamond dhundhna', pick >= 3 && hasArmor() && c('diamond') < 5 ? 31 : 0, diamonds, { outdoor: true, hint: () => 'diamond nahi dikha' })
+    add('reclaim', 'purane table/furnace wapas uthana', farPlaced().length ? 23 : 0, reclaim, { outdoor: true })
     add('stash', 'saaman chest me rakhna', h && bot.inventory.emptySlotCount() < 4 ? 62 : 0, stash)
     add('sort', 'inventory sort', Date.now() - lastSort > 300000 ? 14 : 0, sortInv, { free: true })
     add('explore', 'nayi jagah dekhna / seekhna', 17, exploreLearn, { surface: true, outdoor: true, free: false })
@@ -170,7 +174,7 @@ function create(bot, st, say, mem, api, cfg) {
   async function step() {
     const now = Date.now()
     let list = compute()
-    if (night()) list.forEach(n => { if (n.surface) n.u *= 0.3 })
+    if (night()) list.forEach(n => { if (n.surface || (n.outdoor && T('nightMining', 1) === 0)) n.u *= 0.3 })
     list = list.filter(n => !(cd[n.id] && cd[n.id].until > now)).map(n => ({ ...n, score: n.u + Math.random() * 3 - (n.id === lastId ? Math.min(repeat, 4) * 2 : 0) }))
     list.sort((a, b) => b.score - a.score)
     const n = list[0]
@@ -196,6 +200,7 @@ function create(bot, st, say, mem, api, cfg) {
       say(`${owner ? owner + ', ' : ''}mujhe "${n.label}" me dikkat aa rahi hai${n.hint ? ' (' + n.hint() + ')' : ''}. Madad kar sakte ho? (jaise: "mujhe lakdi do" ya "ped dikhao")`)
     }
   }
-  return { step, state, blockedCount: () => Object.values(cd).filter(x => x.fails >= 2 && x.until > Date.now()).length, F }
+  const suggest = (k = 4) => { const now = Date.now(); return compute().filter(n => !(cd[n.id] && cd[n.id].until > now)).sort((a, b) => b.u - a.u).slice(0, k).map(n => `${n.id}(${Math.round(n.u)})`).join(', ') }
+  return { step, suggest, state, blockedCount: () => Object.values(cd).filter(x => x.fails >= 2 && x.until > Date.now()).length, F }
 }
 module.exports = { create }

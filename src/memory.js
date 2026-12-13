@@ -7,7 +7,7 @@ function load() {
   fs.mkdirSync(path.dirname(FILE), { recursive: true })
   let d = {}
   try { d = JSON.parse(fs.readFileSync(FILE, 'utf8')) } catch (_) {}
-  d = Object.assign({ home: null, stations: {}, pois: [], visited: [], deaths: [], oreY: {}, lessons: [], unknown: [], requests: [], stats: { runs: 0, deaths: 0, builds: 0 } }, d)
+  d = Object.assign({ home: null, stations: {}, pois: [], visited: [], deaths: [], oreY: {}, lessons: [], unknown: [], requests: [], placed: [], skills: {}, insights: [], tune: {}, notes: {}, stats: { runs: 0, deaths: 0, builds: 0 } }, d)
   d.stats.runs++
   const visited = new Set(d.visited)
   const api = {

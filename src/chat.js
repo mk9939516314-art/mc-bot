@@ -7,6 +7,7 @@ const { Vec3 } = S
 const { ITEMS, ORES, findItem } = require('./items')
 const X = require('./skills2')
 const P = require('./pvp')
+const agent = require('./agent')
 const ST = require('./structures')
 const B2 = B
 
@@ -127,6 +128,8 @@ function makeChat(bot, brain, cfg, log) {
   }
 
   let lastMsg = { k: '', t: 0 }
+  const hist = []
+  let lastFallback = 0
   const ORE_WORDS = { coal: 'coal', koyla: 'coal', copper: 'copper', iron: 'iron', loha: 'iron', lapis: 'lapis', gold: 'gold', sona: 'gold', redstone: 'redstone', diamond: 'diamond', heera: 'diamond', emerald: 'emerald', lava: 'lava', village: 'village', gaon: 'village', spawner: 'spawner', chest: 'chest', paani: 'water', water: 'water', ped: 'trees', tree: 'trees', wood: 'trees' }
   function smallTalk(text, username) {
     const m = text.toLowerCase(), mem = bot.__mem, mind = brain.mind
@@ -160,6 +163,20 @@ function makeChat(bot, brain, cfg, log) {
     if (!addressed) return
     const text = message.replace(/^!/, '').replace(new RegExp(bot.username.replace(/_/g, '[_ ]?'), 'ig'), '').trim()
     log('CHAT', username, text)
+    // LLM se seedhi baat (key/limit theek ho to): samajhna + jawab + plan, sab. "!" wale aur "stop" rules se turant.
+    const quick = /^(stop|ruk|ruko|ruk ja|cancel|bas)\b/i.test(text)
+    if (!quick && !/^!/.test(message) && await llm.check()) {
+      const r = await agent.handleRequest(bot, username, text, hist).catch(e => { log('handleRequest err', e.message); return null })
+      if (r) {
+        hist.push({ who: username, text }); if (r.reply) { hist.push({ who: bot.username, text: r.reply }); say(r.reply) }
+        if (hist.length > 14) hist.splice(0, hist.length - 14)
+        if (bot.__mem) { bot.__mem.data.requests.push({ u: username, t: text.slice(0, 80), a: 'llm', at: Date.now() }); if (bot.__mem.data.requests.length > 40) bot.__mem.data.requests.shift() }
+        if (r.plan.length) brain.enqueue('ai: ' + text.slice(0, 24), async () => {
+          for (const act of r.plan) { S.checkCancel(bot); const ok = await agent.execute(bot, brain.api, act, say); if (!ok && act.action !== 'say') { say(`${act.action} nahi ho paaya.`); bot.__mem && bot.__mem.lesson(`owner request fail: ${act.action}`); break } }
+        }, true)
+        return
+      }
+    }
     let cmd = parseRules(text)
     if (!cmd) { const t = smallTalk(text, username); if (t) cmd = { action: 'chat', reply: t } }
     if (!cmd) {
@@ -167,6 +184,8 @@ function makeChat(bot, brain, cfg, log) {
       if (!cmd) {
         if (bot.__mem) bot.__mem.unknownMsg(username, text)
         const w = Object.keys(ORE_WORDS).find(k => text.toLowerCase().includes(k))
+        if (Date.now() - lastFallback < 60000) { say('Phir se bolo? Thoda seedha likho.'); return }
+        lastFallback = Date.now()
         say(w ? `${username}, "${w}" chahiye? Bolo: "mujhe 5 ${ORE_WORDS[w] === 'trees' ? 'wood' : ORE_WORDS[w]} chahiye" ya "${w} kahan hai".` : `Poori tarah nahi samjha: "${text.slice(0, 60)}". Seedha bolo, jaise "mujhe 10 wood chahiye", "ghar bana", "kya kar raha hai", "diamond kahan hai", "pvp NAME". Maine isko yaad rakh liya.`)
         return
       }

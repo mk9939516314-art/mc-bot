@@ -7,6 +7,8 @@ const Surv = require('./survival')
 const World = require('./world')
 const Memory = require('./memory')
 const Mind = require('./mind')
+const P = require('./pvp')
+const { findItem, ORES } = require('./items')
 const { sleep } = require('./util')
 const log = require('./log')
 const { Vec3 } = S
@@ -16,7 +18,10 @@ function createBrain(bot, cfg, say) {
   const mem = bot.__mem = Memory.load()
   const queue = []
   let current = null, aiQueue = [], lastPlan = 0
-  const PLAN_GAP = parseInt(process.env.AI_PLAN_GAP_MS || '180000', 10)
+  const PLAN_GAP = parseInt(process.env.AI_PLAN_GAP_MS || '45000', 10)
+  const REFLECT_GAP = parseInt(process.env.AI_REFLECT_GAP_MS || String(25 * 60000), 10)
+  let lastReflect = Date.now() - REFLECT_GAP + 5 * 60000   // pehla reflect ~5 min baad
+  const owner = (cfg.owners && cfg.owners[0]) || ''
   const surv = Surv.install(bot, st)
   const world = World.install(bot)
   const isNight = () => bot.time && bot.time.timeOfDay >= 12600 && bot.time.timeOfDay <= 23000
@@ -55,16 +60,41 @@ function createBrain(bot, cfg, say) {
     await S.gotoNear(bot, bed.position, 2, 40000)
     try { await bot.sleep(bed); log('sleeping'); while (bot.isSleeping) { await sleep(2000); S.checkCancel(bot) } return true } catch (e) { return false }
   }
-  const api = { trySleep }
+  const api = { trySleep, owner, cancelAll: () => cancelAll(), mindStep: () => mind.step(), extra }
   const mind = Mind.create(bot, st, say, mem, api, cfg)
+  const ownerEnt = () => owner && bot.players[owner] && bot.players[owner].entity
+  async function extra(act) {
+    const a = act.args || {}
+    switch (act.action) {
+      case 'come': { const e = ownerEnt(); if (!e) return false; return S.gotoNear(bot, e.position, 2, 60000) }
+      case 'follow': { const t0 = Date.now(); while (Date.now() - t0 < 120000) { S.checkCancel(bot); const e = ownerEnt(); if (!e) break; await S.goto(bot, new S.goals.GoalFollow(e, 3), 4000).catch(x => { if (x.cancelled) throw x }); await sleep(400) } return true }
+      case 'bring': {
+        const n = Math.max(1, Math.min(64, parseInt(a.n, 10) || 8)); const raw = String(a.item || '').toLowerCase()
+        const oreKey = Object.keys(ORES).find(k => raw.includes(k) || ORES[k].item === raw)
+        let give
+        if (oreKey) { await X.mineOre(bot, oreKey, n, say); give = ORES[oreKey].item }
+        else { const it = findItem(raw); if (!it) return false; const t = it.count(bot) + n; await S.mineUntil(bot, it.blocks, () => it.count(bot), t, { maxMs: 240000 }); give = it.label }
+        return X.giveTo(bot, owner, give, n)
+      }
+      case 'pvp': return P.duel(bot, String(a.name), say)
+      default: return false
+    }
+  }
 
   async function think() {
-    // AI advisor (sirf key/local LLM ho to; token bachane ke liye kam hi): mind atka ho ya PLAN_GAP guzar gaya
     const now = Date.now()
-    if (!aiQueue.length && now - lastPlan > PLAN_GAP && (mind.blockedCount() > 0 || now - lastPlan > PLAN_GAP * 3) && await llm.check()) {
+    const llmOn = await llm.check()
+    // self-improvement: reflect (lessons -> insights + tune)
+    if (llmOn && now - lastReflect > REFLECT_GAP) {
+      lastReflect = now; current = { name: 'reflect' }; mind.state.label = 'seekh raha hoon (reflect)'
+      try { await agent.reflect(bot) } catch (e) { log('reflect err', e.message) } finally { current = null }
+      return
+    }
+    // AI controller: ek call = multi-step plan (token-safe; limit par mind chalta rahega)
+    if (llmOn && !aiQueue.length && now - lastPlan > PLAN_GAP) {
       lastPlan = Date.now()
-      const res = await agent.decide(bot, { home: homeV() && homeV().toString(), nextGoal: mind.state.label })
-      if (res && res.plan.length) { aiQueue = res.plan.filter(a => a.action !== 'autopilot'); log('AI PLAN', JSON.stringify(aiQueue.map(a => a.action)), '-', res.why) }
+      const res = await agent.decide(bot, { home: homeV() && homeV().toString(), suggest: mind.suggest(4) })
+      if (res && res.plan.length) { aiQueue = res.plan; log('AI PLAN', JSON.stringify(aiQueue.map(a => a.action)), '-', res.why) }
     }
     if (aiQueue.length) {
       const act = aiQueue.shift()
@@ -73,7 +103,7 @@ function createBrain(bot, cfg, say) {
       let ok = false
       try { ok = await agent.execute(bot, api, act, say) } catch (e) { if (e.cancelled) { current = null; aiQueue.length = 0; return } log('ai action error', e.message) }
       bot.__lessons = (bot.__lessons || []).concat(`${act.action} ${JSON.stringify(act.args || {})} -> ${ok ? 'ok' : 'FAILED'}`).slice(-12)
-      if (!ok) { aiQueue.length = 0; mem.lesson(`AI ${act.action} failed`) }
+      if (!ok) { aiQueue.length = 0; mem.lesson(`AI ${act.action} ${JSON.stringify(act.args || {}).slice(0, 60)} failed`) }
       current = null
       return
     }
@@ -96,7 +126,7 @@ function createBrain(bot, cfg, say) {
     }
   }, 5000)
 
-  bot.on('death', () => { try { mem.noteDeath(bot.entity.position); mem.lesson('mar gaya at ' + bot.entity.position.floored()) } catch (_) {} })
+  bot.on('death', () => { lastReflect = Date.now() - REFLECT_GAP + 120000; try { mem.noteDeath(bot.entity.position); mem.lesson('mar gaya at ' + bot.entity.position.floored()) } catch (_) {} })
 
   async function loop() {
     while (st.running) {
@@ -129,7 +159,7 @@ function createBrain(bot, cfg, say) {
 
   loop()
   return {
-    enqueue, cancelAll, trySleep, mind, mem,
+    enqueue, cancelAll, trySleep, mind, mem, api,
     currentName: () => mind.state.label,
     setAutonomous: v => { st.autonomous = v },
     stop: () => { st.running = false; clearInterval(reflex); clearInterval(statusTimer); clearInterval(watchdog); try { surv.stop(); world.stop(); mem.save() } catch (_) {} cancelAll() },

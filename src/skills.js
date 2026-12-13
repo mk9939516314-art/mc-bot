@@ -4,10 +4,16 @@ const { Vec3 } = require('vec3')
 const { sleep, withTimeout } = require('./util')
 const log = require('./log')
 
+const JUNK_RE = /^(gravel|andesite|diorite|granite|tuff|calcite|dripstone_block|pointed_dripstone|rotten_flesh|spider_eye|poisonous_potato|wheat_seeds|beetroot_seeds|melon_seeds|pumpkin_seeds|.*_sapling|.*_button|.*_pressure_plate|dandelion|poppy|.*_tulip|azure_bluet|oxeye_daisy|cornflower|lily_of_the_valley|allium|blue_orchid|.*_leaves|vine|short_grass|tall_grass|fern|dead_bush|snowball|flint|clay_ball|kelp|seagrass|lily_pad|egg|bone_meal)$/
 const HOSTILE = new Set(['zombie', 'skeleton', 'spider', 'cave_spider', 'witch', 'drowned', 'husk', 'stray', 'pillager', 'vindicator', 'slime', 'zombie_villager', 'phantom', 'silverfish', 'blaze', 'ghast'])
 const FOOD_ANIMALS = new Set(['cow', 'pig', 'sheep', 'chicken', 'rabbit'])
 const BAD_FOOD = new Set(['rotten_flesh', 'spider_eye', 'poisonous_potato', 'pufferfish', 'suspicious_stew', 'chorus_fruit', 'golden_apple', 'enchanted_golden_apple', 'golden_carrot'])
 const RAW_TO_COOKED = { beef: 'cooked_beef', porkchop: 'cooked_porkchop', chicken: 'cooked_chicken', mutton: 'cooked_mutton', rabbit: 'cooked_rabbit', cod: 'cooked_cod', salmon: 'cooked_salmon', potato: 'baked_potato' }
+
+function notePlaced(bot, name, pos) {
+  if (bot.__mem && /^(crafting_table|furnace|chest|.*_bed)$/.test(name)) { bot.__mem.data.placed.push({ type: name, x: pos.x, y: pos.y, z: pos.z, t: Date.now() }); if (bot.__mem.data.placed.length > 40) bot.__mem.data.placed.shift() }
+}
+const farFromHome = (bot, r = 25) => { const h = bot.__mem && bot.__mem.data.home; return !h || Math.hypot(h.x - bot.entity.position.x, h.z - bot.entity.position.z) > r }
 
 class Cancelled extends Error { constructor() { super('cancelled'); this.cancelled = true } }
 function checkCancel(bot) { if (bot.__cancel) throw new Cancelled() }
@@ -86,7 +92,7 @@ async function pickupDrops(bot, radius = 8) {
 // block names ko mine karo jab tak itemCounter() >= target
 async function mineUntil(bot, blockNames, itemCounter, target, { maxMs = 240000, maxDistance = 56 } = {}) {
   const t0 = Date.now()
-  let fails = 0
+  let fails = 0, got = 0
   while (itemCounter() < target && Date.now() - t0 < maxMs) {
     checkCancel(bot)
     while (bot.__state && bot.__state.fighting) await sleep(300)
@@ -106,6 +112,7 @@ async function mineUntil(bot, blockNames, itemCounter, target, { maxMs = 240000,
       return d + (ex ? 0 : 6) + (up && /water|lava/.test(up.name) ? 60 : 0)
     }
     const blocks = pos.map(p => bot.blockAt(p)).filter(Boolean).sort((a, b) => cost(a) - cost(b))
+    if (bot.inventory.emptySlotCount() < 1) await makeRoom(bot, 2)
     const before = itemCounter()
     const dist0 = blocks[0].position.distanceTo(bot.entity.position)
     try {
@@ -118,13 +125,16 @@ async function mineUntil(bot, blockNames, itemCounter, target, { maxMs = 240000,
       if (fails > 12) return false
       await sleep(300)
     }
-    if (itemCounter() > before) { fails = 0; log('mine: +1', blockNames[0], 'total', itemCounter()) }
+    if (itemCounter() > before) {
+      fails = 0; got++; log('mine: +1', blockNames[0], 'total', itemCounter())
+      if (/_ore$|^stone$|^deepslate$/.test(blockNames[0]) && got % 2 === 0 && hasAny(bot, /_pickaxe$/)) await sweep(bot).catch(e => { if (e.cancelled) throw e })
+    }
   }
   await pickupDrops(bot).catch(() => {})
   return itemCounter() >= target
 }
 
-const LOGS = ['oak_log', 'birch_log', 'spruce_log', 'jungle_log', 'acacia_log', 'dark_oak_log', 'mangrove_log', 'cherry_log']
+const LOGS = ['pale_oak_log', 'oak_log', 'birch_log', 'spruce_log', 'jungle_log', 'acacia_log', 'dark_oak_log', 'mangrove_log', 'cherry_log']
 const logCount = bot => countRe(bot, /_log$/)
 const plankCount = bot => countRe(bot, /_planks$/)
 
@@ -149,7 +159,7 @@ async function placeItemNearby(bot, itemName) {
   for (const s of spots) {
     const target = bot.blockAt(s), below = bot.blockAt(s.offset(0, -1, 0))
     if (target && REPLACEABLE.test(target.name) && below && below.boundingBox === 'block' && !/leaves/.test(below.name)) {
-      try { await bot.lookAt(s.offset(0.5, 0.5, 0.5), true); await bot.placeBlock(below, new Vec3(0, 1, 0)); await sleep(300); const nb = bot.blockAt(s); if (nb && nb.name === itemName) return nb } catch (e) { log('place fail', itemName, e.message) }
+      try { await bot.lookAt(s.offset(0.5, 0.5, 0.5), true); await bot.placeBlock(below, new Vec3(0, 1, 0)); await sleep(300); const nb = bot.blockAt(s); if (nb && nb.name === itemName) { notePlaced(bot, itemName, s); return nb } } catch (e) { log('place fail', itemName, e.message) }
     }
   }
   log('placeItemNearby: jagah nahi mili for', itemName)
@@ -196,6 +206,7 @@ async function craft(bot, itemName, wanted = 1) {
   const item = bot.registry.itemsByName[itemName]
   if (!item) return false
   const have0 = count(bot, itemName)
+  const hadTable = !!nearestTable(bot, 24)
   const attempt = async (table) => {
     const recipes = bot.recipesFor(item.id, null, 1, table)
     for (const r of recipes.slice(0, 3)) {
@@ -210,13 +221,78 @@ async function craft(bot, itemName, wanted = 1) {
   const table = await ensureTable(bot)
   if (!table) { log('craft: no table for', itemName); return false }
   if (bot.entity.position.distanceTo(table.position) > 3.5) await gotoNear(bot, table.position, 2, 20000)
-  return attempt(table)
+  const r = await attempt(table)
+  if (!hadTable && table && farFromHome(bot)) await reclaimBlock(bot, table.position).catch(() => {})
+  return r
 }
 
 async function ensureSticks(bot, n) {
   if (count(bot, 'stick') >= n) return true
   await ensurePlanks(bot, 2)
   return craft(bot, 'stick', n - count(bot, 'stick'))
+}
+
+// ---------- inventory value / room ----------
+function itemValue(bot, it) {
+  const n = it.name
+  if (/(netherite|diamond|emerald|ancient_debris|enchanted_golden_apple|elytra|totem)/.test(n)) return 100
+  if (/_(pickaxe|sword|axe|shovel|helmet|chestplate|leggings|boots)$|^(shield|bucket|water_bucket|lava_bucket|shears|flint_and_steel|bow|crossbow|fishing_rod)$/.test(n)) return 95
+  if (/^(iron_ingot|gold_ingot|raw_iron|raw_gold|raw_copper|copper_ingot|lapis_lazuli|redstone|coal|charcoal|iron_block)$/.test(n)) return 85
+  if (/^(torch|crafting_table|furnace|chest|ender_pearl|obsidian)$|_bed$/.test(n)) return 70
+  if (bot.registry.foodsByName[it.name] && !BAD_FOOD.has(n)) return 65
+  if (/^(cobblestone|stone)$/.test(n)) return 45
+  if (/_planks$|_log$|^stick$/.test(n)) return 40
+  if (/^(dirt|sand|gravel|andesite|diorite|granite|tuff|netherrack|deepslate|cobbled_deepslate)$/.test(n)) return 8
+  if (JUNK_RE.test(n)) return 1
+  return 30
+}
+// inventory bhari ho to sabse kam keemat wali cheez phenk ke jagah banao
+async function makeRoom(bot, need = 1) {
+  let guard = 0
+  while (bot.inventory.emptySlotCount() < need && guard++ < 8) {
+    const cand = bot.inventory.items().map(i => ({ i, v: itemValue(bot, i) })).filter(x => x.v < 60).sort((a, b) => a.v - b.v || a.i.count - b.i.count)[0]
+    if (!cand) { log('makeRoom: kuch phenk nahi sakta (sab keemti)'); return false }
+    log('makeRoom: phenka', cand.i.name, 'x' + cand.i.count)
+    try { await bot.tossStack(cand.i) } catch (_) {}
+    await sleep(150)
+  }
+  return bot.inventory.emptySlotCount() >= need
+}
+const ORE_RE = /^(coal_ore|deepslate_coal_ore|iron_ore|deepslate_iron_ore|copper_ore|deepslate_copper_ore|gold_ore|deepslate_gold_ore|diamond_ore|deepslate_diamond_ore|redstone_ore|deepslate_redstone_ore|lapis_ore|deepslate_lapis_ore|emerald_ore|deepslate_emerald_ore|ancient_debris)$/
+// raste me jo kimti ore dikhe unhe bhi nikal lo (jo pickaxe se nikal sakte hain)
+async function sweep(bot, { radius = 7, max = 6, ms = 25000 } = {}) {
+  const t0 = Date.now(); let got = 0; const skip = new Set()
+  const ids = Object.values(bot.registry.blocksByName).filter(b => ORE_RE.test(b.name)).map(b => b.id)
+  while (got < max && Date.now() - t0 < ms) {
+    checkCancel(bot)
+    while (bot.__state && bot.__state.fighting) await sleep(300)
+    const me = bot.entity.position
+    const found = bot.findBlocks({ matching: ids, maxDistance: radius, count: 16 }).filter(p => !skip.has(p.toString()))
+    const blocks = found.map(p => bot.blockAt(p)).filter(b => {
+      if (!b) return false
+      if (b.harvestTools && !bot.inventory.items().some(i => b.harvestTools[i.type])) return false
+      for (const d of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { const n = bot.blockAt(b.position.offset(d[0], d[1], d[2])); if (n && /lava/.test(n.name)) return false }
+      return true
+    }).sort((a, b) => a.position.distanceTo(me) - b.position.distanceTo(me))
+    if (!blocks.length) break
+    const b = blocks[0]; skip.add(b.position.toString())
+    await makeRoom(bot, 1)
+    try { await withTimeout(bot.collectBlock.collect(b, { ignoreNoPath: true, count: 1 }), 20000, 'sweep timeout'); got++; log('sweep: raste me', b.name, 'bhi nikala') }
+    catch (e) { if (e.cancelled) throw e; bot.pathfinder.stop() }
+  }
+  if (got) await pickupDrops(bot, 8)
+  return got
+}
+async function reclaimBlock(bot, pos) {
+  const b = bot.blockAt(pos)
+  const clean = () => { if (bot.__mem) bot.__mem.data.placed = bot.__mem.data.placed.filter(p => !(p.x === pos.x && p.y === pos.y && p.z === pos.z)) }
+  if (!b || !/^(crafting_table|furnace)$/.test(b.name)) { clean(); return false }
+  await gotoNear(bot, pos, 3, 25000)
+  try { await bot.tool.equipForBlock(b, {}) } catch (_) {}
+  try { await bot.dig(b) } catch (e) { return false }
+  await sleep(300); await pickupDrops(bot, 5); clean()
+  log('reclaim:', b.name, 'wapas utha liya')
+  return true
 }
 
 // ---------- Eating ----------
@@ -308,6 +384,7 @@ async function smelt(bot, inputName, n) {
   const input = bot.inventory.items().find(i => i.name === inputName)
   if (!input) return false
   n = Math.min(n, input.count)
+  const hadFurnace = !!bot.findBlock({ matching: bot.registry.blocksByName.furnace.id, maxDistance: 24 })
   const furnaceBlock = await ensureFurnace(bot)
   if (!furnaceBlock) return false
   await gotoNear(bot, furnaceBlock.position, 2, 20000)
@@ -327,6 +404,7 @@ async function smelt(bot, inputName, n) {
     }
     if (furnace.outputItem()) { try { await furnace.takeOutput() } catch (_) {} }
   } finally { try { furnace.close() } catch (_) {} }
+  if (!hadFurnace && farFromHome(bot)) await reclaimBlock(bot, furnaceBlock.position).catch(() => {})
   return true
 }
 
@@ -366,7 +444,7 @@ async function placeAt(bot, pos, itemName, { dig = true } = {}) {
 }
 
 module.exports = {
-  invStr, HOSTILE, FOOD_ANIMALS, RAW_TO_COOKED, Cancelled, checkCancel, count, countRe, hasItem, hasAny,
+  itemValue, makeRoom, sweep, reclaimBlock, farFromHome, JUNK_RE, ORE_RE, invStr, HOSTILE, FOOD_ANIMALS, RAW_TO_COOKED, Cancelled, checkCancel, count, countRe, hasItem, hasAny,
   setupMovements, goto, gotoNear, findBlocks, explore, pickupDrops, mineUntil, LOGS, logCount, plankCount, getLogs,
   nearestTable, placeItemNearby, ensureTable, ensurePlanks, craft, craftRaw, ensureSticks, foodItems, foodCount, eat,
   equipWeapon, nearestHostile, fight, huntFood, ensureFurnace, smelt, placeAt, REPLACEABLE, goals, Vec3,
