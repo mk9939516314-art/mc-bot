@@ -9,6 +9,7 @@ const { Vec3, goals } = S
 
 function create(bot, st, say, mem, api, cfg) {
   const cd = {}
+  const recent = {}
   let lastId = null, repeat = 0, lastSort = Date.now(), lastSay = {}
   const state = { label: 'shuru ho raha hoon', why: '' }
   const c = n => S.count(bot, n)
@@ -131,7 +132,7 @@ function create(bot, st, say, mem, api, cfg) {
     await S.goto(bot, new goals.GoalXZ(Math.floor(best[0]), Math.floor(best[1])), 70000)
     return true
   }
-  async function stash() { await goHome(3); return X.stash(bot, say) }
+  async function stash() { await goHome(3); const n = await X.stash(bot, say); const d = await X.dropJunk(bot); return n + d > 0 }
   async function sortInv() { lastSort = Date.now(); await X.sortInventory(bot); return true }
 
   // ---------- needs ----------
@@ -181,8 +182,11 @@ function create(bot, st, say, mem, api, cfg) {
     let ok = false
     try { ok = await n.run() } catch (e) { if (e.cancelled) throw e; log('mind step error', n.id, e.message) }
     mem.visit(bot.entity.position)
-    const progressed = progressKey() !== before || ok === true || n.free
+    const arr = (recent[n.id] = (recent[n.id] || []).filter(t => Date.now() - t < 30000)); arr.push(Date.now())
+    const spinning = arr.length >= 3
+    const progressed = (progressKey() !== before || n.free) && !spinning
     if (progressed) { delete cd[n.id]; return }
+    if (spinning) log('MIND: loop pakda', n.id, '-> cooldown')
     const f = F(n.id) + 1, wait = Math.min(900000, 45000 * 2 ** (f - 1))
     cd[n.id] = { fails: f, until: Date.now() + wait }
     mem.lesson(`${n.id} fail#${f} (cooldown ${Math.round(wait / 1000)}s) pos=${bot.entity.position.floored()}`)

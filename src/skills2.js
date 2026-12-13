@@ -236,11 +236,25 @@ async function stash(bot, say = () => {}) {
       if (KEEP.test(it.name) || S.foodItems(bot).includes(it)) continue
       const keep = /^(cobblestone|dirt)$/.test(it.name) ? 64 : 0
       const amount = it.count - keep
-      if (amount > 0) { try { await c.deposit(it.type, null, amount); n++ } catch (_) {} }
+      if (amount > 0) { try { await c.deposit(it.type, null, amount); n++ } catch (e) { if (!stash.warned) { stash.warned = true; log('stash deposit fail', it.name, e.message) } } }
     }
   } finally { try { c.close() } catch (_) {} }
-  say(`Chest me ${n} cheezein rakh di.`)
-  return true
+  if (n > 0) say(`Chest me ${n} cheezein rakh di.`)
+  return n
+}
+
+const JUNK = /^(gravel|andesite|diorite|granite|tuff|calcite|dripstone_block|pointed_dripstone|rotten_flesh|spider_eye|poisonous_potato|wheat_seeds|beetroot_seeds|melon_seeds|pumpkin_seeds|.*_sapling|.*_button|.*_pressure_plate|dandelion|poppy|.*_tulip|azure_bluet|oxeye_daisy|cornflower|lily_of_the_valley|allium|blue_orchid|.*_leaves|vine|short_grass|tall_grass|fern|dead_bush|snowball|flint|clay_ball|kelp|seagrass|lily_pad|egg|bone_meal)$/
+// bekaar cheezein phenk do + zyada dirt/sand/deepslate
+async function dropJunk(bot) {
+  let n = 0
+  for (const it of bot.inventory.items()) {
+    let amt = 0
+    if (JUNK.test(it.name)) amt = it.count
+    else if (/^(dirt|sand|deepslate|cobbled_deepslate|netherrack)$/.test(it.name)) amt = Math.max(0, count(bot, it.name) - 64)
+    if (amt > 0) { try { await bot.toss(it.type, null, Math.min(amt, it.count)); n++ } catch (_) {} await sleep(80) }
+  }
+  if (n) log('dropJunk:', n, 'stacks phenke')
+  return n
 }
 
 // ---------- MLG water bucket (sirf bade fall par; paani wapas uthata hai) ----------
@@ -333,4 +347,4 @@ async function ensureIronGear(bot) {
   return out
 }
 
-module.exports = { ensureToolset, ensureIronGear, surfaceTopY, atSurface, digAt, stairUp, pillarUp, stairDown, descendTo, escapeToSurface, tunnel, mineOre, sortInventory, stash, installMLG, giveTo }
+module.exports = { dropJunk, ensureToolset, ensureIronGear, surfaceTopY, atSurface, digAt, stairUp, pillarUp, stairDown, descendTo, escapeToSurface, tunnel, mineOre, sortInventory, stash, installMLG, giveTo }
