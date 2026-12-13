@@ -1,3 +1,4 @@
 node_modules/
 logs/
 auth/
+data/memory.json

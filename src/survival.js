@@ -53,7 +53,7 @@ function install(bot, st) {
     else { bot.setControlState('jump', true); bot.setControlState('forward', true); await sleep(2500) }
   }
 
-  const leaveWater = () => lock('water/drowning', () => swimTo(15000), 17000)
+  const leaveWater = () => lock('water/drowning', async () => { await swimTo(15000); if (bot.entity.isInWater) await X.escapeToSurface(bot, { maxMs: 20000 }).catch(() => {}) }, 40000)
   const fleeFire = () => lock('fire/lava', async () => {
     const water = bot.onFire ? bot.findBlock({ matching: bot.registry.blocksByName.water.id, maxDistance: 8 }) : null
     if (water) await bot.pathfinder.goto(new goals.GoalNear(water.position.x, water.position.y, water.position.z, 0)).catch(() => {})
@@ -75,7 +75,7 @@ function install(bot, st) {
       if (e.isInWater) { if (!waterSince) waterSince = Date.now() } else waterSince = 0
       const eye = bot.blockAt(p.offset(0, 1.6, 0))
       const headWater = eye && /water/.test(eye.name)
-      if (!busy && waterSince && ((headWater && ((bot.oxygenLevel !== undefined && bot.oxygenLevel <= 14) || Date.now() - waterSince > 2500)) || Date.now() - waterSince > 7000)) return void leaveWater()
+      if (!busy && !bot.__mlgBusy && waterSince && ((headWater && ((bot.oxygenLevel !== undefined && bot.oxygenLevel <= 14) || Date.now() - waterSince > 2500)) || Date.now() - waterSince > 7000)) return void leaveWater()
       // --- aag / lava ---
       const feet = bot.blockAt(p), flags = e.metadata && typeof e.metadata[0] === 'number' ? e.metadata[0] : 0
       bot.onFire = !!(flags & 1)
@@ -108,8 +108,13 @@ function install(bot, st) {
     if (bot.health < lastHp - 0.4) {
       const now = Date.now(); hurts = hurts.filter(t => now - t < 6000); hurts.push(now)
       const known = bot.entity.isInWater || bot.onFire || bot.entity.isInLava || S.nearestHostile(bot, 12) || bot.food <= 0 || bot.oxygenLevel <= 2
-      if (!known && hurts.length >= 2 && !busy) {
-        log('UNKNOWN DAMAGE -> hat ke dekhta hoon')
+      const ranged = Object.values(bot.entities).find(x => x.position && /^(skeleton|stray|pillager|blaze)$/.test(x.name) && x.position.distanceTo(bot.entity.position) < 32)
+      if (!known && ranged && hurts.length >= 2 && !busy) {
+        log('RANGED DAMAGE from', ranged.name, '-> ladta hoon')
+        lock('ranged attacker', async () => { await S.gotoNear(bot, ranged.position, 3, 8000); await S.fight(bot, ranged, 12000) }, 22000)
+      } else if (!known && hurts.length >= 2 && !busy) {
+        const near = Object.values(bot.entities).filter(x => x.position && x !== bot.entity && x.position.distanceTo(bot.entity.position) < 24).map(x => x.name || x.type).slice(0, 8)
+        log('UNKNOWN DAMAGE near=[' + near + '] feet=' + (bot.blockAt(bot.entity.position) || {}).name + ' head=' + (bot.blockAt(bot.entity.position.offset(0, 1, 0)) || {}).name + ' hp=' + Math.round(bot.health))
         lock('unknown damage', async () => { const a = Math.random() * 6.28; await bot.pathfinder.goto(new goals.GoalXZ(Math.floor(bot.entity.position.x + Math.cos(a) * 9), Math.floor(bot.entity.position.z + Math.sin(a) * 9))).catch(() => {}) }, 8000)
       }
     }

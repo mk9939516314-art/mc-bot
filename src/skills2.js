@@ -171,18 +171,21 @@ async function mineOre(bot, key, n = 5, say = () => {}) {
   const have = () => count(bot, o.item) + (key === 'iron' ? count(bot, 'iron_ingot') : 0)
   const target = have() + n
   const t0 = Date.now()
+  const mem = bot.__mem
   say(`${key} mine kar raha hoon (Y ~${o.y}).`)
   const FAR = 128
   const seen = () => bot.__world ? bot.__world.far(key) : (S.findBlocks(bot, o.blocks, 48, 1)[0] ? { dist: 0 } : null)
   const k0 = seen()
   if (k0) say(`${key} dikh raha hai (~${k0.dist} blocks ${k0.dir || ''}), seedha ja raha hoon.`)
-  else await descendTo(bot, o.y)
+  else await descendTo(bot, mem ? mem.bestY(key, o.y) : o.y)
   let dir = DIRS4[Math.floor(Math.random() * 4)], tunnels = 0
-  while (have() < target && Date.now() - t0 < 420000) {
+  while (have() < target && Date.now() - t0 < 200000) {
     checkCancel(bot)
     const sd = seen()
     if (sd) {
+      const h0 = have()
       await S.mineUntil(bot, o.blocks, have, Math.min(target, have() + 3), { maxMs: 60000, maxDistance: Math.min(FAR, (sd.dist || 48) + 12) })
+      if (have() > h0 && mem) mem.noteOre(key, bot.entity.position.y)
       continue
     }
     const r = await tunnel(bot, dir, 10)
@@ -240,34 +243,48 @@ async function stash(bot, say = () => {}) {
   return true
 }
 
-// ---------- MLG water bucket ----------
+// ---------- MLG water bucket (sirf bade fall par; paani wapas uthata hai) ----------
 function installMLG(bot) {
-  let busy = false
-  bot.on('physicsTick', async () => {
-    if (busy || !bot.entity) return
+  let busy = false, last = 0
+  const dropDistance = () => {
     const e = bot.entity
-    if (e.velocity.y > -0.55 || e.onGround || e.isInWater) return
+    for (let i = 1; i <= 40; i++) { const b = bot.blockAt(e.position.offset(0, -i, 0)); if (!b) return -1; if (isLiquid(b.name)) return -1; if (b.boundingBox === 'block') return i - 1 }
+    return -1
+  }
+  async function pickupWater() {
+    for (let t = 0; t < 8; t++) {
+      const w = bot.findBlock({ matching: bot.registry.blocksByName.water.id, maxDistance: 3, useExtraInfo: b => b.metadata === 0 })
+      const bucket = bot.inventory.items().find(i => i.name === 'bucket')
+      if (!w || !bucket) { if (bot.inventory.items().some(i => i.name === 'water_bucket')) return true; await sleep(150); continue }
+      try { await bot.equip(bucket, 'hand'); await bot.lookAt(w.position.offset(0.5, 0.9, 0.5), true); bot.activateItem() } catch (_) {}
+      await sleep(350)
+      if (bot.inventory.items().some(i => i.name === 'water_bucket')) return true
+    }
+    return false
+  }
+  bot.on('physicsTick', async () => {
+    if (busy || !bot.entity || Date.now() - last < 8000) return
+    const e = bot.entity
+    if (e.velocity.y > -0.9 || e.onGround || e.isInWater || bot.__hazardBusy) return    // sirf tez giravat
     const bucket = bot.inventory.items().find(i => i.name === 'water_bucket')
     if (!bucket) return
-    let drop = 0
-    for (let i = 1; i <= 8; i++) { const b = bot.blockAt(e.position.offset(0, -i, 0)); if (b && b.boundingBox === 'block') { drop = i; break } if (b && isLiquid(b.name)) return }
-    if (!drop || drop > 7) return
-    busy = true
+    const d = dropDistance()
+    if (d < 6 || d > 35) return                                                         // chhote fall me waste nahi
+    busy = true; last = Date.now(); bot.__mlgBusy = true
     try {
       await bot.equip(bucket, 'hand')
-      await bot.look(e.yaw, -Math.PI / 2, true)
-      for (let t = 0; t < 40; t++) {
-        const dd = (() => { for (let i = 0; i <= 5; i++) { const b = bot.blockAt(e.position.offset(0, -i - 0.1, 0)); if (b && b.boundingBox === 'block') return i } return 9 })()
-        if (dd <= 2.6 || e.onGround) break
-        await sleep(25)
+      for (let t = 0; t < 120; t++) {
+        await bot.look(e.yaw, -Math.PI / 2, true)
+        const dd = dropDistance()
+        if (dd >= 0 && dd <= 2.4) break
+        if (e.onGround || e.isInWater) break
+        await sleep(20)
       }
-      bot.activateItem()          // paani rakho
-      log('MLG: water placed')
-      await sleep(450)
-      await bot.look(e.yaw, -Math.PI / 2, true)
-      const b2 = bot.inventory.items().find(i => i.name === 'bucket')
-      if (b2) { await bot.equip(b2, 'hand'); bot.activateItem(); log('MLG: water picked up') }
-    } catch (err) { log('mlg err', err.message) } finally { busy = false }
+      if (!e.onGround) { bot.activateItem(); log('MLG: water placed, fall', d) }
+      await sleep(500)
+      const ok = await pickupWater()
+      log(ok ? 'MLG: water wapas utha liya' : 'MLG: paani wapas nahi utha paya')
+    } catch (err) { log('mlg err', err.message) } finally { busy = false; bot.__mlgBusy = false }
   })
 }
 

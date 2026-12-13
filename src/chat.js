@@ -14,7 +14,6 @@ function num(s, d) { const m = s.match(/\b(\d{1,3})\b/); return m ? parseInt(m[1
 
 function parseRules(msg) {
   const m = msg.toLowerCase().replace(/[!?.,]/g, ' ').replace(/\s+/g, ' ').trim()
-  if (/^(hi+|hello+|hey+|hlo|helo|namaste|salaam|sup|yo|kya haal|kaise ho|kya hal)\b/.test(m)) return { action: 'chat', reply: 'Hello! Main ' + 'Builder_Bot' + ' hoon. Bolo kya karna hai: build, mine, bring, scan, pvp NAME... ya "help" likho.' }
   if (/\b(thanks|thank you|shukriya|dhanyavad|thx)\b/.test(m)) return { action: 'chat', reply: 'Koi baat nahi!' }
   if (/\b(who are you|tum kaun|kaun ho|tera naam|naam kya)\b/.test(m)) return { action: 'chat', reply: 'Main Builder_Bot hoon, tumhara Minecraft helper: mining, building, khana, ladai sab.' }
   if (/\b(stop|ruk|ruko|ruk ja|cancel|band kar|bas)\b/.test(m)) return { action: 'stop' }
@@ -24,7 +23,7 @@ function parseRules(msg) {
   if (/\b(stash|store everything|chest me rakh)\b/.test(m)) return { action: 'stash' }
   if (/\b(scan|aas paas|around|nearby|kya kya hai|what do you see|dikh raha)\b/.test(m)) return { action: 'scan' }
   if (/\b(help|commands|madad)\b/.test(m)) return { action: 'help' }
-  if (/\b(status|kya kar raha|kya kr rha|health|hp)\b/.test(m)) return { action: 'status' }
+  if (/\b(status|health|hp)\b/.test(m)) return { action: 'status' }
   if (/\b(inventory|inv|bag|saman)\b/.test(m)) return { action: 'inventory' }
   if (/\b(auto on|autonomous on|khud khel|free play)\b/.test(m)) return { action: 'auto_on' }
   if (/\b(auto off|autonomous off|khud mat)\b/.test(m)) return { action: 'auto_off' }
@@ -128,6 +127,29 @@ function makeChat(bot, brain, cfg, log) {
   }
 
   let lastMsg = { k: '', t: 0 }
+  const ORE_WORDS = { coal: 'coal', koyla: 'coal', copper: 'copper', iron: 'iron', loha: 'iron', lapis: 'lapis', gold: 'gold', sona: 'gold', redstone: 'redstone', diamond: 'diamond', heera: 'diamond', emerald: 'emerald', lava: 'lava', village: 'village', gaon: 'village', spawner: 'spawner', chest: 'chest', paani: 'water', water: 'water', ped: 'trees', tree: 'trees', wood: 'trees' }
+  function smallTalk(text, username) {
+    const m = text.toLowerCase(), mem = bot.__mem, mind = brain.mind
+    const doing = brain.currentName() || 'aaram'
+    const hp = `HP ${Math.round(bot.health)}, food ${bot.food}`
+    if (/\b(thanks|thank you|shukriya|dhanyavad|thx)\b/.test(m)) return 'Koi baat nahi! Aur kuch chahiye to bolo.'
+    const where = m.match(/(kahan|kahaan|kidhar|where|dikha|dikhao|find|dhundh)/) && Object.keys(ORE_WORDS).find(k => m.includes(k))
+    if (where) {
+      const cat = ORE_WORDS[where]
+      const f = bot.__world && bot.__world.far(cat)
+      if (f) return `${cat}: ${f.dist} block door, ${f.dir} disha me (y=${f.y}).`
+      const p = mem && mem.nearestPoi(cat, bot.entity.position)
+      return p ? `${cat}: yaad hai - (${p.x}, ${p.y}, ${p.z}), ~${p.dist} block door.` : `${cat} abhi 128 block ke andar nahi dikha. Explore karke dhundhta hoon.`
+    }
+    if (/(kya kar raha|kya kr rha|what are you doing|kya chal raha|abhi kya)/.test(m)) return `Abhi: ${doing} (${mind.state.why || ''}). ${hp}.`
+    if (/(kyu|kyon|why)\b/.test(m)) return `Kyunki ${doing} sabse zaroori laga (${mind.state.why || ''}). Kuch aur karwana ho to bolo.`
+    if (/(ghar|home|base)\b/.test(m) && /(kahan|kidhar|where|ka)/.test(m)) { const h = mem && mem.data.home; return h ? `Ghar (${h.x}, ${h.y}, ${h.z}) par hai.` : 'Abhi ghar nahi bana. Jaldi banaunga.' }
+    const cnt = m.match(/(?:kitna|kitne|how many)\s+([a-z_]+)/)
+    if (cnt) { const q = cnt[1]; const n = bot.inventory.items().filter(i => i.name.includes(q)).reduce((a, i) => a + i.count, 0); return `${q}: ${n}` }
+    if (/(tere paas|your inventory|inventory|bag|saman)/.test(m) && /(kya|what|dikha)/.test(m)) { const inv = {}; bot.inventory.items().forEach(i => inv[i.name] = (inv[i.name] || 0) + i.count); return 'Mere paas: ' + (Object.entries(inv).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, v]) => `${k}x${v}`).join(', ') || 'kuch nahi') }
+    if (/\b(hi|hello|hey|hii|namaste|salam|kaise ho|kaisa hai|kya haal|sup)\b/.test(m)) return `Hello ${username}! Abhi main "${doing}" kar raha hoon (${hp}). Kuch chahiye? Jaise: "mujhe 10 wood chahiye", "ghar bana", "iron mine karo", "diamond kahan hai".`
+    return null
+  }
   async function onMessage(username, message) {
     if (username === bot.username) return
     const k = username + '|' + message.replace(/^!+/, '')
@@ -139,10 +161,17 @@ function makeChat(bot, brain, cfg, log) {
     const text = message.replace(/^!/, '').replace(new RegExp(bot.username.replace(/_/g, '[_ ]?'), 'ig'), '').trim()
     log('CHAT', username, text)
     let cmd = parseRules(text)
+    if (!cmd) { const t = smallTalk(text, username); if (t) cmd = { action: 'chat', reply: t } }
     if (!cmd) {
-      cmd = await llm.understand(text, `Bot is at ${bot.entity.position.floored()}, health ${Math.round(bot.health)}.`)
-      if (!cmd) { say('Samajh nahi aaya. "help" likho.'); return }
+      cmd = await llm.understand(text, `Bot is at ${bot.entity.position.floored()}, health ${Math.round(bot.health)}, doing: ${brain.currentName()}. Home: ${bot.__mem && bot.__mem.data.home ? JSON.stringify(bot.__mem.data.home) : 'none'}.`)
+      if (!cmd) {
+        if (bot.__mem) bot.__mem.unknownMsg(username, text)
+        const w = Object.keys(ORE_WORDS).find(k => text.toLowerCase().includes(k))
+        say(w ? `${username}, "${w}" chahiye? Bolo: "mujhe 5 ${ORE_WORDS[w] === 'trees' ? 'wood' : ORE_WORDS[w]} chahiye" ya "${w} kahan hai".` : `Poori tarah nahi samjha: "${text.slice(0, 60)}". Seedha bolo, jaise "mujhe 10 wood chahiye", "ghar bana", "kya kar raha hai", "diamond kahan hai", "pvp NAME". Maine isko yaad rakh liya.`)
+        return
+      }
     }
+    if (bot.__mem && cmd.action !== 'chat') { bot.__mem.data.requests.push({ u: username, t: text.slice(0, 80), a: cmd.action, at: Date.now() }); if (bot.__mem.data.requests.length > 40) bot.__mem.data.requests.shift() }
     await execute(cmd, username).catch(e => { log('cmd error', e); say('Kuch gadbad ho gayi.') })
   }
   return { say, onMessage }

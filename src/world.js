@@ -25,6 +25,7 @@ function install(bot) {
       const ids = CATS[name].map(n => bot.registry.blocksByName[n]).filter(Boolean).map(b => b.id)
       const found = ids.length ? bot.findBlocks({ matching: ids, maxDistance: RADIUS, count: name === 'water' || name === 'sand' ? 20 : 50 }) : []
       map.cats[name] = found; map.updated = Date.now()
+      if (bot.__mem && found.length && /^(iron|gold|diamond|redstone|lapis|emerald|debris|spawner|chest|village|portal|lava)$/.test(name)) found.slice(0, 3).forEach(p => bot.__mem.addPoi(name, p))
       const dt = Date.now() - t0; if (dt > 400) log('scan slow', name, dt + 'ms')
     } catch (_) {}
     const an = {}

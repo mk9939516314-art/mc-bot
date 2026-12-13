@@ -11,6 +11,7 @@ const S = require('./src/skills')
 const X = require('./src/skills2')
 const { createBrain } = require('./src/brain')
 const { makeChat } = require('./src/chat')
+const llm = require('./src/llm')
 
 const SAFE = process.env.MC_SAFE === '1', DEBUG = process.env.MC_DEBUG === '1'
 let delay = cfg.reconnectBaseMs
@@ -18,6 +19,7 @@ process.on('uncaughtException', e => log('uncaught', e))
 process.on('unhandledRejection', e => log('unhandled', e))
 
 function start() {
+  log('LLM:', JSON.stringify(llm.info()), '| owners:', JSON.stringify(cfg.owners))
   log(`Connecting to ${cfg.host}:${cfg.port} as ${cfg.username}`)
   const bot = mineflayer.createBot({
     host: cfg.host, port: cfg.port, username: cfg.username, auth: cfg.auth, version: cfg.version,

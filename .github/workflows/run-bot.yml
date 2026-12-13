@@ -44,7 +44,7 @@ jobs:
       MC_USER: Builder_Bot
       MC_VERSION: ${{ github.event.inputs.version || '1.20.4' }}
       MC_AUTO: ${{ github.event.inputs.autonomous || '1' }}
-      MC_OWNERS: ${{ vars.MC_OWNERS }}
+      MC_OWNERS: ${{ vars.MC_OWNERS || 'RedshotOG' }}
       LLM_KEY: ${{ secrets.LLM_KEY || secrets.GROQ_API_KEY || secrets.GROK_API_KEY || secrets.GROQ_KEY }}
       LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
       LLM_MODEL: ${{ vars.LLM_MODEL }}
@@ -66,16 +66,24 @@ jobs:
           git init -q -b logs
           git config user.name mc-bot && git config user.email mc-bot@users.noreply.github.com
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          rm -rf /tmp/memrepo && mkdir /tmp/memrepo && cd /tmp/memrepo
+          git init -q -b memory
+          git config user.name mc-bot && git config user.email mc-bot@users.noreply.github.com
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
           cd "$GITHUB_WORKSPACE"
+          mkdir -p data
+          if git fetch -q origin memory 2>/dev/null && git show FETCH_HEAD:memory.json > data/memory.json 2>/dev/null; then echo "memory restored: $(wc -c < data/memory.json) bytes"; else rm -f data/memory.json; echo "no memory yet (fresh start)"; fi
           echo "llm key present: $([ -n "$LLM_KEY" ] && echo yes || echo NO)" 
           (
             while true; do
               sleep 25
               tail -n 300 logs/bot.log > /tmp/logrepo/latest.log 2>/dev/null || echo "no log yet" > /tmp/logrepo/latest.log
               (cd /tmp/logrepo && git add latest.log && git commit -qm "logs $(date -u +%T)" --allow-empty && git push -q -f origin logs) >/dev/null 2>&1 || true
+              if [ -f data/memory.json ] && ! cmp -s data/memory.json /tmp/memrepo/memory.json; then cp data/memory.json /tmp/memrepo/memory.json; (cd /tmp/memrepo && git add memory.json && git commit -qm "memory $(date -u +%T)" && git push -q -f origin memory) >/dev/null 2>&1 || true; fi
             done
           ) &
           timeout "$(( MINUTES * 60 ))" node index.js || true
+          [ -f data/memory.json ] && cp data/memory.json /tmp/memrepo/memory.json && (cd /tmp/memrepo && git add memory.json && git commit -qm "memory final" && git push -q -f origin memory) || true
           echo "---- final log tail ----"
           tail -n 100 logs/bot.log || true
       - uses: actions/upload-artifact@v4

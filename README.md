@@ -54,3 +54,9 @@ Har kaam ka sahi tool: pickaxe/axe/shovel/sword (wooden->stone->iron), shield, b
 ## Structures
 `!design a small castle` (AI), `!build <saved-name>`, `!build https://.../file.schem` (.schem / vanilla .nbt).
 AI designs `data/library` me save hoti hain. Limit: MAX_BUILD_BLOCKS (default 1500).
+
+## Dimaag (Mind) + Memory
+Fixed goal-list hata di. Ab bot har cycle me halat dekh ke sabse zaroori need chunta hai (khana, sehat, raat, tools, ghar,
+saaman, iron/diamond, explore...), chhota step karta hai aur phir dobara sochta hai. Fail ho to cooldown + naya tareeka + owner se madad.
+Yaad rakhta hai (data/memory.json; GitHub me `memory` branch par save hota hai): ghar, table/furnace/chest/bed, ore/village/lava jagah,
+kahan ghooma, kab-kahan mara (saaman wapas lata hai), kis Y par kaunsa ore mila. Owner: MC_OWNERS (default RedshotOG) ki baat bina prefix ke sunta hai.

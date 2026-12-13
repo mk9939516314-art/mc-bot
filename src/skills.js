@@ -169,15 +169,18 @@ async function ensureTable(bot) {
   return t || nearestTable(bot, 8)
 }
 
-// Koi bhi log -> planks
+// Ek hi type ke >= n planks (recipes same type maangti hain)
 async function ensurePlanks(bot, n) {
+  const best = () => { const m = {}; bot.inventory.items().filter(i => /_planks$/.test(i.name)).forEach(i => { m[i.name] = (m[i.name] || 0) + i.count }); const e = Object.entries(m).sort((a, b) => b[1] - a[1])[0]; return e ? { name: e[0], n: e[1] } : { name: null, n: 0 } }
   let guard = 0
-  while (plankCount(bot) < n && guard++ < 10) {
-    const log = bot.inventory.items().find(i => /_log$/.test(i.name))
-    if (!log) return false
-    await craftRaw(bot, log.name.replace('_log', '_planks'), 1, null)
+  while (best().n < n && guard++ < 14) {
+    const bp = best()
+    const logs = bot.inventory.items().filter(i => /_log$/.test(i.name)).sort((a, b) => b.count - a.count)
+    const log0 = (bp.name && logs.find(l => l.name.replace('_log', '_planks') === bp.name)) || logs[0]
+    if (!log0) return false
+    await craftRaw(bot, log0.name.replace('_log', '_planks'), 1, null)
   }
-  return plankCount(bot) >= n
+  return best().n >= n
 }
 
 async function craftRaw(bot, itemName, times, table) {
