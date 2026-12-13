@@ -176,6 +176,8 @@ async function ensurePickaxe(bot, need, say) {
     await wood(); await S.craft(bot, 'stone_pickaxe', 1)
   }
   if (S.hasAny(bot, need)) return true
+  // need me stone chalta hai ya stone pickaxe bana hi nahi -> aage mat jao (warna mineOre <-> ensurePickaxe loop)
+  if (need.test('stone_pickaxe') || !S.hasAny(bot, stonePlus)) return false
   const iron = () => count(bot, 'raw_iron') + count(bot, 'iron_ingot')
   if (iron() < 3) await mineOre(bot, 'iron', 3 - iron(), say)
   if (count(bot, 'cobblestone') < 8) await S.mineUntil(bot, ['stone', 'cobblestone'], () => count(bot, 'cobblestone'), 8, { maxMs: 90000 })

@@ -166,11 +166,18 @@ async function placeItemNearby(bot, itemName) {
   await bot.equip(item, 'hand')
   const p = bot.entity.position.floored()
   const spots = []
-  for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) {
+  for (const dy of [0, 1, -1]) for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) {
     if (!dx && !dz) continue
-    spots.push(new Vec3(p.x + dx, p.y, p.z + dz))
+    spots.push(new Vec3(p.x + dx, p.y + dy, p.z + dz))
   }
-  spots.sort(() => Math.random() - 0.5)
+  const free = s => { const t = bot.blockAt(s), b = bot.blockAt(s.offset(0, -1, 0)); return t && REPLACEABLE.test(t.name) && b && b.boundingBox === 'block' }
+  if (!spots.some(free)) { // tunnel/pit: bagal ka ek block khod ke jagah banao
+    for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const t = bot.blockAt(p.offset(dx, 0, dz)), b = bot.blockAt(p.offset(dx, -1, dz))
+      if (!t || !b || b.boundingBox !== 'block' || !/^(stone|deepslate|dirt|grass_block|andesite|diorite|granite|tuff|netherrack|sand|sandstone|cobblestone)$/.test(t.name)) continue
+      try { await bot.tool.equipForBlock(t, {}); await bot.dig(t); await bot.equip(item, 'hand'); break } catch (_) {}
+    }
+  }
   for (const s of spots) {
     const target = bot.blockAt(s), below = bot.blockAt(s.offset(0, -1, 0))
     if (target && REPLACEABLE.test(target.name) && below && below.boundingBox === 'block' && !/leaves/.test(below.name)) {

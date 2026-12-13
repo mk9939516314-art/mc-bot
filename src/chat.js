@@ -88,7 +88,8 @@ function makeChat(bot, brain, cfg, log) {
     }
     drain.run = false
   }
-  const say = t => { log('SAY', t); if (cfg.chatReplies) { queue.push(String(t)); drain() } }
+  const said = new Map()
+  const say = t => { if (Date.now() - (said.get(String(t)) || 0) < 30000) return; said.set(String(t), Date.now()); if (said.size > 200) said.clear(); log('SAY', t); if (cfg.chatReplies && queue.length < 8) { queue.push(String(t)); drain() } }
 
   async function execute(cmd, username) {
     const a = cmd.args || {}
