@@ -11,6 +11,16 @@ const agent = require('./agent')
 const ST = require('./structures')
 const B2 = B
 
+// "aao" / "come x y z" ko LLM ke bharose nahi chhodte
+function comeCommand(text) {
+  const t = text.toLowerCase()
+  if (!/\b(come|aa ja|aaja|aajao|aao|paas aa|idhar aa|yaha aa|yahan aa|goto|go to|coords?)\b/.test(t)) return null
+  const c = t.match(/(-?\d+)[\s,]+(-?\d+)[\s,]+(-?\d+)/)
+  if (c) return { action: 'goto', args: { x: +c[1], y: +c[2], z: +c[3] } }
+  // sirf seedha bulana; "come back with wood" jaisi baat LLM dekhe
+  return /^(come|come here|come to me|aa ja|aaja|aajao|aao|idhar aa|yaha aa|yahan aa|mere paas aa|mere pass aa)( bot)?[!. ]*$/.test(t.trim()) ? { action: 'come' } : null
+}
+
 function num(s, d) { const m = s.match(/\b(\d{1,3})\b/); return m ? parseInt(m[1], 10) : d }
 
 function parseRules(msg) {
@@ -90,13 +100,13 @@ function makeChat(bot, brain, cfg, log) {
       case 'inventory': { const inv = {}; bot.inventory.items().forEach(i => inv[i.name] = (inv[i.name] || 0) + i.count); say('Inv: ' + (Object.entries(inv).slice(0, 14).map(([k, v]) => `${k}x${v}`).join(', ') || 'khali')); break }
       case 'auto_on': brain.setAutonomous(true); say('Ab khud khelunga.'); break
       case 'auto_off': brain.setAutonomous(false); say('Ab sirf tumhare commands.'); break
-      case 'come': brain.enqueue('come', async () => { if (!player) return say('Tum mujhe dikh nahi rahe.'); await S.gotoNear(bot, player.position, 2, 60000) }, true); break
+      case 'come': brain.enqueue('come', async () => { if (!player) return say('Tum door ho, mujhe dikh nahi rahe. Coords bhejo: come x y z'); if (!await S.gotoNear(bot, player.position, 2, 60000)) say('Raasta nahi mil raha.') }, true); break
       case 'follow': brain.enqueue('follow', async () => {
         if (!player) return say('Tum mujhe dikh nahi rahe.')
         say('Peeche aa raha hoon, "stop" bolo rukne ke liye.')
         while (true) { S.checkCancel(bot); const p = bot.players[username] && bot.players[username].entity; if (!p) break; await S.goto(bot, new S.goals.GoalFollow(p, 3), 4000).catch(e => { if (e.cancelled) throw e }); await new Promise(r => setTimeout(r, 400)) }
       }, true); break
-      case 'goto': brain.enqueue('goto', async () => { await S.goto(bot, new S.goals.GoalNear(a.x, a.y, a.z, 1), 120000) }, true); break
+      case 'goto': brain.enqueue('goto', async () => { const ok = await S.travelTo(bot, a.x, a.y, a.z); say(ok ? 'Pahunch gaya.' : `Wahan tak nahi pahunch paaya, abhi ${bot.entity.position.floored()} par hoon.`) }, true); say(`${a.x} ${a.y} ${a.z} ja raha hoon.`); break
       case 'sleep': brain.enqueue('sleep', () => brain.trySleep(true), true); break
       case 'collect': {
         const it = ITEMS.find(i => i.label === a.item || (a.item && i.re.test(String(a.item).toLowerCase())))
@@ -165,7 +175,8 @@ function makeChat(bot, brain, cfg, log) {
     log('CHAT', username, text)
     // LLM se seedhi baat (key/limit theek ho to): samajhna + jawab + plan, sab. "!" wale aur "stop" rules se turant.
     const quick = /^(stop|ruk|ruko|ruk ja|cancel|bas)\b/i.test(text)
-    if (!quick && !/^!/.test(message) && await llm.check()) {
+    const direct = comeCommand(text)
+    if (!direct && !quick && !/^!/.test(message) && await llm.check()) {
       const r = await agent.handleRequest(bot, username, text, hist).catch(e => { log('handleRequest err', e.message); return null })
       if (r) {
         hist.push({ who: username, text }); if (r.reply) { hist.push({ who: bot.username, text: r.reply }); say(r.reply) }
@@ -177,7 +188,7 @@ function makeChat(bot, brain, cfg, log) {
         return
       }
     }
-    let cmd = parseRules(text)
+    let cmd = direct || parseRules(text)
     if (!cmd) { const t = smallTalk(text, username); if (t) cmd = { action: 'chat', reply: t } }
     if (!cmd) {
       cmd = await llm.understand(text, `Bot is at ${bot.entity.position.floored()}, health ${Math.round(bot.health)}, doing: ${brain.currentName()}. Home: ${bot.__mem && bot.__mem.data.home ? JSON.stringify(bot.__mem.data.home) : 'none'}.`)
@@ -196,4 +207,4 @@ function makeChat(bot, brain, cfg, log) {
   return { say, onMessage }
 }
 
-module.exports = { makeChat, parseRules }
+module.exports = { comeCommand, makeChat, parseRules }

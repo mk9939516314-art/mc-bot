@@ -67,7 +67,7 @@ function createBrain(bot, cfg, say) {
   async function extra(act) {
     const a = act.args || {}
     switch (act.action) {
-      case 'come': { const e = ownerEnt(); if (!e) return false; return S.gotoNear(bot, e.position, 2, 60000) }
+      case 'come': { const e = ownerEnt(); if (!e) { say('Tum dikh nahi rahe. Coords bhejo: come x y z'); return false } return S.gotoNear(bot, e.position, 2, 60000) }
       case 'follow': { const t0 = Date.now(); while (Date.now() - t0 < 120000) { S.checkCancel(bot); const e = ownerEnt(); if (!e) break; await S.goto(bot, new S.goals.GoalFollow(e, 3), 4000).catch(x => { if (x.cancelled) throw x }); await sleep(400) } return true }
       case 'bring': {
         const n = Math.max(1, Math.min(64, parseInt(a.n, 10) || 8)); const raw = String(a.item || '').toLowerCase()

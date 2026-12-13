@@ -69,6 +69,21 @@ function findBlocks(bot, names, maxDistance = 48, n = 16) {
   return bot.findBlocks({ matching: ids, maxDistance, count: n })
 }
 
+// Door ki jagah: 32-32 block ke hop me jao (ek lamba path pathfinder nahi nikal pata)
+async function travelTo(bot, x, y, z, maxMs = 600000) {
+  const t0 = Date.now(); let fails = 0
+  while (Date.now() - t0 < maxMs) {
+    checkCancel(bot)
+    const p = bot.entity.position, dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz)
+    if (d <= 32) return goto(bot, new goals.GoalNear(x, y, z, 2), 90000)
+    const a = Math.atan2(dz, dx) + (fails ? (fails % 2 ? 1 : -1) * 0.7 : 0) // atke to thoda side se
+    const from = p.clone()
+    await goto(bot, new goals.GoalNearXZ(Math.floor(p.x + Math.cos(a) * 32), Math.floor(p.z + Math.sin(a) * 32), 3), 45000)
+    if (bot.entity.position.distanceTo(from) < 6) { if (++fails > 6) return false } else fails = 0
+  }
+  return false
+}
+
 // Random jagah walk karke naye chunks load karo
 async function explore(bot, dist = 40) {
   const p = bot.entity.position
@@ -445,7 +460,7 @@ async function placeAt(bot, pos, itemName, { dig = true } = {}) {
 
 module.exports = {
   itemValue, makeRoom, sweep, reclaimBlock, farFromHome, JUNK_RE, ORE_RE, invStr, HOSTILE, FOOD_ANIMALS, RAW_TO_COOKED, Cancelled, checkCancel, count, countRe, hasItem, hasAny,
-  setupMovements, goto, gotoNear, findBlocks, explore, pickupDrops, mineUntil, LOGS, logCount, plankCount, getLogs,
+  setupMovements, goto, gotoNear, travelTo, findBlocks, explore, pickupDrops, mineUntil, LOGS, logCount, plankCount, getLogs,
   nearestTable, placeItemNearby, ensureTable, ensurePlanks, craft, craftRaw, ensureSticks, foodItems, foodCount, eat,
   equipWeapon, nearestHostile, fight, huntFood, ensureFurnace, smelt, placeAt, REPLACEABLE, goals, Vec3,
 }
