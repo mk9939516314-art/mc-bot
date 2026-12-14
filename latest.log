@@ -1,12 +1,3 @@
-[2026-12-14T13:17:55.556Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
-[2026-12-14T13:17:56.956Z] scan slow coal 813ms
-[2026-12-14T13:17:57.790Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
-[2026-12-14T13:17:59.253Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
-[2026-12-14T13:18:00.648Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
-[2026-12-14T13:18:00.649Z] MIND fail wood fails 3 cooldown 180s
-[2026-12-14T13:18:00.649Z] SAY RedshotOG, mujhe "lakdi jama" me dikkat aa rahi hai (ped nahi mil rahe). Madad kar sakte ho? (jaise: "mujhe lakdi do" ya "ped dikhao")
-[2026-12-14T13:18:01.428Z] scan slow copper 776ms
-[2026-12-14T13:18:01.960Z] MIND -> explore (17) hp 20 food 20 inv 0
 [2026-12-14T13:18:02.760Z] MIND fail explore fails 2 cooldown 90s
 [2026-12-14T13:18:05.463Z] scan slow iron 812ms
 [2026-12-14T13:18:09.449Z] scan slow lapis 797ms
@@ -298,3 +289,12 @@
 [2026-12-14T13:31:46.123Z] scan slow iron 782ms
 [2026-12-14T13:31:50.161Z] scan slow lapis 820ms
 [2026-12-14T13:31:54.150Z] scan slow gold 807ms
+[2026-12-14T13:31:58.145Z] scan slow redstone 802ms
+[2026-12-14T13:32:02.190Z] scan slow diamond 847ms
+[2026-12-14T13:32:06.110Z] scan slow emerald 767ms
+[2026-12-14T13:32:10.149Z] scan slow debris 805ms
+[2026-12-14T13:32:14.134Z] scan slow lava 790ms
+[2026-12-14T13:32:18.138Z] scan slow water 794ms
+[2026-12-14T13:32:18.689Z] AI PLAN ["craft","hunt_food"] - Need logs for tools, then stone kit, then food
+[2026-12-14T13:32:18.689Z] AI craft {"item":"stone kit","n":1}
+[2026-12-14T13:32:22.139Z] scan slow trees 793ms
