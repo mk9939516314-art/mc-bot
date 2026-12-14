@@ -1,19 +1,3 @@
-[2026-12-14T13:00:51.955Z] scan slow copper 776ms
-[2026-12-14T13:00:55.988Z] scan slow iron 788ms
-[2026-12-14T13:00:59.977Z] scan slow lapis 777ms
-[2026-12-14T13:01:04.018Z] scan slow gold 817ms
-[2026-12-14T13:01:05.381Z] REFLECT insights= ["Gather at least 16 logs before crafting stone tools to avoid kit cooldown failures.","Iron ore veins are most common between y=56‑64; focus mining in that range.","Repeated kit failures indicate cooldowns are being hit; schedule tasks to allow at least 45‑180 s between identical kit attempts.","AI failed to collect logs and explore; prioritize a dedicated log‑gathering loop before other objectives."] tune= {"torchTarget":40,"exploreBase":80,"nightMining":1}
-[2026-12-14T13:01:05.718Z] AI PLAN ["wait"] - cooldown
-[2026-12-14T13:01:05.718Z] AI wait {"seconds":45}
-[2026-12-14T13:01:08.015Z] scan slow redstone 814ms
-[2026-12-14T13:01:11.968Z] scan slow diamond 767ms
-[2026-12-14T13:01:15.966Z] scan slow emerald 765ms
-[2026-12-14T13:01:19.949Z] scan slow debris 748ms
-[2026-12-14T13:01:23.964Z] scan slow lava 762ms
-[2026-12-14T13:01:27.953Z] scan slow water 752ms
-[2026-12-14T13:01:31.953Z] scan slow trees 751ms
-[2026-12-14T13:01:35.965Z] scan slow spawner 764ms
-[2026-12-14T13:01:36.162Z] MIND -> food (74) hp 20 food 20 inv 0
 [2026-12-14T13:01:40.013Z] scan slow chest 794ms
 [2026-12-14T13:01:42.719Z] STATUS hp=20 food=20 pos=(5, 52, 4) doing="khana jama" inv=0 home=no explored=3 anchor=7m
 [2026-12-14T13:01:44.033Z] scan slow village 805ms
@@ -298,3 +282,19 @@
 [2026-12-14T13:14:54.368Z] scan slow diamond 811ms
 [2026-12-14T13:14:58.339Z] scan slow emerald 782ms
 [2026-12-14T13:15:02.330Z] scan slow debris 772ms
+[2026-12-14T13:15:06.320Z] scan slow lava 762ms
+[2026-12-14T13:15:10.331Z] scan slow water 773ms
+[2026-12-14T13:15:14.317Z] scan slow trees 758ms
+[2026-12-14T13:15:18.341Z] scan slow spawner 783ms
+[2026-12-14T13:15:18.907Z] AI PLAN ["collect","craft","craft","mine_ore"] - Gather wood, make axe, then mine coal for food and fuel
+[2026-12-14T13:15:18.907Z] AI collect {"item":"logs","n":64}
+[2026-12-14T13:15:19.669Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
+[2026-12-14T13:15:21.069Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
+[2026-12-14T13:15:22.403Z] scan slow chest 815ms
+[2026-12-14T13:15:23.233Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
+[2026-12-14T13:15:24.594Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
+[2026-12-14T13:15:25.982Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
+[2026-12-14T13:15:26.875Z] scan slow village 767ms
+[2026-12-14T13:15:28.120Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
+[2026-12-14T13:15:29.541Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
+[2026-12-14T13:15:30.893Z] scan slow portal 760ms
