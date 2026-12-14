@@ -240,3 +240,10 @@
 [2026-12-14T13:02:36.140Z] scan slow water 752ms
 [2026-12-14T13:02:40.164Z] scan slow trees 776ms
 [2026-12-14T13:02:42.718Z] STATUS hp=20 food=20 pos=(4, 51, -5) doing="khana jama" inv=0 home=no explored=3 anchor=6m
+[2026-12-14T13:02:44.132Z] scan slow spawner 744ms
+[2026-12-14T13:02:48.107Z] scan slow chest 719ms
+[2026-12-14T13:02:52.120Z] scan slow village 731ms
+[2026-12-14T13:02:56.129Z] scan slow portal 740ms
+[2026-12-14T13:03:00.120Z] scan slow sand 730ms
+[2026-12-14T13:03:04.137Z] scan slow coal 747ms
+[2026-12-14T13:03:08.110Z] scan slow copper 720ms
