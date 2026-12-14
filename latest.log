@@ -1,9 +1,3 @@
-[2026-12-14T13:15:10.331Z] scan slow water 773ms
-[2026-12-14T13:15:14.317Z] scan slow trees 758ms
-[2026-12-14T13:15:18.341Z] scan slow spawner 783ms
-[2026-12-14T13:15:18.907Z] AI PLAN ["collect","craft","craft","mine_ore"] - Gather wood, make axe, then mine coal for food and fuel
-[2026-12-14T13:15:18.907Z] AI collect {"item":"logs","n":64}
-[2026-12-14T13:15:19.669Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
 [2026-12-14T13:15:21.069Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
 [2026-12-14T13:15:22.403Z] scan slow chest 815ms
 [2026-12-14T13:15:23.233Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
@@ -298,3 +292,9 @@
 [2026-12-14T13:28:44.252Z] STATUS hp=20 food=20 pos=(-4, 51, -4) doing="AI: collect" inv=0 home=no explored=4 anchor=5m
 [2026-12-14T13:28:47.948Z] scan slow lava 773ms
 [2026-12-14T13:28:51.948Z] scan slow water 772ms
+[2026-12-14T13:28:55.962Z] scan slow trees 785ms
+[2026-12-14T13:28:59.960Z] scan slow spawner 783ms
+[2026-12-14T13:29:04.018Z] scan slow chest 841ms
+[2026-12-14T13:29:08.038Z] scan slow village 860ms
+[2026-12-14T13:29:12.161Z] scan slow portal 982ms
+[2026-12-14T13:29:15.977Z] scan slow sand 799ms
