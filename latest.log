@@ -261,3 +261,10 @@
 [2026-12-14T13:03:52.152Z] scan slow spawner 745ms
 [2026-12-14T13:03:56.167Z] scan slow chest 759ms
 [2026-12-14T13:04:00.151Z] scan slow village 743ms
+[2026-12-14T13:04:04.162Z] scan slow portal 754ms
+[2026-12-14T13:04:08.161Z] scan slow sand 752ms
+[2026-12-14T13:04:12.155Z] scan slow coal 746ms
+[2026-12-14T13:04:16.162Z] scan slow copper 752ms
+[2026-12-14T13:04:20.154Z] scan slow iron 745ms
+[2026-12-14T13:04:24.160Z] scan slow lapis 751ms
+[2026-12-14T13:04:28.150Z] scan slow gold 741ms
