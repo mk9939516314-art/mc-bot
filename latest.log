@@ -1,15 +1,3 @@
-[2026-12-14T13:51:38.022Z] scan slow lava 722ms
-[2026-12-14T13:51:42.088Z] scan slow water 789ms
-[2026-12-14T13:51:46.077Z] scan slow trees 771ms
-[2026-12-14T13:51:46.204Z] STATUS hp=20 food=20 pos=(4, 51, -1) doing="khana jama" inv=0 home=no explored=4 anchor=4m
-[2026-12-14T13:51:50.103Z] scan slow spawner 779ms
-[2026-12-14T13:51:54.119Z] scan slow chest 795ms
-[2026-12-14T13:51:58.115Z] scan slow village 769ms
-[2026-12-14T13:52:02.115Z] scan slow portal 769ms
-[2026-12-14T13:52:06.102Z] scan slow sand 751ms
-[2026-12-14T13:52:10.177Z] scan slow coal 805ms
-[2026-12-14T13:52:14.162Z] scan slow copper 759ms
-[2026-12-14T13:52:18.177Z] scan slow iron 763ms
 [2026-12-14T13:52:22.180Z] scan slow lapis 740ms
 [2026-12-14T13:52:26.210Z] scan slow gold 770ms
 [2026-12-14T13:52:30.190Z] scan slow redstone 743ms
@@ -298,3 +286,15 @@
 [2026-12-14T14:05:34.810Z] scan slow chest 746ms
 [2026-12-14T14:05:38.895Z] scan slow village 830ms
 [2026-12-14T14:05:42.802Z] scan slow portal 737ms
+[2026-12-14T14:05:44.614Z] AI PLAN ["escape_surface"] - Need to reach surface to gather logs and stone for tools
+[2026-12-14T14:05:44.614Z] AI escape_surface {}
+[2026-12-14T14:05:44.615Z] ESCAPE: surface ki taraf
+[2026-12-14T14:05:46.844Z] scan slow sand 744ms
+[2026-12-14T14:05:47.012Z] STATUS hp=20 food=20 pos=(1, 52, 1) doing="AI: escape_surface" inv=0 home=no explored=4 anchor=2m
+[2026-12-14T14:05:50.827Z] scan slow coal 719ms
+[2026-12-14T14:05:54.942Z] scan slow copper 834ms
+[2026-12-14T14:05:58.855Z] scan slow iron 747ms
+[2026-12-14T14:05:58.992Z] STUCK AI:escape_surface at (1, 51, 2) in: air below: gray_concrete
+[2026-12-14T14:06:02.879Z] scan slow lapis 770ms
+[2026-12-14T14:06:06.841Z] scan slow gold 731ms
+[2026-12-14T14:06:10.850Z] scan slow redstone 733ms
