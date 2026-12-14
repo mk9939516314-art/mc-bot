@@ -130,3 +130,15 @@
 [2026-12-14T12:56:55.563Z] scan slow water 712ms
 [2026-12-14T12:56:56.939Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
 [2026-12-14T12:56:58.315Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
+[2026-12-14T12:56:59.595Z] scan slow trees 745ms
+[2026-12-14T12:57:00.414Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
+[2026-12-14T12:57:01.815Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
+[2026-12-14T12:57:01.816Z] MIND: loop pakda wood -> cooldown
+[2026-12-14T12:57:01.816Z] MIND fail wood fails 1 cooldown 45s
+[2026-12-14T12:57:01.917Z] MIND -> food (74) hp 20 food 20 inv 0
+[2026-12-14T12:57:03.605Z] scan slow spawner 744ms
+[2026-12-14T12:57:07.653Z] scan slow chest 793ms
+[2026-12-14T12:57:11.652Z] scan slow village 792ms
+[2026-12-14T12:57:15.670Z] scan slow portal 798ms
+[2026-12-14T12:57:19.684Z] scan slow sand 785ms
+[2026-12-14T12:57:23.674Z] scan slow coal 745ms
