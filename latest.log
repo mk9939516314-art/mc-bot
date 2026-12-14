@@ -1,12 +1,3 @@
-[2026-12-14T13:38:26.775Z] scan slow coal 721ms
-[2026-12-14T13:38:30.813Z] scan slow copper 755ms
-[2026-12-14T13:38:34.775Z] scan slow iron 718ms
-[2026-12-14T13:38:38.796Z] scan slow lapis 738ms
-[2026-12-14T13:38:42.826Z] scan slow gold 740ms
-[2026-12-14T13:38:44.783Z] STATUS hp=20 food=20 pos=(-1, 51, 1) doing="khana jama" inv=0 home=no explored=4 anchor=2m
-[2026-12-14T13:38:46.830Z] scan slow redstone 737ms
-[2026-12-14T13:38:50.875Z] scan slow diamond 776ms
-[2026-12-14T13:38:54.840Z] scan slow emerald 740ms
 [2026-12-14T13:38:58.847Z] scan slow debris 747ms
 [2026-12-14T13:39:02.842Z] scan slow lava 741ms
 [2026-12-14T13:39:06.856Z] scan slow water 733ms
@@ -298,3 +289,12 @@
 [2026-12-14T13:51:23.690Z] AI autopilot {}
 [2026-12-14T13:51:25.993Z] scan slow diamond 717ms
 [2026-12-14T13:51:30.011Z] scan slow emerald 735ms
+[2026-12-14T13:51:34.020Z] scan slow debris 743ms
+[2026-12-14T13:51:34.117Z] MIND -> food (74) hp 20 food 20 inv 0
+[2026-12-14T13:51:38.022Z] scan slow lava 722ms
+[2026-12-14T13:51:42.088Z] scan slow water 789ms
+[2026-12-14T13:51:46.077Z] scan slow trees 771ms
+[2026-12-14T13:51:46.204Z] STATUS hp=20 food=20 pos=(4, 51, -1) doing="khana jama" inv=0 home=no explored=4 anchor=4m
+[2026-12-14T13:51:50.103Z] scan slow spawner 779ms
+[2026-12-14T13:51:54.119Z] scan slow chest 795ms
+[2026-12-14T13:51:58.115Z] scan slow village 769ms
