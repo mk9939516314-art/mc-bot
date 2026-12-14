@@ -1,11 +1,3 @@
-[2026-12-14T13:13:32.037Z] scan slow lapis 807ms
-[2026-12-14T13:13:36.049Z] scan slow gold 819ms
-[2026-12-14T13:13:40.020Z] scan slow redstone 775ms
-[2026-12-14T13:13:42.868Z] STATUS hp=20 food=20 pos=(-4, 51, 3) doing="khana jama" inv=0 home=no explored=4 anchor=5m
-[2026-12-14T13:13:44.041Z] scan slow diamond 767ms
-[2026-12-14T13:13:48.058Z] scan slow emerald 781ms
-[2026-12-14T13:13:52.055Z] scan slow debris 766ms
-[2026-12-14T13:13:56.090Z] scan slow lava 789ms
 [2026-12-14T13:14:00.080Z] scan slow water 778ms
 [2026-12-14T13:14:04.073Z] scan slow trees 771ms
 [2026-12-14T13:14:08.154Z] scan slow spawner 824ms
@@ -298,3 +290,11 @@
 [2026-12-14T13:26:34.028Z] MIND fail explore fails 3 cooldown 180s
 [2026-12-14T13:26:34.028Z] SAY RedshotOG, mujhe "nayi jagah dekhna / seekhna" me dikkat aa rahi hai. Madad kar sakte ho? (jaise: "mujhe lakdi do" ya "ped dikhao")
 [2026-12-14T13:26:35.889Z] scan slow water 718ms
+[2026-12-14T13:26:39.982Z] scan slow trees 812ms
+[2026-12-14T13:26:43.915Z] scan slow spawner 744ms
+[2026-12-14T13:26:44.251Z] STATUS hp=20 food=20 pos=(0, 52, -1) doing="aaram" inv=0 home=no explored=4 anchor=1m
+[2026-12-14T13:26:47.971Z] scan slow chest 801ms
+[2026-12-14T13:26:51.958Z] scan slow village 787ms
+[2026-12-14T13:26:56.012Z] scan slow portal 842ms
+[2026-12-14T13:26:59.969Z] scan slow sand 799ms
+[2026-12-14T13:27:03.962Z] scan slow coal 791ms
