@@ -61,3 +61,11 @@
 [2026-12-14T12:54:09.277Z] scan slow lapis 727ms
 [2026-12-14T12:54:13.315Z] scan slow gold 765ms
 [2026-12-14T12:54:17.304Z] scan slow redstone 754ms
+[2026-12-14T12:54:21.295Z] scan slow diamond 744ms
+[2026-12-14T12:54:25.310Z] scan slow emerald 758ms
+[2026-12-14T12:54:29.298Z] scan slow debris 743ms
+[2026-12-14T12:54:33.318Z] scan slow lava 764ms
+[2026-12-14T12:54:37.300Z] scan slow water 746ms
+[2026-12-14T12:54:41.300Z] scan slow trees 745ms
+[2026-12-14T12:54:41.771Z] STATUS hp=20 food=20 pos=(-5, 51, 4) doing="lakdi jama" inv=0 home=no explored=1 anchor=7m
+[2026-12-14T12:54:45.327Z] scan slow spawner 771ms
