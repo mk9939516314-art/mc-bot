@@ -1,5 +1,3 @@
-[2026-12-14T12:52:34.578Z] LLM: {"provider":"groq","smart":["llama-3.3-70b-versatile"],"fast":["llama-3.1-8b-instant"],"hasKey":true,"calls":0,"tokens":{}} | owners: ["RedshotOG"]
-[2026-12-14T12:52:34.580Z] Connecting to LendiSMP-gCV4.aternos.me:42829 as Builder_Bot
 [2026-12-14T12:52:35.152Z] ERROR read ECONNRESET
 [2026-12-14T12:52:35.152Z] Disconnected: socketClosed -> reconnect in 5s
 [2026-12-14T12:52:40.158Z] LLM: {"provider":"groq","smart":["llama-3.3-70b-versatile"],"fast":["llama-3.1-8b-instant"],"hasKey":true,"calls":0,"tokens":{}} | owners: ["RedshotOG"]
@@ -289,3 +287,14 @@
 [2026-12-14T13:05:18.266Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
 [2026-12-14T13:05:19.577Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
 [2026-12-14T13:05:20.932Z] scan slow coal 779ms
+[2026-12-14T13:05:21.714Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
+[2026-12-14T13:05:24.919Z] scan slow copper 751ms
+[2026-12-14T13:05:26.287Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
+[2026-12-14T13:05:27.608Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
+[2026-12-14T13:05:27.709Z] MIND -> food (74) hp 20 food 20 inv 0
+[2026-12-14T13:05:28.923Z] scan slow iron 727ms
+[2026-12-14T13:05:32.953Z] scan slow lapis 747ms
+[2026-12-14T13:05:37.007Z] scan slow gold 801ms
+[2026-12-14T13:05:41.007Z] scan slow redstone 801ms
+[2026-12-14T13:05:42.731Z] STATUS hp=20 food=20 pos=(-3, 51, 4) doing="khana jama" inv=0 home=no explored=3 anchor=5m
+[2026-12-14T13:05:45.005Z] scan slow diamond 798ms
