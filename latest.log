@@ -1,12 +1,3 @@
-[2026-12-14T13:57:24.265Z] scan slow water 798ms
-[2026-12-14T13:57:28.315Z] scan slow trees 848ms
-[2026-12-14T13:57:32.264Z] scan slow spawner 797ms
-[2026-12-14T13:57:36.284Z] scan slow chest 815ms
-[2026-12-14T13:57:40.299Z] scan slow village 829ms
-[2026-12-14T13:57:44.264Z] scan slow portal 793ms
-[2026-12-14T13:57:46.372Z] STATUS hp=20 food=20 pos=(-5, 52, -5) doing="aaram" inv=0 home=no explored=4 anchor=6m
-[2026-12-14T13:57:48.262Z] scan slow sand 785ms
-[2026-12-14T13:57:52.239Z] scan slow coal 761ms
 [2026-12-14T13:57:56.267Z] scan slow copper 789ms
 [2026-12-14T13:58:00.231Z] scan slow iron 753ms
 [2026-12-14T13:58:04.284Z] scan slow lapis 805ms
@@ -298,3 +289,12 @@
 [2026-12-14T14:11:47.775Z] STATUS hp=20 food=20 pos=(5, 53, 5) doing="aaram" inv=0 home=no explored=4 anchor=8m
 [2026-12-14T14:11:51.697Z] scan slow redstone 763ms
 [2026-12-14T14:11:55.678Z] scan slow diamond 744ms
+[2026-12-14T14:11:59.649Z] scan slow emerald 714ms
+[2026-12-14T14:12:01.450Z] AI PLAN ["craft","craft","mine_ore","craft"] - Gather logs, make planks, craft tools, mine iron, then axe for more logs
+[2026-12-14T14:12:01.451Z] AI craft {"item":"planks","n":32}
+[2026-12-14T14:12:03.644Z] scan slow debris 709ms
+[2026-12-14T14:12:07.680Z] scan slow lava 745ms
+[2026-12-14T14:12:11.674Z] scan slow water 738ms
+[2026-12-14T14:12:15.666Z] scan slow trees 729ms
+[2026-12-14T14:12:19.677Z] scan slow spawner 740ms
+[2026-12-14T14:12:23.633Z] scan slow chest 695ms
