@@ -90,3 +90,17 @@
 [2026-12-14T12:55:57.429Z] scan slow chest 819ms
 [2026-12-14T12:56:01.363Z] scan slow village 742ms
 [2026-12-14T12:56:05.377Z] scan slow portal 747ms
+[2026-12-14T12:56:09.370Z] scan slow sand 740ms
+[2026-12-14T12:56:13.370Z] scan slow coal 734ms
+[2026-12-14T12:56:17.445Z] scan slow copper 809ms
+[2026-12-14T12:56:20.620Z] AI PLAN ["explore"] - Need surface for wood
+[2026-12-14T12:56:20.620Z] AI explore {}
+[2026-12-14T12:56:21.420Z] scan slow iron 784ms
+[2026-12-14T12:56:22.343Z] MIND -> wood (88) hp 20 food 20 inv 0
+[2026-12-14T12:56:23.125Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
+[2026-12-14T12:56:25.450Z] scan slow lapis 782ms
+[2026-12-14T12:56:26.270Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
+[2026-12-14T12:56:27.660Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
+[2026-12-14T12:56:29.001Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
+[2026-12-14T12:56:29.911Z] scan slow gold 784ms
+[2026-12-14T12:56:31.133Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
