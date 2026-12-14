@@ -1,16 +1,3 @@
-[2026-12-14T13:26:39.982Z] scan slow trees 812ms
-[2026-12-14T13:26:43.915Z] scan slow spawner 744ms
-[2026-12-14T13:26:44.251Z] STATUS hp=20 food=20 pos=(0, 52, -1) doing="aaram" inv=0 home=no explored=4 anchor=1m
-[2026-12-14T13:26:47.971Z] scan slow chest 801ms
-[2026-12-14T13:26:51.958Z] scan slow village 787ms
-[2026-12-14T13:26:56.012Z] scan slow portal 842ms
-[2026-12-14T13:26:59.969Z] scan slow sand 799ms
-[2026-12-14T13:27:03.962Z] scan slow coal 791ms
-[2026-12-14T13:27:07.947Z] scan slow copper 776ms
-[2026-12-14T13:27:08.147Z] AI PLAN ["collect","mine_ore","craft","hunt_food","sort_inventory"] - Gather logs for wood kit, mine stone for tools, craft stone kit, then secure food before further expansion.
-[2026-12-14T13:27:08.147Z] AI collect {"item":"logs","n":16}
-[2026-12-14T13:27:08.907Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
-[2026-12-14T13:27:10.335Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
 [2026-12-14T13:27:10.461Z] STUCK AI:collect at (-1, 51, -1) in: air below: sea_lantern
 [2026-12-14T13:27:11.011Z] escape: pit/cave se bahar
 [2026-12-14T13:27:11.012Z] ESCAPE: surface ki taraf
@@ -298,3 +285,16 @@
 [2026-12-14T13:40:21.097Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
 [2026-12-14T13:40:22.427Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
 [2026-12-14T13:40:23.710Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
+[2026-12-14T13:40:24.576Z] scan slow spawner 741ms
+[2026-12-14T13:40:25.815Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
+[2026-12-14T13:40:27.104Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
+[2026-12-14T13:40:28.385Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
+[2026-12-14T13:40:29.320Z] scan slow chest 809ms
+[2026-12-14T13:40:30.412Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
+[2026-12-14T13:40:31.740Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
+[2026-12-14T13:40:33.284Z] scan slow village 772ms
+[2026-12-14T13:40:37.269Z] scan slow portal 756ms
+[2026-12-14T13:40:41.239Z] scan slow sand 726ms
+[2026-12-14T13:40:45.317Z] scan slow coal 803ms
+[2026-12-14T13:40:45.384Z] STATUS hp=20 food=20 pos=(5, 52, 5) doing="aaram" inv=0 home=no explored=4 anchor=7m
+[2026-12-14T13:40:49.298Z] scan slow copper 784ms
