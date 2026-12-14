@@ -1,10 +1,3 @@
-[2026-12-14T13:43:56.502Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
-[2026-12-14T13:43:57.729Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
-[2026-12-14T13:43:58.997Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
-[2026-12-14T13:43:59.848Z] scan slow village 725ms
-[2026-12-14T13:44:00.905Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
-[2026-12-14T13:44:03.877Z] scan slow portal 755ms
-[2026-12-14T13:44:07.860Z] scan slow sand 728ms
 [2026-12-14T13:44:11.871Z] scan slow coal 739ms
 [2026-12-14T13:44:15.875Z] scan slow copper 743ms
 [2026-12-14T13:44:19.879Z] scan slow iron 746ms
@@ -298,3 +291,10 @@
 [2026-12-14T13:57:12.308Z] scan slow emerald 845ms
 [2026-12-14T13:57:16.240Z] scan slow debris 777ms
 [2026-12-14T13:57:20.233Z] scan slow lava 769ms
+[2026-12-14T13:57:24.265Z] scan slow water 798ms
+[2026-12-14T13:57:28.315Z] scan slow trees 848ms
+[2026-12-14T13:57:32.264Z] scan slow spawner 797ms
+[2026-12-14T13:57:36.284Z] scan slow chest 815ms
+[2026-12-14T13:57:40.299Z] scan slow village 829ms
+[2026-12-14T13:57:44.264Z] scan slow portal 793ms
+[2026-12-14T13:57:46.372Z] STATUS hp=20 food=20 pos=(-5, 52, -5) doing="aaram" inv=0 home=no explored=4 anchor=6m
