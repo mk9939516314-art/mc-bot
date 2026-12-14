@@ -69,3 +69,9 @@
 [2026-12-14T12:54:41.300Z] scan slow trees 745ms
 [2026-12-14T12:54:41.771Z] STATUS hp=20 food=20 pos=(-5, 51, 4) doing="lakdi jama" inv=0 home=no explored=1 anchor=7m
 [2026-12-14T12:54:45.327Z] scan slow spawner 771ms
+[2026-12-14T12:54:49.300Z] scan slow chest 743ms
+[2026-12-14T12:54:53.295Z] scan slow village 738ms
+[2026-12-14T12:54:57.348Z] scan slow portal 791ms
+[2026-12-14T12:55:01.328Z] scan slow sand 771ms
+[2026-12-14T12:55:05.316Z] scan slow coal 759ms
+[2026-12-14T12:55:09.340Z] scan slow copper 783ms
