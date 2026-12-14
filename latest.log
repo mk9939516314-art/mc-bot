@@ -1,9 +1,3 @@
-[2026-12-14T13:47:26.821Z] AI PLAN ["collect_nearby_logs"] - Gather logs for future tools
-[2026-12-14T13:47:26.822Z] AI collect_nearby_logs {}
-[2026-12-14T13:47:26.844Z] SAY Collected 0 logs
-[2026-12-14T13:47:28.045Z] scan slow portal 810ms
-[2026-12-14T13:47:32.038Z] scan slow sand 779ms
-[2026-12-14T13:47:36.015Z] scan slow coal 725ms
 [2026-12-14T13:47:40.064Z] scan slow copper 775ms
 [2026-12-14T13:47:44.082Z] scan slow iron 791ms
 [2026-12-14T13:47:45.410Z] STATUS hp=20 food=20 pos=(-5, 53, -5) doing="aaram" inv=0 home=no explored=4 anchor=7m
@@ -298,3 +292,9 @@
 [2026-12-14T14:00:46.384Z] STATUS hp=20 food=20 pos=(-5, 51, 3) doing="AI: collect" inv=0 home=no explored=4 anchor=6m
 [2026-12-14T14:00:48.406Z] scan slow water 740ms
 [2026-12-14T14:00:52.403Z] scan slow trees 736ms
+[2026-12-14T14:00:56.424Z] scan slow spawner 759ms
+[2026-12-14T14:01:00.424Z] scan slow chest 757ms
+[2026-12-14T14:01:04.500Z] scan slow village 804ms
+[2026-12-14T14:01:08.460Z] scan slow portal 764ms
+[2026-12-14T14:01:12.442Z] scan slow sand 746ms
+[2026-12-14T14:01:16.488Z] scan slow coal 791ms
