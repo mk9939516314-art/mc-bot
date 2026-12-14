@@ -268,3 +268,10 @@
 [2026-12-14T13:04:20.154Z] scan slow iron 745ms
 [2026-12-14T13:04:24.160Z] scan slow lapis 751ms
 [2026-12-14T13:04:28.150Z] scan slow gold 741ms
+[2026-12-14T13:04:32.198Z] scan slow redstone 788ms
+[2026-12-14T13:04:36.167Z] scan slow diamond 755ms
+[2026-12-14T13:04:40.165Z] scan slow emerald 752ms
+[2026-12-14T13:04:42.719Z] STATUS hp=20 food=20 pos=(6, 51, 3) doing="khana jama" inv=0 home=no explored=3 anchor=7m
+[2026-12-14T13:04:44.244Z] scan slow debris 831ms
+[2026-12-14T13:04:48.152Z] scan slow lava 739ms
+[2026-12-14T13:04:52.136Z] scan slow water 723ms
