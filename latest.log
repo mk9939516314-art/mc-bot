@@ -1,11 +1,3 @@
-[2026-12-14T13:52:22.180Z] scan slow lapis 740ms
-[2026-12-14T13:52:26.210Z] scan slow gold 770ms
-[2026-12-14T13:52:30.190Z] scan slow redstone 743ms
-[2026-12-14T13:52:34.225Z] scan slow diamond 778ms
-[2026-12-14T13:52:38.238Z] scan slow emerald 781ms
-[2026-12-14T13:52:42.225Z] scan slow debris 739ms
-[2026-12-14T13:52:46.231Z] scan slow lava 745ms
-[2026-12-14T13:52:46.358Z] STATUS hp=20 food=20 pos=(5, 52, 5) doing="khana jama" inv=0 home=no explored=4 anchor=7m
 [2026-12-14T13:52:50.285Z] scan slow water 798ms
 [2026-12-14T13:52:54.264Z] scan slow trees 763ms
 [2026-12-14T13:52:58.289Z] scan slow spawner 787ms
@@ -298,3 +290,11 @@
 [2026-12-14T14:06:02.879Z] scan slow lapis 770ms
 [2026-12-14T14:06:06.841Z] scan slow gold 731ms
 [2026-12-14T14:06:10.850Z] scan slow redstone 733ms
+[2026-12-14T14:06:14.908Z] scan slow diamond 791ms
+[2026-12-14T14:06:18.903Z] scan slow emerald 775ms
+[2026-12-14T14:06:22.888Z] scan slow debris 720ms
+[2026-12-14T14:06:26.948Z] scan slow lava 781ms
+[2026-12-14T14:06:28.524Z] escape: pit/cave se bahar
+[2026-12-14T14:06:28.524Z] ESCAPE: surface ki taraf
+[2026-12-14T14:06:30.923Z] scan slow water 754ms
+[2026-12-14T14:06:34.897Z] scan slow trees 728ms
