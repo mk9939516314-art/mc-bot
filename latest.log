@@ -1,9 +1,3 @@
-[2026-12-14T13:21:45.555Z] scan slow diamond 802ms
-[2026-12-14T13:21:49.579Z] scan slow emerald 826ms
-[2026-12-14T13:21:53.576Z] scan slow debris 823ms
-[2026-12-14T13:21:57.572Z] scan slow lava 795ms
-[2026-12-14T13:22:01.593Z] scan slow water 790ms
-[2026-12-14T13:22:05.626Z] scan slow trees 805ms
 [2026-12-14T13:22:07.794Z] STUCK khana jama at (4, 51, 4) in: air below: gray_concrete
 [2026-12-14T13:22:09.653Z] scan slow spawner 831ms
 [2026-12-14T13:22:09.655Z] escape: pit/cave se bahar
@@ -298,3 +292,9 @@
 [2026-12-14T13:35:50.173Z] scan slow spawner 736ms
 [2026-12-14T13:35:54.149Z] scan slow chest 712ms
 [2026-12-14T13:35:58.160Z] scan slow village 722ms
+[2026-12-14T13:36:02.179Z] scan slow portal 741ms
+[2026-12-14T13:36:06.175Z] scan slow sand 736ms
+[2026-12-14T13:36:10.190Z] scan slow coal 750ms
+[2026-12-14T13:36:14.167Z] scan slow copper 727ms
+[2026-12-14T13:36:18.165Z] scan slow iron 725ms
+[2026-12-14T13:36:22.172Z] scan slow lapis 731ms
