@@ -1,26 +1,3 @@
-[2026-12-14T13:25:44.223Z] STATUS hp=20 food=20 pos=(-1, 51, 4) doing="khana jama" inv=0 home=no explored=4 anchor=4m
-[2026-12-14T13:25:45.873Z] scan slow portal 791ms
-[2026-12-14T13:25:49.839Z] scan slow sand 755ms
-[2026-12-14T13:25:53.827Z] scan slow coal 744ms
-[2026-12-14T13:25:57.851Z] scan slow copper 768ms
-[2026-12-14T13:26:01.887Z] scan slow iron 803ms
-[2026-12-14T13:26:05.861Z] scan slow lapis 769ms
-[2026-12-14T13:26:09.896Z] scan slow gold 803ms
-[2026-12-14T13:26:13.859Z] scan slow redstone 765ms
-[2026-12-14T13:26:17.907Z] scan slow diamond 812ms
-[2026-12-14T13:26:18.428Z] MIND fail food fails 3 cooldown 180s
-[2026-12-14T13:26:18.428Z] SAY RedshotOG, mujhe "khana jama" me dikkat aa rahi hai (jaanwar nahi mil rahe). Madad kar sakte ho? (jaise: "mujhe lakdi do" ya "ped dikhao")
-[2026-12-14T13:26:19.315Z] REFLECT insights= ["Gather at least 16 logs before attempting to craft stone tools to avoid kit cooldown failures.","Iron ore veins are most common between y=56‑64; prioritize mining in that range.","Food collection is failing repeatedly at y≈51 – set up a small farm or hunt animals before expanding.","Repeated explore failures suggest the bot is trying to explore too early; wait until you have enough tools and food."] tune= {"torchTarget":40,"exploreBase":80,"nightMining":1,"foodTarget":8}
-[2026-12-14T13:26:19.746Z] AI PLAN ["craft","mine_ore","craft"] - Gather logs, craft wood kit, mine cobblestone, craft stone kit, then build a basic house for safety.
-[2026-12-14T13:26:19.746Z] AI craft {"item":"wood kit","n":1}
-[2026-12-14T13:26:19.846Z] MIND -> wood (26) hp 20 food 20 inv 0
-[2026-12-14T13:26:21.363Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
-[2026-12-14T13:26:22.248Z] scan slow emerald 756ms
-[2026-12-14T13:26:23.462Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
-[2026-12-14T13:26:24.825Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
-[2026-12-14T13:26:26.227Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
-[2026-12-14T13:26:27.118Z] scan slow debris 765ms
-[2026-12-14T13:26:28.295Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
 [2026-12-14T13:26:29.637Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
 [2026-12-14T13:26:31.044Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
 [2026-12-14T13:26:31.962Z] scan slow lava 791ms
@@ -298,3 +275,26 @@
 [2026-12-14T13:39:18.891Z] scan slow chest 743ms
 [2026-12-14T13:39:22.897Z] scan slow village 747ms
 [2026-12-14T13:39:26.918Z] scan slow portal 768ms
+[2026-12-14T13:39:30.902Z] scan slow sand 749ms
+[2026-12-14T13:39:33.228Z] MIND fail food fails 5 cooldown 720s
+[2026-12-14T13:39:33.783Z] AI PLAN ["mine_ore","craft","hunt_food"] - Need cobblestone for stone kit, then craft kit, then secure food.
+[2026-12-14T13:39:33.783Z] AI mine_ore {"ore":"cobblestone","n":1}
+[2026-12-14T13:39:34.533Z] mine: koi stone nahi mila, explore (fails 0)
+[2026-12-14T13:39:35.391Z] scan slow coal 732ms
+[2026-12-14T13:39:36.430Z] mine: koi stone nahi mila, explore (fails 1)
+[2026-12-14T13:39:37.688Z] mine: koi stone nahi mila, explore (fails 2)
+[2026-12-14T13:39:38.971Z] mine: koi stone nahi mila, explore (fails 3)
+[2026-12-14T13:39:39.818Z] scan slow copper 721ms
+[2026-12-14T13:39:40.890Z] mine: koi stone nahi mila, explore (fails 4)
+[2026-12-14T13:39:42.147Z] mine: koi stone nahi mila, explore (fails 5)
+[2026-12-14T13:39:43.407Z] mine: koi stone nahi mila, explore (fails 6)
+[2026-12-14T13:39:44.309Z] scan slow iron 774ms
+[2026-12-14T13:39:45.381Z] mine: koi stone nahi mila, explore (fails 7)
+[2026-12-14T13:39:45.384Z] STATUS hp=20 food=20 pos=(2, 51, -5) doing="AI: mine_ore" inv=0 home=no explored=4 anchor=6m
+[2026-12-14T13:39:45.482Z] MIND -> explore (17) hp 20 food 20 inv 0
+[2026-12-14T13:39:46.160Z] MIND fail explore fails 5 cooldown 720s
+[2026-12-14T13:39:46.261Z] MIND -> sort (14) hp 20 food 20 inv 0
+[2026-12-14T13:39:46.261Z] inventory sorted
+[2026-12-14T13:39:48.314Z] scan slow lapis 779ms
+[2026-12-14T13:39:52.295Z] scan slow gold 759ms
+[2026-12-14T13:39:56.264Z] scan slow redstone 728ms
