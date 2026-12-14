@@ -1,10 +1,3 @@
-[2026-12-14T13:05:57.040Z] scan slow lava 813ms
-[2026-12-14T13:06:01.039Z] scan slow water 787ms
-[2026-12-14T13:06:05.067Z] scan slow trees 790ms
-[2026-12-14T13:06:09.044Z] scan slow spawner 744ms
-[2026-12-14T13:06:13.101Z] scan slow chest 801ms
-[2026-12-14T13:06:17.077Z] scan slow village 768ms
-[2026-12-14T13:06:21.072Z] scan slow portal 763ms
 [2026-12-14T13:06:25.113Z] scan slow sand 773ms
 [2026-12-14T13:06:29.103Z] scan slow coal 739ms
 [2026-12-14T13:06:33.196Z] scan slow copper 801ms
@@ -298,3 +291,10 @@
 [2026-12-14T13:18:37.714Z] escape: pit/cave se bahar
 [2026-12-14T13:18:37.714Z] ESCAPE: surface ki taraf
 [2026-12-14T13:18:41.432Z] scan slow trees 778ms
+[2026-12-14T13:18:44.187Z] STATUS hp=20 food=20 pos=(0, 51, -2) doing="khana jama" inv=0 home=no explored=4 anchor=2m
+[2026-12-14T13:18:45.440Z] scan slow spawner 786ms
+[2026-12-14T13:18:49.408Z] scan slow chest 754ms
+[2026-12-14T13:18:53.467Z] scan slow village 813ms
+[2026-12-14T13:18:57.453Z] scan slow portal 798ms
+[2026-12-14T13:19:01.405Z] scan slow sand 749ms
+[2026-12-14T13:19:05.441Z] scan slow coal 784ms
