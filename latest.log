@@ -1,14 +1,3 @@
-[2026-12-14T13:10:50.554Z] scan slow village 776ms
-[2026-12-14T13:10:54.599Z] scan slow portal 813ms
-[2026-12-14T13:10:58.578Z] scan slow sand 791ms
-[2026-12-14T13:11:02.542Z] scan slow coal 755ms
-[2026-12-14T13:11:06.629Z] scan slow copper 840ms
-[2026-12-14T13:11:10.562Z] scan slow iron 773ms
-[2026-12-14T13:11:14.579Z] scan slow lapis 789ms
-[2026-12-14T13:11:18.568Z] scan slow gold 777ms
-[2026-12-14T13:11:22.553Z] scan slow redstone 762ms
-[2026-12-14T13:11:26.581Z] scan slow diamond 789ms
-[2026-12-14T13:11:30.578Z] scan slow emerald 786ms
 [2026-12-14T13:11:34.600Z] scan slow debris 808ms
 [2026-12-14T13:11:38.558Z] scan slow lava 766ms
 [2026-12-14T13:11:42.553Z] scan slow water 760ms
@@ -298,3 +287,14 @@
 [2026-12-14T13:24:17.659Z] scan slow water 797ms
 [2026-12-14T13:24:21.595Z] scan slow trees 732ms
 [2026-12-14T13:24:25.588Z] scan slow spawner 725ms
+[2026-12-14T13:24:29.664Z] scan slow chest 801ms
+[2026-12-14T13:24:33.591Z] scan slow village 728ms
+[2026-12-14T13:24:37.649Z] scan slow portal 785ms
+[2026-12-14T13:24:41.591Z] scan slow sand 726ms
+[2026-12-14T13:24:44.206Z] STATUS hp=20 food=20 pos=(5, 51, -4) doing="khana jama" inv=0 home=no explored=4 anchor=7m
+[2026-12-14T13:24:45.599Z] scan slow coal 734ms
+[2026-12-14T13:24:46.984Z] AI PLAN ["collect_nearby_logs"] - Gather more logs
+[2026-12-14T13:24:46.984Z] AI collect_nearby_logs {}
+[2026-12-14T13:24:47.005Z] SAY Collected 0 logs
+[2026-12-14T13:24:47.106Z] MIND -> food (74) hp 20 food 20 inv 0
+[2026-12-14T13:24:49.655Z] scan slow copper 790ms
