@@ -175,3 +175,9 @@
 [2026-12-14T12:59:03.864Z] scan slow debris 771ms
 [2026-12-14T12:59:07.881Z] scan slow lava 788ms
 [2026-12-14T12:59:11.874Z] scan slow water 780ms
+[2026-12-14T12:59:15.844Z] scan slow trees 750ms
+[2026-12-14T12:59:19.840Z] scan slow spawner 745ms
+[2026-12-14T12:59:23.856Z] scan slow chest 760ms
+[2026-12-14T12:59:27.900Z] scan slow village 804ms
+[2026-12-14T12:59:31.844Z] scan slow portal 748ms
+[2026-12-14T12:59:35.871Z] scan slow sand 775ms
