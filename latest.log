@@ -1,10 +1,3 @@
-[2026-12-14T13:53:53.396Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
-[2026-12-14T13:53:54.750Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
-[2026-12-14T13:53:55.757Z] scan slow lava 736ms
-[2026-12-14T13:53:56.644Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
-[2026-12-14T13:53:57.883Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
-[2026-12-14T13:53:59.192Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
-[2026-12-14T13:53:59.364Z] STUCK AI:collect at (5, 51, 4) in: air below: gray_concrete
 [2026-12-14T13:54:00.090Z] scan slow water 724ms
 [2026-12-14T13:54:01.276Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
 [2026-12-14T13:54:03.089Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
@@ -298,3 +291,10 @@
 [2026-12-14T14:08:43.008Z] scan slow lava 736ms
 [2026-12-14T14:08:46.993Z] scan slow water 720ms
 [2026-12-14T14:08:47.013Z] STATUS hp=20 food=20 pos=(2, 51, 4) doing="AI: escape_surface" inv=0 home=no explored=4 anchor=5m
+[2026-12-14T14:08:51.035Z] scan slow trees 761ms
+[2026-12-14T14:08:54.995Z] scan slow spawner 722ms
+[2026-12-14T14:08:59.017Z] scan slow chest 744ms
+[2026-12-14T14:09:03.025Z] scan slow village 752ms
+[2026-12-14T14:09:06.997Z] scan slow portal 724ms
+[2026-12-14T14:09:11.021Z] scan slow sand 747ms
+[2026-12-14T14:09:15.110Z] scan slow coal 837ms
