@@ -1,14 +1,3 @@
-[2026-12-14T13:05:26.287Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
-[2026-12-14T13:05:27.608Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
-[2026-12-14T13:05:27.709Z] MIND -> food (74) hp 20 food 20 inv 0
-[2026-12-14T13:05:28.923Z] scan slow iron 727ms
-[2026-12-14T13:05:32.953Z] scan slow lapis 747ms
-[2026-12-14T13:05:37.007Z] scan slow gold 801ms
-[2026-12-14T13:05:41.007Z] scan slow redstone 801ms
-[2026-12-14T13:05:42.731Z] STATUS hp=20 food=20 pos=(-3, 51, 4) doing="khana jama" inv=0 home=no explored=3 anchor=5m
-[2026-12-14T13:05:45.005Z] scan slow diamond 798ms
-[2026-12-14T13:05:49.027Z] scan slow emerald 819ms
-[2026-12-14T13:05:52.980Z] scan slow debris 757ms
 [2026-12-14T13:05:57.040Z] scan slow lava 813ms
 [2026-12-14T13:06:01.039Z] scan slow water 787ms
 [2026-12-14T13:06:05.067Z] scan slow trees 790ms
@@ -298,3 +287,14 @@
 [2026-12-14T13:18:05.463Z] scan slow iron 812ms
 [2026-12-14T13:18:09.449Z] scan slow lapis 797ms
 [2026-12-14T13:18:13.437Z] scan slow gold 784ms
+[2026-12-14T13:18:17.481Z] scan slow redstone 828ms
+[2026-12-14T13:18:21.432Z] scan slow diamond 778ms
+[2026-12-14T13:18:25.416Z] scan slow emerald 762ms
+[2026-12-14T13:18:29.486Z] scan slow debris 832ms
+[2026-12-14T13:18:33.464Z] scan slow lava 810ms
+[2026-12-14T13:18:33.469Z] MIND -> food (74) hp 20 food 20 inv 0
+[2026-12-14T13:18:36.475Z] STUCK khana jama at (1, 51, -1) in: air below: sea_lantern
+[2026-12-14T13:18:37.453Z] scan slow water 799ms
+[2026-12-14T13:18:37.714Z] escape: pit/cave se bahar
+[2026-12-14T13:18:37.714Z] ESCAPE: surface ki taraf
+[2026-12-14T13:18:41.432Z] scan slow trees 778ms
