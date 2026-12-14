@@ -1,13 +1,3 @@
-[2026-12-14T13:50:37.623Z] scan slow trees 740ms
-[2026-12-14T13:50:38.467Z] mine: koi stone nahi mila, explore (fails 2)
-[2026-12-14T13:50:39.759Z] mine: koi stone nahi mila, explore (fails 3)
-[2026-12-14T13:50:40.948Z] mine: koi stone nahi mila, explore (fails 4)
-[2026-12-14T13:50:41.797Z] scan slow spawner 722ms
-[2026-12-14T13:50:42.809Z] mine: koi stone nahi mila, explore (fails 5)
-[2026-12-14T13:50:44.005Z] mine: koi stone nahi mila, explore (fails 6)
-[2026-12-14T13:50:45.245Z] mine: koi stone nahi mila, explore (fails 7)
-[2026-12-14T13:50:45.954Z] scan slow chest 706ms
-[2026-12-14T13:50:45.959Z] STATUS hp=20 food=20 pos=(1, 51, -1) doing="aaram" inv=0 home=no explored=4 anchor=2m
 [2026-12-14T13:50:50.002Z] scan slow village 731ms
 [2026-12-14T13:50:54.047Z] scan slow portal 776ms
 [2026-12-14T13:50:58.040Z] scan slow sand 768ms
@@ -298,3 +288,13 @@
 [2026-12-14T14:04:45.142Z] scan slow copper 797ms
 [2026-12-14T14:04:46.402Z] STATUS hp=20 food=20 pos=(-5, 51, 2) doing="aaram" inv=0 home=no explored=4 anchor=5m
 [2026-12-14T14:04:49.107Z] scan slow iron 762ms
+[2026-12-14T14:04:53.071Z] scan slow lapis 726ms
+[2026-12-14T14:04:57.063Z] scan slow gold 717ms
+[2026-12-14T14:04:59.077Z] AI PLAN ["craft","craft","craft","mine_ore"] - Gather wood, craft tools, then mine iron
+[2026-12-14T14:04:59.077Z] AI craft {"item":"planks","n":32}
+[2026-12-14T14:05:01.136Z] scan slow redstone 789ms
+[2026-12-14T14:05:05.106Z] scan slow diamond 758ms
+[2026-12-14T14:05:09.136Z] scan slow emerald 788ms
+[2026-12-14T14:05:13.103Z] scan slow debris 755ms
+[2026-12-14T14:05:15.439Z] MIND -> wood (88) hp 20 food 20 inv 0
+[2026-12-14T14:05:16.863Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
