@@ -181,3 +181,13 @@
 [2026-12-14T12:59:27.900Z] scan slow village 804ms
 [2026-12-14T12:59:31.844Z] scan slow portal 748ms
 [2026-12-14T12:59:35.871Z] scan slow sand 775ms
+[2026-12-14T12:59:39.893Z] scan slow coal 797ms
+[2026-12-14T12:59:42.697Z] STATUS hp=20 food=20 pos=(5, 51, 4) doing="khana jama" inv=0 home=no explored=3 anchor=7m
+[2026-12-14T12:59:43.910Z] scan slow copper 796ms
+[2026-12-14T12:59:47.875Z] scan slow iron 761ms
+[2026-12-14T12:59:51.849Z] scan slow lapis 734ms
+[2026-12-14T12:59:55.886Z] scan slow gold 770ms
+[2026-12-14T12:59:55.888Z] HAZARD suffocation hp=20 oxygen=undefined
+[2026-12-14T12:59:57.640Z] HAZARD suffocation hp=20 oxygen=undefined
+[2026-12-14T12:59:59.978Z] scan slow redstone 831ms
+[2026-12-14T13:00:03.934Z] scan slow diamond 788ms
