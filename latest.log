@@ -1,24 +1,3 @@
-[2026-12-14T13:04:40.165Z] scan slow emerald 752ms
-[2026-12-14T13:04:42.719Z] STATUS hp=20 food=20 pos=(6, 51, 3) doing="khana jama" inv=0 home=no explored=3 anchor=7m
-[2026-12-14T13:04:44.244Z] scan slow debris 831ms
-[2026-12-14T13:04:48.152Z] scan slow lava 739ms
-[2026-12-14T13:04:52.136Z] scan slow water 723ms
-[2026-12-14T13:04:56.144Z] scan slow trees 730ms
-[2026-12-14T13:05:00.131Z] scan slow spawner 716ms
-[2026-12-14T13:05:04.133Z] scan slow chest 705ms
-[2026-12-14T13:05:08.187Z] scan slow village 759ms
-[2026-12-14T13:05:12.149Z] scan slow portal 721ms
-[2026-12-14T13:05:12.165Z] AI PLAN ["collect"] - Gather wood for tools and shelter
-[2026-12-14T13:05:12.165Z] AI collect {"item":"logs","n":10}
-[2026-12-14T13:05:12.886Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
-[2026-12-14T13:05:14.813Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
-[2026-12-14T13:05:16.144Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
-[2026-12-14T13:05:16.885Z] scan slow sand 741ms
-[2026-12-14T13:05:18.266Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
-[2026-12-14T13:05:19.577Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
-[2026-12-14T13:05:20.932Z] scan slow coal 779ms
-[2026-12-14T13:05:21.714Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
-[2026-12-14T13:05:24.919Z] scan slow copper 751ms
 [2026-12-14T13:05:26.287Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
 [2026-12-14T13:05:27.608Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
 [2026-12-14T13:05:27.709Z] MIND -> food (74) hp 20 food 20 inv 0
@@ -298,3 +277,24 @@
 [2026-12-14T13:17:44.186Z] scan slow village 772ms
 [2026-12-14T13:17:44.186Z] STATUS hp=20 food=20 pos=(4, 51, 5) doing="AI: collect" inv=0 home=no explored=4 anchor=7m
 [2026-12-14T13:17:45.390Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
+[2026-12-14T13:17:46.834Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
+[2026-12-14T13:17:46.935Z] MIND -> wood (88) hp 20 food 20 inv 0
+[2026-12-14T13:17:48.206Z] scan slow portal 788ms
+[2026-12-14T13:17:49.148Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
+[2026-12-14T13:17:50.557Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
+[2026-12-14T13:17:52.014Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
+[2026-12-14T13:17:52.928Z] scan slow sand 786ms
+[2026-12-14T13:17:54.132Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
+[2026-12-14T13:17:55.556Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
+[2026-12-14T13:17:56.956Z] scan slow coal 813ms
+[2026-12-14T13:17:57.790Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
+[2026-12-14T13:17:59.253Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
+[2026-12-14T13:18:00.648Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
+[2026-12-14T13:18:00.649Z] MIND fail wood fails 3 cooldown 180s
+[2026-12-14T13:18:00.649Z] SAY RedshotOG, mujhe "lakdi jama" me dikkat aa rahi hai (ped nahi mil rahe). Madad kar sakte ho? (jaise: "mujhe lakdi do" ya "ped dikhao")
+[2026-12-14T13:18:01.428Z] scan slow copper 776ms
+[2026-12-14T13:18:01.960Z] MIND -> explore (17) hp 20 food 20 inv 0
+[2026-12-14T13:18:02.760Z] MIND fail explore fails 2 cooldown 90s
+[2026-12-14T13:18:05.463Z] scan slow iron 812ms
+[2026-12-14T13:18:09.449Z] scan slow lapis 797ms
+[2026-12-14T13:18:13.437Z] scan slow gold 784ms
