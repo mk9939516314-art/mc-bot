@@ -1,10 +1,3 @@
-[2026-12-14T13:49:12.107Z] scan slow emerald 753ms
-[2026-12-14T13:49:16.079Z] scan slow debris 725ms
-[2026-12-14T13:49:20.090Z] scan slow lava 736ms
-[2026-12-14T13:49:24.073Z] scan slow water 718ms
-[2026-12-14T13:49:28.072Z] scan slow trees 715ms
-[2026-12-14T13:49:32.093Z] scan slow spawner 736ms
-[2026-12-14T13:49:36.081Z] scan slow chest 723ms
 [2026-12-14T13:49:40.075Z] scan slow village 716ms
 [2026-12-14T13:49:44.094Z] scan slow portal 735ms
 [2026-12-14T13:49:45.411Z] STATUS hp=20 food=20 pos=(-5, 52, -5) doing="aaram" inv=0 home=no explored=4 anchor=6m
@@ -298,3 +291,10 @@
 [2026-12-14T14:02:52.559Z] scan slow emerald 835ms
 [2026-12-14T14:02:56.499Z] scan slow debris 775ms
 [2026-12-14T14:03:00.503Z] scan slow lava 777ms
+[2026-12-14T14:03:04.510Z] scan slow water 784ms
+[2026-12-14T14:03:08.506Z] scan slow trees 780ms
+[2026-12-14T14:03:12.491Z] scan slow spawner 764ms
+[2026-12-14T14:03:16.480Z] scan slow chest 752ms
+[2026-12-14T14:03:20.492Z] scan slow village 764ms
+[2026-12-14T14:03:24.499Z] scan slow portal 771ms
+[2026-12-14T14:03:28.515Z] scan slow sand 786ms
