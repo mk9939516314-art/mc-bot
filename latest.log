@@ -1,13 +1,3 @@
-[2026-12-14T13:43:18.165Z] scan slow gold 705ms
-[2026-12-14T13:43:22.154Z] scan slow redstone 694ms
-[2026-12-14T13:43:26.152Z] scan slow diamond 692ms
-[2026-12-14T13:43:30.202Z] scan slow emerald 742ms
-[2026-12-14T13:43:34.184Z] scan slow debris 724ms
-[2026-12-14T13:43:38.211Z] scan slow lava 751ms
-[2026-12-14T13:43:42.186Z] scan slow water 726ms
-[2026-12-14T13:43:45.409Z] STATUS hp=20 food=20 pos=(-3, 51, 6) doing="AI: mine_ore" inv=0 home=no explored=4 anchor=7m
-[2026-12-14T13:43:46.188Z] scan slow trees 727ms
-[2026-12-14T13:43:49.128Z] AI PLAN ["collect","mine_ore","craft","hunt_food","sort_inventory"] - Gather logs, stone, tools, food, organize inventory
 [2026-12-14T13:43:49.128Z] AI collect {"item":"logs","n":16}
 [2026-12-14T13:43:49.875Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
 [2026-12-14T13:43:50.731Z] scan slow spawner 730ms
@@ -298,3 +288,13 @@
 [2026-12-14T13:56:16.249Z] scan slow water 797ms
 [2026-12-14T13:56:20.243Z] scan slow trees 790ms
 [2026-12-14T13:56:24.250Z] scan slow spawner 797ms
+[2026-12-14T13:56:28.284Z] scan slow chest 832ms
+[2026-12-14T13:56:32.245Z] scan slow village 791ms
+[2026-12-14T13:56:36.244Z] scan slow portal 790ms
+[2026-12-14T13:56:37.524Z] AI PLAN ["goto","hunt_food","craft","craft"] - Reach surface for food and logs, then craft basic tools.
+[2026-12-14T13:56:37.525Z] AI goto {"x":0,"y":100,"z":0}
+[2026-12-14T13:56:40.285Z] scan slow sand 829ms
+[2026-12-14T13:56:44.308Z] scan slow coal 851ms
+[2026-12-14T13:56:46.363Z] STATUS hp=20 food=20 pos=(-4, 51, -5) doing="aaram" inv=0 home=no explored=4 anchor=6m
+[2026-12-14T13:56:48.281Z] scan slow copper 823ms
+[2026-12-14T13:56:52.236Z] scan slow iron 777ms
