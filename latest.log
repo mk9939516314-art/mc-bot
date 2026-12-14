@@ -230,3 +230,13 @@
 [2026-12-14T13:02:08.125Z] scan slow lapis 771ms
 [2026-12-14T13:02:12.138Z] scan slow gold 783ms
 [2026-12-14T13:02:16.161Z] scan slow redstone 807ms
+[2026-12-14T13:02:20.127Z] scan slow diamond 741ms
+[2026-12-14T13:02:24.153Z] scan slow emerald 767ms
+[2026-12-14T13:02:28.129Z] scan slow debris 743ms
+[2026-12-14T13:02:32.183Z] scan slow lava 795ms
+[2026-12-14T13:02:32.310Z] STUCK khana jama at (4, 51, -5) in: air below: gray_concrete
+[2026-12-14T13:02:33.667Z] escape: pit/cave se bahar
+[2026-12-14T13:02:33.668Z] ESCAPE: surface ki taraf
+[2026-12-14T13:02:36.140Z] scan slow water 752ms
+[2026-12-14T13:02:40.164Z] scan slow trees 776ms
+[2026-12-14T13:02:42.718Z] STATUS hp=20 food=20 pos=(4, 51, -5) doing="khana jama" inv=0 home=no explored=3 anchor=6m
