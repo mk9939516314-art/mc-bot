@@ -1,11 +1,3 @@
-[2026-12-14T13:59:01.499Z] STUCK AI:collect at (-5, 53, -5) in: air below: air
-[2026-12-14T13:59:01.993Z] escape: pit/cave se bahar
-[2026-12-14T13:59:01.993Z] ESCAPE: surface ki taraf
-[2026-12-14T13:59:04.371Z] scan slow copper 769ms
-[2026-12-14T13:59:08.347Z] scan slow iron 747ms
-[2026-12-14T13:59:12.408Z] scan slow lapis 807ms
-[2026-12-14T13:59:16.373Z] scan slow gold 771ms
-[2026-12-14T13:59:20.365Z] scan slow redstone 762ms
 [2026-12-14T13:59:24.416Z] scan slow diamond 812ms
 [2026-12-14T13:59:28.421Z] scan slow emerald 792ms
 [2026-12-14T13:59:32.399Z] scan slow debris 771ms
@@ -298,3 +290,11 @@
 [2026-12-14T14:13:41.720Z] STUCK AI:collect at (5, 53, 5) in: air below: air
 [2026-12-14T14:13:42.161Z] escape: pit/cave se bahar
 [2026-12-14T14:13:42.161Z] ESCAPE: surface ki taraf
+[2026-12-14T14:13:44.548Z] scan slow sand 710ms
+[2026-12-14T14:13:47.774Z] STATUS hp=20 food=20 pos=(5, 51, 4) doing="AI: collect" inv=0 home=no explored=4 anchor=7m
+[2026-12-14T14:13:48.562Z] scan slow coal 724ms
+[2026-12-14T14:13:52.594Z] scan slow copper 756ms
+[2026-12-14T14:13:56.621Z] scan slow iron 781ms
+[2026-12-14T14:14:00.563Z] scan slow lapis 723ms
+[2026-12-14T14:14:04.553Z] scan slow gold 712ms
+[2026-12-14T14:14:08.562Z] scan slow redstone 721ms
