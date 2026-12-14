@@ -1,17 +1,3 @@
-[2026-12-14T12:57:31.734Z] scan slow iron 792ms
-[2026-12-14T12:57:35.701Z] scan slow lapis 759ms
-[2026-12-14T12:57:39.689Z] scan slow gold 747ms
-[2026-12-14T12:57:42.686Z] STATUS hp=20 food=20 pos=(4, 51, 5) doing="khana jama" inv=0 home=no explored=3 anchor=7m
-[2026-12-14T12:57:43.711Z] scan slow redstone 769ms
-[2026-12-14T12:57:47.698Z] scan slow diamond 756ms
-[2026-12-14T12:57:51.774Z] scan slow emerald 804ms
-[2026-12-14T12:57:55.768Z] scan slow debris 780ms
-[2026-12-14T12:57:58.980Z] STUCK khana jama at (5, 51, 4) in: air below: gray_concrete
-[2026-12-14T12:57:59.755Z] scan slow lava 767ms
-[2026-12-14T12:58:03.786Z] scan slow water 782ms
-[2026-12-14T12:58:07.796Z] scan slow trees 792ms
-[2026-12-14T12:58:11.802Z] scan slow spawner 776ms
-[2026-12-14T12:58:15.801Z] scan slow chest 762ms
 [2026-12-14T12:58:19.801Z] scan slow village 757ms
 [2026-12-14T12:58:23.800Z] scan slow portal 755ms
 [2026-12-14T12:58:27.877Z] scan slow sand 831ms
@@ -298,3 +284,17 @@
 [2026-12-14T13:12:48.261Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
 [2026-12-14T13:12:50.217Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
 [2026-12-14T13:12:51.129Z] scan slow water 785ms
+[2026-12-14T13:12:52.346Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
+[2026-12-14T13:12:53.764Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
+[2026-12-14T13:12:55.168Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
+[2026-12-14T13:12:55.991Z] scan slow trees 822ms
+[2026-12-14T13:12:57.374Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
+[2026-12-14T13:12:58.824Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
+[2026-12-14T13:12:59.997Z] scan slow spawner 804ms
+[2026-12-14T13:13:00.933Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
+[2026-12-14T13:13:00.933Z] MIND fail wood fails 1 cooldown 45s
+[2026-12-14T13:13:01.034Z] MIND -> food (74) hp 20 food 20 inv 0
+[2026-12-14T13:13:03.997Z] scan slow chest 803ms
+[2026-12-14T13:13:08.014Z] scan slow village 814ms
+[2026-12-14T13:13:11.992Z] scan slow portal 792ms
+[2026-12-14T13:13:15.973Z] scan slow sand 772ms
