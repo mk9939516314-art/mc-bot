@@ -1,10 +1,3 @@
-[2026-12-14T14:02:00.491Z] scan slow trees 789ms
-[2026-12-14T14:02:04.475Z] scan slow spawner 773ms
-[2026-12-14T14:02:08.496Z] scan slow chest 794ms
-[2026-12-14T14:02:12.500Z] scan slow village 798ms
-[2026-12-14T14:02:16.436Z] scan slow portal 732ms
-[2026-12-14T14:02:20.505Z] scan slow sand 802ms
-[2026-12-14T14:02:21.096Z] AI PLAN ["autopilot"] - Need to locate resources (wood, stone) before crafting tools
 [2026-12-14T14:02:21.096Z] AI autopilot {}
 [2026-12-14T14:02:21.535Z] STUCK AI:autopilot at (1, 51, -6) in: air below: gray_concrete
 [2026-12-14T14:02:24.451Z] scan slow coal 747ms
@@ -298,3 +291,10 @@
 [2026-12-14T14:16:12.625Z] scan slow iron 716ms
 [2026-12-14T14:16:16.689Z] scan slow lapis 780ms
 [2026-12-14T14:16:20.699Z] scan slow gold 789ms
+[2026-12-14T14:16:24.653Z] scan slow redstone 744ms
+[2026-12-14T14:16:28.643Z] scan slow diamond 734ms
+[2026-12-14T14:16:32.639Z] scan slow emerald 729ms
+[2026-12-14T14:16:36.641Z] scan slow debris 731ms
+[2026-12-14T14:16:40.674Z] scan slow lava 763ms
+[2026-12-14T14:16:44.631Z] scan slow water 720ms
+[2026-12-14T14:16:47.778Z] STATUS hp=20 food=20 pos=(6, 51, 3) doing="AI: mine_ore" inv=0 home=no explored=4 anchor=7m
