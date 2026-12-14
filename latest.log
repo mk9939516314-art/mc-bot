@@ -1,10 +1,3 @@
-[2026-12-14T13:48:04.066Z] scan slow emerald 774ms
-[2026-12-14T13:48:08.025Z] scan slow debris 733ms
-[2026-12-14T13:48:12.015Z] scan slow lava 723ms
-[2026-12-14T13:48:13.028Z] AI PLAN ["craft","mine_ore","craft","collect"] - Build basic tools and stockpile logs for future building.
-[2026-12-14T13:48:13.028Z] AI craft {"item":"stone_pickaxe","n":1}
-[2026-12-14T13:48:13.171Z] ensureTable inv: empty
-[2026-12-14T13:48:13.171Z] table craft: planks false crafted false inv: empty
 [2026-12-14T13:48:13.203Z] craft: no table for stone_pickaxe
 [2026-12-14T13:48:16.045Z] scan slow water 753ms
 [2026-12-14T13:48:20.019Z] scan slow trees 726ms
@@ -298,3 +291,10 @@
 [2026-12-14T14:01:36.451Z] scan slow redstone 752ms
 [2026-12-14T14:01:40.465Z] scan slow diamond 765ms
 [2026-12-14T14:01:44.458Z] scan slow emerald 757ms
+[2026-12-14T14:01:46.384Z] STATUS hp=20 food=20 pos=(1, 51, -6) doing="aaram" inv=0 home=no explored=4 anchor=6m
+[2026-12-14T14:01:48.460Z] scan slow debris 759ms
+[2026-12-14T14:01:52.437Z] scan slow lava 736ms
+[2026-12-14T14:01:56.439Z] scan slow water 738ms
+[2026-12-14T14:02:00.491Z] scan slow trees 789ms
+[2026-12-14T14:02:04.475Z] scan slow spawner 773ms
+[2026-12-14T14:02:08.496Z] scan slow chest 794ms
