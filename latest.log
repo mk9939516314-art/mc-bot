@@ -1,12 +1,3 @@
-[2026-12-14T13:44:11.871Z] scan slow coal 739ms
-[2026-12-14T13:44:15.875Z] scan slow copper 743ms
-[2026-12-14T13:44:19.879Z] scan slow iron 746ms
-[2026-12-14T13:44:23.852Z] scan slow lapis 719ms
-[2026-12-14T13:44:27.879Z] scan slow gold 746ms
-[2026-12-14T13:44:31.891Z] scan slow redstone 757ms
-[2026-12-14T13:44:35.889Z] scan slow diamond 756ms
-[2026-12-14T13:44:36.749Z] AI PLAN ["mine_ore","craft"] - Gather logs, get stone, craft tools
-[2026-12-14T13:44:36.749Z] AI mine_ore {"ore":"stone","n":1}
 [2026-12-14T13:44:37.488Z] mine: koi stone nahi mila, explore (fails 0)
 [2026-12-14T13:44:37.614Z] STUCK AI:mine_ore at (-5, 52, 4) in: air below: air
 [2026-12-14T13:44:38.115Z] escape: pit/cave se bahar
@@ -298,3 +289,12 @@
 [2026-12-14T13:57:40.299Z] scan slow village 829ms
 [2026-12-14T13:57:44.264Z] scan slow portal 793ms
 [2026-12-14T13:57:46.372Z] STATUS hp=20 food=20 pos=(-5, 52, -5) doing="aaram" inv=0 home=no explored=4 anchor=6m
+[2026-12-14T13:57:48.262Z] scan slow sand 785ms
+[2026-12-14T13:57:52.239Z] scan slow coal 761ms
+[2026-12-14T13:57:56.267Z] scan slow copper 789ms
+[2026-12-14T13:58:00.231Z] scan slow iron 753ms
+[2026-12-14T13:58:04.284Z] scan slow lapis 805ms
+[2026-12-14T13:58:08.251Z] scan slow gold 772ms
+[2026-12-14T13:58:12.288Z] scan slow redstone 808ms
+[2026-12-14T13:58:12.296Z] AI PLAN ["autopilot","craft","mine_ore","smelt","craft","hunt_food"] - Gather stone, craft pickaxe, mine iron, smelt, craft sword, hunt food
+[2026-12-14T13:58:12.296Z] AI autopilot {}
