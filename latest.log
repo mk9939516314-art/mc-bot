@@ -191,3 +191,9 @@
 [2026-12-14T12:59:57.640Z] HAZARD suffocation hp=20 oxygen=undefined
 [2026-12-14T12:59:59.978Z] scan slow redstone 831ms
 [2026-12-14T13:00:03.934Z] scan slow diamond 788ms
+[2026-12-14T13:00:07.893Z] scan slow emerald 746ms
+[2026-12-14T13:00:11.949Z] scan slow debris 801ms
+[2026-12-14T13:00:15.916Z] scan slow lava 768ms
+[2026-12-14T13:00:19.970Z] scan slow water 802ms
+[2026-12-14T13:00:23.980Z] scan slow trees 812ms
+[2026-12-14T13:00:27.960Z] scan slow spawner 784ms
