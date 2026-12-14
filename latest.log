@@ -44,3 +44,14 @@
 [2026-12-14T12:53:17.364Z] scan slow emerald 819ms
 [2026-12-14T12:53:21.328Z] scan slow debris 782ms
 [2026-12-14T12:53:25.345Z] scan slow lava 798ms
+[2026-12-14T12:53:29.311Z] scan slow water 763ms
+[2026-12-14T12:53:33.332Z] scan slow trees 784ms
+[2026-12-14T12:53:37.330Z] scan slow spawner 781ms
+[2026-12-14T12:53:41.304Z] scan slow chest 756ms
+[2026-12-14T12:53:41.771Z] STATUS hp=20 food=20 pos=(-4, 51, 5) doing="lakdi jama" inv=0 home=no explored=1 anchor=7m
+[2026-12-14T12:53:45.274Z] scan slow village 724ms
+[2026-12-14T12:53:45.501Z] STUCK lakdi jama at (-4, 51, 5) in: air below: gray_concrete
+[2026-12-14T12:53:47.055Z] escape: pit/cave se bahar
+[2026-12-14T12:53:47.056Z] ESCAPE: surface ki taraf
+[2026-12-14T12:53:49.315Z] scan slow portal 766ms
+[2026-12-14T12:53:53.279Z] scan slow sand 730ms
