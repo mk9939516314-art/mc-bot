@@ -1,13 +1,3 @@
-[2026-12-14T13:32:54.142Z] scan slow iron 752ms
-[2026-12-14T13:32:58.176Z] scan slow lapis 785ms
-[2026-12-14T13:33:02.174Z] scan slow gold 779ms
-[2026-12-14T13:33:06.166Z] scan slow redstone 771ms
-[2026-12-14T13:33:10.217Z] scan slow diamond 822ms
-[2026-12-14T13:33:14.169Z] scan slow emerald 773ms
-[2026-12-14T13:33:18.158Z] scan slow debris 761ms
-[2026-12-14T13:33:22.181Z] scan slow lava 785ms
-[2026-12-14T13:33:26.161Z] scan slow water 765ms
-[2026-12-14T13:33:30.135Z] scan slow trees 738ms
 [2026-12-14T13:33:34.158Z] scan slow spawner 760ms
 [2026-12-14T13:33:38.131Z] scan slow chest 733ms
 [2026-12-14T13:33:42.215Z] scan slow village 817ms
@@ -298,3 +288,13 @@
 [2026-12-14T13:46:52.003Z] scan slow diamond 772ms
 [2026-12-14T13:46:56.000Z] scan slow emerald 769ms
 [2026-12-14T13:47:00.036Z] scan slow debris 803ms
+[2026-12-14T13:47:04.025Z] scan slow lava 792ms
+[2026-12-14T13:47:08.033Z] scan slow water 800ms
+[2026-12-14T13:47:12.056Z] scan slow trees 823ms
+[2026-12-14T13:47:15.989Z] scan slow spawner 755ms
+[2026-12-14T13:47:19.970Z] scan slow chest 736ms
+[2026-12-14T13:47:23.990Z] scan slow village 755ms
+[2026-12-14T13:47:26.821Z] AI PLAN ["collect_nearby_logs"] - Gather logs for future tools
+[2026-12-14T13:47:26.822Z] AI collect_nearby_logs {}
+[2026-12-14T13:47:26.844Z] SAY Collected 0 logs
+[2026-12-14T13:47:28.045Z] scan slow portal 810ms
