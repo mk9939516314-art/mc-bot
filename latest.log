@@ -1,11 +1,3 @@
-[2026-12-14T13:46:56.000Z] scan slow emerald 769ms
-[2026-12-14T13:47:00.036Z] scan slow debris 803ms
-[2026-12-14T13:47:04.025Z] scan slow lava 792ms
-[2026-12-14T13:47:08.033Z] scan slow water 800ms
-[2026-12-14T13:47:12.056Z] scan slow trees 823ms
-[2026-12-14T13:47:15.989Z] scan slow spawner 755ms
-[2026-12-14T13:47:19.970Z] scan slow chest 736ms
-[2026-12-14T13:47:23.990Z] scan slow village 755ms
 [2026-12-14T13:47:26.821Z] AI PLAN ["collect_nearby_logs"] - Gather logs for future tools
 [2026-12-14T13:47:26.822Z] AI collect_nearby_logs {}
 [2026-12-14T13:47:26.844Z] SAY Collected 0 logs
@@ -298,3 +290,11 @@
 [2026-12-14T14:00:16.423Z] scan slow iron 762ms
 [2026-12-14T14:00:20.393Z] scan slow lapis 732ms
 [2026-12-14T14:00:24.447Z] scan slow gold 784ms
+[2026-12-14T14:00:28.436Z] scan slow redstone 773ms
+[2026-12-14T14:00:32.424Z] scan slow diamond 760ms
+[2026-12-14T14:00:36.448Z] scan slow emerald 784ms
+[2026-12-14T14:00:40.379Z] scan slow debris 714ms
+[2026-12-14T14:00:44.407Z] scan slow lava 741ms
+[2026-12-14T14:00:46.384Z] STATUS hp=20 food=20 pos=(-5, 51, 3) doing="AI: collect" inv=0 home=no explored=4 anchor=6m
+[2026-12-14T14:00:48.406Z] scan slow water 740ms
+[2026-12-14T14:00:52.403Z] scan slow trees 736ms
