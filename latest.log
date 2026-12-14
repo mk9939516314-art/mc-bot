@@ -1,11 +1,3 @@
-[2026-12-14T12:56:41.684Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
-[2026-12-14T12:56:42.559Z] scan slow emerald 745ms
-[2026-12-14T12:56:42.686Z] STATUS hp=20 food=20 pos=(-5, 52, -4) doing="lakdi jama" inv=0 home=no explored=2 anchor=5m
-[2026-12-14T12:56:43.716Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
-[2026-12-14T12:56:45.617Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
-[2026-12-14T12:56:46.766Z] scan slow debris 864ms
-[2026-12-14T12:56:47.736Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
-[2026-12-14T12:56:49.125Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
 [2026-12-14T12:56:49.226Z] MIND -> wood (88) hp 20 food 20 inv 0
 [2026-12-14T12:56:49.968Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
 [2026-12-14T12:56:50.840Z] scan slow lava 744ms
@@ -298,3 +290,11 @@
 [2026-12-14T13:11:22.553Z] scan slow redstone 762ms
 [2026-12-14T13:11:26.581Z] scan slow diamond 789ms
 [2026-12-14T13:11:30.578Z] scan slow emerald 786ms
+[2026-12-14T13:11:34.600Z] scan slow debris 808ms
+[2026-12-14T13:11:38.558Z] scan slow lava 766ms
+[2026-12-14T13:11:42.553Z] scan slow water 760ms
+[2026-12-14T13:11:42.803Z] STATUS hp=20 food=20 pos=(4, 51, -4) doing="lakdi jama" inv=0 home=no explored=4 anchor=6m
+[2026-12-14T13:11:46.591Z] scan slow trees 777ms
+[2026-12-14T13:11:50.581Z] scan slow spawner 767ms
+[2026-12-14T13:11:54.588Z] scan slow chest 773ms
+[2026-12-14T13:11:58.583Z] scan slow village 767ms
