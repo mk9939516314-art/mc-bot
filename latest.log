@@ -1,21 +1,3 @@
-[2026-12-14T13:17:35.613Z] scan slow spawner 786ms
-[2026-12-14T13:17:36.792Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
-[2026-12-14T13:17:38.198Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
-[2026-12-14T13:17:39.675Z] scan slow chest 821ms
-[2026-12-14T13:17:40.497Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
-[2026-12-14T13:17:41.911Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
-[2026-12-14T13:17:43.287Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
-[2026-12-14T13:17:44.186Z] scan slow village 772ms
-[2026-12-14T13:17:44.186Z] STATUS hp=20 food=20 pos=(4, 51, 5) doing="AI: collect" inv=0 home=no explored=4 anchor=7m
-[2026-12-14T13:17:45.390Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
-[2026-12-14T13:17:46.834Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
-[2026-12-14T13:17:46.935Z] MIND -> wood (88) hp 20 food 20 inv 0
-[2026-12-14T13:17:48.206Z] scan slow portal 788ms
-[2026-12-14T13:17:49.148Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
-[2026-12-14T13:17:50.557Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
-[2026-12-14T13:17:52.014Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
-[2026-12-14T13:17:52.928Z] scan slow sand 786ms
-[2026-12-14T13:17:54.132Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
 [2026-12-14T13:17:55.556Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
 [2026-12-14T13:17:56.956Z] scan slow coal 813ms
 [2026-12-14T13:17:57.790Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
@@ -298,3 +280,21 @@
 [2026-12-14T13:31:30.403Z] AI PLAN ["collect","autopilot","craft"] - Gather logs, craft wood kit, mine stone via autopilot, craft stone kit
 [2026-12-14T13:31:30.404Z] AI collect {"item":"logs","n":32}
 [2026-12-14T13:31:31.203Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
+[2026-12-14T13:31:32.628Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
+[2026-12-14T13:31:33.548Z] scan slow sand 792ms
+[2026-12-14T13:31:34.780Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
+[2026-12-14T13:31:36.226Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
+[2026-12-14T13:31:37.542Z] scan slow coal 786ms
+[2026-12-14T13:31:38.394Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
+[2026-12-14T13:31:39.768Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
+[2026-12-14T13:31:41.215Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
+[2026-12-14T13:31:42.128Z] scan slow copper 787ms
+[2026-12-14T13:31:43.411Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
+[2026-12-14T13:31:43.512Z] MIND -> sort (14) hp 20 food 20 inv 0
+[2026-12-14T13:31:43.512Z] inventory sorted
+[2026-12-14T13:31:43.613Z] MIND -> explore (5) hp 20 food 20 inv 0
+[2026-12-14T13:31:44.381Z] MIND fail explore fails 4 cooldown 360s
+[2026-12-14T13:31:44.754Z] STATUS hp=20 food=20 pos=(5, 51, 3) doing="aaram" inv=0 home=no explored=4 anchor=7m
+[2026-12-14T13:31:46.123Z] scan slow iron 782ms
+[2026-12-14T13:31:50.161Z] scan slow lapis 820ms
+[2026-12-14T13:31:54.150Z] scan slow gold 807ms
