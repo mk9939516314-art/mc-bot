@@ -275,3 +275,17 @@
 [2026-12-14T13:04:44.244Z] scan slow debris 831ms
 [2026-12-14T13:04:48.152Z] scan slow lava 739ms
 [2026-12-14T13:04:52.136Z] scan slow water 723ms
+[2026-12-14T13:04:56.144Z] scan slow trees 730ms
+[2026-12-14T13:05:00.131Z] scan slow spawner 716ms
+[2026-12-14T13:05:04.133Z] scan slow chest 705ms
+[2026-12-14T13:05:08.187Z] scan slow village 759ms
+[2026-12-14T13:05:12.149Z] scan slow portal 721ms
+[2026-12-14T13:05:12.165Z] AI PLAN ["collect"] - Gather wood for tools and shelter
+[2026-12-14T13:05:12.165Z] AI collect {"item":"logs","n":10}
+[2026-12-14T13:05:12.886Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
+[2026-12-14T13:05:14.813Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
+[2026-12-14T13:05:16.144Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
+[2026-12-14T13:05:16.885Z] scan slow sand 741ms
+[2026-12-14T13:05:18.266Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
+[2026-12-14T13:05:19.577Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
+[2026-12-14T13:05:20.932Z] scan slow coal 779ms
