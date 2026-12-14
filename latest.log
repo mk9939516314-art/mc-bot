@@ -1,0 +1,29 @@
+[2026-12-14T12:52:34.578Z] LLM: {"provider":"groq","smart":["llama-3.3-70b-versatile"],"fast":["llama-3.1-8b-instant"],"hasKey":true,"calls":0,"tokens":{}} | owners: ["RedshotOG"]
+[2026-12-14T12:52:34.580Z] Connecting to LendiSMP-gCV4.aternos.me:42829 as Builder_Bot
+[2026-12-14T12:52:35.152Z] ERROR read ECONNRESET
+[2026-12-14T12:52:35.152Z] Disconnected: socketClosed -> reconnect in 5s
+[2026-12-14T12:52:40.158Z] LLM: {"provider":"groq","smart":["llama-3.3-70b-versatile"],"fast":["llama-3.1-8b-instant"],"hasKey":true,"calls":0,"tokens":{}} | owners: ["RedshotOG"]
+[2026-12-14T12:52:40.158Z] Connecting to LendiSMP-gCV4.aternos.me:42829 as Builder_Bot
+[2026-12-14T12:52:41.738Z] Spawned at (1000, 53, 1000) version 26.1
+[2026-12-14T12:52:41.742Z] MEMORY loaded: home=no pois=0 visited=0 deaths=2 runs=20
+[2026-12-14T12:52:41.742Z] MEMORY: world badla ho sakta hai ( overworld||(160, 80, -80) -> overworld||(0, 64, 0) ) -> ghar/POI/visited reset, skills & seekh safe
+[2026-12-14T12:52:41.743Z] SAY Hello! Main Builder_Bot hoon. "help" likho.
+[2026-12-14T12:52:41.891Z] LLM models available: openai/gpt-oss-20b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-120b
+[2026-12-14T12:52:41.892Z] LLM chosen: smart openai/gpt-oss-120b | fast openai/gpt-oss-20b
+[2026-12-14T12:52:42.277Z] AI PLAN ["collect"] - Need wood to craft tools and build base
+[2026-12-14T12:52:42.278Z] AI collect {"item":"logs","n":10}
+[2026-12-14T12:52:42.775Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
+[2026-12-14T12:52:44.546Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
+[2026-12-14T12:52:46.087Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
+[2026-12-14T12:52:47.000Z] scan slow coal 785ms
+[2026-12-14T12:52:48.276Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
+[2026-12-14T12:52:49.791Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
+[2026-12-14T12:52:50.994Z] scan slow copper 761ms
+[2026-12-14T12:52:51.923Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
+[2026-12-14T12:52:53.420Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
+[2026-12-14T12:52:54.804Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
+[2026-12-14T12:52:55.564Z] scan slow iron 757ms
+[2026-12-14T12:52:55.574Z] MIND -> wood (88) hp 20 food 20 inv 0
+[2026-12-14T12:52:56.336Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
+[2026-12-14T12:52:57.810Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
+[2026-12-14T12:52:59.287Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
