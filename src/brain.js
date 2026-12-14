@@ -23,6 +23,22 @@ function createBrain(bot, cfg, say) {
   const REFLECT_GAP = parseInt(process.env.AI_REFLECT_GAP_MS || String(25 * 60000), 10)
   let lastReflect = Date.now() - REFLECT_GAP + 5 * 60000   // pehla reflect ~5 min baad
   const owner = (cfg.owners && cfg.owners[0]) || ''
+  const aiFail = {}   // action key -> {n, until}
+  // koi bhi step 'hang' ho jaye to deadline par zabardasti roko (pehle 9 minute atakta tha)
+  async function guarded(label, ms, fn) {
+    let timer
+    const p = Promise.resolve().then(fn)
+    const to = new Promise(res => { timer = setTimeout(() => res('__timeout__'), ms) })
+    try {
+      const r = await Promise.race([p, to])
+      if (r !== '__timeout__') return r
+      log('DEADLINE:', label, Math.round(ms / 1000) + 's se zyada -> rok raha hoon')
+      bot.__cancel = true; bot.pathfinder.stop(); try { bot.collectBlock.cancelTask && bot.collectBlock.cancelTask() } catch (_) {}; try { bot.pvp.stop() } catch (_) {}
+      await Promise.race([p.catch(() => {}), sleep(6000)])
+      mem.lesson(`${label}: deadline ${Math.round(ms / 1000)}s`)
+      return false
+    } finally { clearTimeout(timer) }
+  }
   const surv = Surv.install(bot, st)
   const world = World.install(bot)
   const isNight = () => bot.time && bot.time.timeOfDay >= 12600 && bot.time.timeOfDay <= 23000
@@ -95,7 +111,7 @@ function createBrain(bot, cfg, say) {
     if (llmOn && !aiQueue.length && now - lastPlan > PLAN_GAP) {
       lastPlan = Date.now()
       const res = await agent.decide(bot, { home: homeV() && homeV().toString(), suggest: mind.suggest(4) })
-      if (res) res.plan = res.plan.filter(a => a.action !== 'build' && a.action !== 'design') // khud se ghar nahi
+      if (res) res.plan = res.plan.filter(a => a.action !== 'build' && a.action !== 'design' && !(aiFail[JSON.stringify(a)] && aiFail[JSON.stringify(a)].until > Date.now())) // khud se ghar nahi; fail hue action 10 min tak nahi
       if (res && res.plan.length) { aiQueue = res.plan; log('AI PLAN', JSON.stringify(aiQueue.map(a => a.action)), '-', res.why) }
     }
     if (aiQueue.length) {
@@ -103,14 +119,15 @@ function createBrain(bot, cfg, say) {
       current = { name: 'AI:' + act.action }; mind.state.label = 'AI: ' + act.action
       log('AI', act.action, JSON.stringify(act.args || {}))
       let ok = false
-      try { ok = await agent.execute(bot, api, act, say) } catch (e) { if (e.cancelled) { current = null; aiQueue.length = 0; return } log('ai action error', e.message) }
+      try { ok = await guarded('AI:' + act.action, 240000, () => agent.execute(bot, api, act, say)) } catch (e) { if (e.cancelled) { current = null; aiQueue.length = 0; return } log('ai action error', e.message) }
+      { const k = JSON.stringify(act); const f = aiFail[k] || { n: 0, until: 0 }; if (ok) delete aiFail[k]; else { f.n++; if (f.n >= 2) f.until = Date.now() + 600000; aiFail[k] = f } }
       bot.__lessons = (bot.__lessons || []).concat(`${act.action} ${JSON.stringify(act.args || {})} -> ${ok ? 'ok' : 'FAILED'}`).slice(-12)
       if (!ok) { aiQueue.length = 0; mem.lesson(`AI ${act.action} ${JSON.stringify(act.args || {}).slice(0, 60)} failed`) }
       current = null
       return
     }
     current = { name: 'mind' }
-    try { await mind.step() } finally { current = null }
+    try { await guarded('mind:' + mind.state.label, 240000, () => mind.step()) } finally { current = null }
   }
 
   // ---------- watchdog: atka hua ----------
@@ -156,7 +173,7 @@ function createBrain(bot, cfg, say) {
 
   const statusTimer = setInterval(() => {
     if (!bot.entity) return
-    log(`STATUS hp=${Math.round(bot.health)} food=${bot.food} pos=${bot.entity.position.floored()} doing="${mind.state.label}" inv=${bot.inventory.items().length} home=${mem.data.home ? 'yes' : 'no'} explored=${mem.visitedCount()}`)
+    log(`STATUS hp=${Math.round(bot.health)} food=${bot.food} pos=${bot.entity.position.floored()} doing="${mind.state.label}" inv=${bot.inventory.items().length} home=${mem.data.home ? 'yes' : 'no'} explored=${mem.visitedCount()} anchor=${mem.data.anchor ? Math.round(Math.hypot(bot.entity.position.x - (mem.data.home || mem.data.anchor).x, bot.entity.position.z - (mem.data.home || mem.data.anchor).z)) : '?'}m`)
   }, 60000)
 
   loop()

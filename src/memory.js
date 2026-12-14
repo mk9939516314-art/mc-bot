@@ -32,7 +32,7 @@ function load() {
     checkWorld(fp) {
       if (d.world === fp) return false
       log('MEMORY: world badla ho sakta hai (', d.world, '->', fp, ') -> ghar/POI/visited reset, skills & seekh safe')
-      d.world = fp; d.home = null; d.stations = {}; d.pois = []; d.placed = []; d.deaths = []; d.oreY = {}; visited.clear(); api.save(); return true
+      d.world = fp; d.anchor = null; d.home = null; d.stations = {}; d.pois = []; d.placed = []; d.deaths = []; d.oreY = {}; visited.clear(); api.save(); return true
     },
     save() { try { d.visited = [...visited]; fs.writeFileSync(FILE, JSON.stringify(d)) } catch (e) { log('memory save fail', e.message) } },
   }

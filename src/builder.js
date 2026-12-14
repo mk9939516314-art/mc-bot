@@ -205,6 +205,7 @@ async function build(bot, kind, opts = {}, say = () => {}) {
     if (bp.door && S.hasItem(bot, 'torch')) await S.placeAt(bot, new Vec3(x0 + 1, y0, z0 + 1), 'torch')
   } catch (e) { if (e.cancelled) throw e }
   bot.__lastBuild = { kind, x0, y0, z0, w: bp.w, d: bp.d }
+  if (placed > 20 && bot.__mem && opts.setHome !== false && bp.w >= 5 && bp.d >= 5) bot.__mem.setHome(new Vec3(x0 + Math.floor(bp.w / 2), y0, z0 + Math.floor(bp.d / 2)))
   if (!placed) { say(`${kind} nahi ban paaya, yahan block rakh nahi pa raha.`); return false }
   say(`${kind} ban gaya! (${placed} blocks placed${failed ? `, ${failed} fail` : ''})`)
   return placed > 0

@@ -184,7 +184,7 @@ function makeChat(bot, brain, cfg, log) {
         if (hist.length > 14) hist.splice(0, hist.length - 14)
         if (bot.__mem) { bot.__mem.data.requests.push({ u: username, t: text.slice(0, 80), a: 'llm', at: Date.now() }); if (bot.__mem.data.requests.length > 40) bot.__mem.data.requests.shift() }
         if (r.plan.length) brain.enqueue('ai: ' + text.slice(0, 24), async () => {
-          for (const act of r.plan) { S.checkCancel(bot); const ok = await agent.execute(bot, brain.api, act, say); if (!ok && act.action !== 'say') { say(`${act.action} nahi ho paaya.`); bot.__mem && bot.__mem.lesson(`owner request fail: ${act.action}`); break } }
+          for (const act of r.plan) { S.checkCancel(bot); const ok = await agent.execute(bot, brain.api, act, say, { owner: true }); if (!ok && act.action !== 'say') { say(`${act.action} nahi ho paaya.`); bot.__mem && bot.__mem.lesson(`owner request fail: ${act.action}`); break } }
         }, true)
         return
       }

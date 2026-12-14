@@ -22,6 +22,10 @@ function create(bot, st, say, mem, api, cfg) {
   const tier = kind => { const t = bot.inventory.items().filter(i => i.name.endsWith('_' + kind)).map(i => TIERS.findIndex(x => i.name.startsWith(x))); return t.length ? Math.max(...t) : -1 }
   const F = id => (cd[id] && cd[id].fails) || 0
   const owner = (cfg.owners && cfg.owners[0]) || ''
+  const ROAM = parseInt(process.env.MC_ROAM || '350', 10)       // anchor (ghar/spawn) se zyada door nahi bhatakna
+  if (!mem.data.anchor) { const sp = bot.spawnPoint || bot.entity.position; mem.data.anchor = { x: Math.floor(sp.x), z: Math.floor(sp.z) } }
+  const anchorV = () => { const h = mem.data.home; const a = h || mem.data.anchor; return { x: a.x, z: a.z } }
+  const distAnchor = () => { const a = anchorV(), me = bot.entity.position; return Math.hypot(me.x - a.x, me.z - a.z) }
   const T = (k, d) => { const v = mem.data.tune && mem.data.tune[k]; return Number.isFinite(v) ? v : d }
   const hasBedItem = () => has(/_bed$/)
   const bedPlaced = () => !!mem.data.stations.bed
@@ -121,15 +125,33 @@ function create(bot, st, say, mem, api, cfg) {
     await X.sortInventory(bot).catch(() => {}); await sleep(15000); return true
   }
   async function heal() { await S.eat(bot).catch(() => {}); await sleep(8000); return true }
+  async function returnToAnchor() {
+    const a = anchorV(); let hops = 0
+    say('Bahut door aa gaya, wapas base ki taraf ja raha hoon.')
+    while (distAnchor() > ROAM * 0.4 && hops++ < 10) {
+      const me = bot.entity.position, dx = a.x - me.x, dz = a.z - me.z, d = Math.hypot(dx, dz), step = Math.min(d, 110)
+      await S.goto(bot, new goals.GoalXZ(Math.floor(me.x + dx / d * step), Math.floor(me.z + dz / d * step)), 90000)
+      S.checkCancel(bot)
+    }
+    return true
+  }
+  async function makeCamp() {
+    if (!X.atSurface(bot)) await X.escapeToSurface(bot).catch(() => {})
+    mem.setHome(bot.entity.position)
+    say('Yahan apna camp bana raha hoon (table, furnace, chest).')
+    return stations()
+  }
   async function exploreLearn() {
     const me = bot.entity.position, dist = T('exploreBase', 55) + 15 * Math.min(F('explore'), 6)
     let best = null, bs = 1e9
     for (let k = 0; k < 6; k++) {
       const a = (k / 6) * Math.PI * 2 + Math.random() * 0.4
       const tx = me.x + Math.cos(a) * dist, tz = me.z + Math.sin(a) * dist
-      let seen = 0; for (let dx = -3; dx <= 3; dx++) for (let dz = -3; dz <= 3; dz++) if (mem.isVisited(Math.floor(tx / 16) + dx, Math.floor(tz / 16) + dz)) seen++
+      const an = anchorV(); const dA = Math.hypot(tx - an.x, tz - an.z); if (dA > ROAM) continue
+      let seen = dA > ROAM * 0.7 ? 40 : 0; for (let dx = -3; dx <= 3; dx++) for (let dz = -3; dz <= 3; dz++) if (mem.isVisited(Math.floor(tx / 16) + dx, Math.floor(tz / 16) + dz)) seen++
       if (seen < bs) { bs = seen; best = [tx, tz] }
     }
+    if (!best) return returnToAnchor()
     await S.goto(bot, new goals.GoalXZ(Math.floor(best[0]), Math.floor(best[1])), 70000)
     return true
   }
@@ -153,7 +175,9 @@ function create(bot, st, say, mem, api, cfg) {
     add('kit_wood', 'wooden tools', (pick < 0 && woodUnits() >= 3) ? 92 : (sword < 0 && woodUnits() >= 2 ? 55 : 0), woodKit)
     add('stone_kit', 'stone tools', pick >= 0 && pick < 2 ? 70 : 0, stoneKit, { outdoor: true, hint: () => 'patthar nahi mil raha' })
     add('toolset', 'tools poore karna', pick >= 2 && (tier('axe') < 2 || tier('shovel') < 2 || sword < 2) ? 46 : 0, async () => { await S.mineUntil(bot, ['stone', 'cobblestone'], () => c('cobblestone'), 10, { maxMs: 90000 }); return (await X.ensureToolset(bot)).length > 0 }, { outdoor: true })
-    // ghar sirf owner ke bolne par banta hai (chat se build), khud se nahi
+    // ghar sirf owner ke bolne par banta hai (chat se build). Khud sirf chhota 'camp' (table/furnace/chest) banata hai.
+    add('return_anchor', 'base ke paas wapas', distAnchor() > ROAM ? 78 : 0, returnToAnchor, { outdoor: true })
+    add('camp', 'camp banana', !h && pick >= 2 ? 45 : 0, makeCamp, { outdoor: true })
     add('stations', 'ghar me table/furnace/chest', h && stationsMissing() && pick >= 0 ? 37 : 0, stations)
     add('torches', 'torches', pick >= 0 && c('torch') < T('torchTarget', 6) ? 35 : 0, torches, { outdoor: true, hint: () => 'coal nahi mil raha' })
     add('blocks', 'building blocks (cobblestone)', pick >= 0 && c('cobblestone') < T('blocksTarget', 24) ? 24 : 0, async () => S.mineUntil(bot, ['stone', 'cobblestone'], () => c('cobblestone'), 48, { maxMs: 100000 }), { outdoor: true })

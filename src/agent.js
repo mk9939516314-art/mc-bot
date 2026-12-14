@@ -95,7 +95,7 @@ skills=${Object.entries(d.skills).map(([k, v]) => `${k}(ok${v.ok}/fail${v.fail})
 unknownMsgs=${d.unknown.slice(-4).map(u => u.t).join(' | ')}`
   const out = await llm.json(REFLECT_SYSTEM, ctx, { tier: 'smart', maxTokens: 450 })
   if (!out) return false
-  for (const s of (out.insights || []).slice(0, 4)) { d.insights.push(String(s).slice(0, 160)); }
+  for (const s of (out.insights || []).slice(0, 4)) { const t = String(s).slice(0, 160); if (!d.insights.some(x => x.slice(0, 40).toLowerCase() === t.slice(0, 40).toLowerCase())) d.insights.push(t) }
   if (d.insights.length > 24) d.insights.splice(0, d.insights.length - 24)
   for (const [k, v] of Object.entries(out.tune || {})) { const r = TUNE_RANGE[k]; const n = Number(v === true ? 1 : v === false ? 0 : v); if (r && Number.isFinite(n) && n >= r[0] && n <= r[1]) d.tune[k] = n }
   mem.lesson('reflect: ' + (out.insights || []).join(' / ').slice(0, 160)); mem.save()
@@ -103,7 +103,7 @@ unknownMsgs=${d.unknown.slice(-4).map(u => u.t).join(' | ')}`
   return true
 }
 
-async function execute(bot, brain, act, say) {
+async function execute(bot, brain, act, say, opts = {}) {
   const a = act.args || {}, n = Math.max(1, Math.min(64, parseInt(a.n, 10) || 8))
   switch (act.action) {
     case 'autopilot': await brain.mindStep(); return true
@@ -113,7 +113,12 @@ async function execute(bot, brain, act, say) {
       const nm = String(a.item); if (!bot.registry.blocksByName[nm]) return false
       const t = S.count(bot, nm) + n; await S.mineUntil(bot, [nm], () => S.count(bot, nm), t, { maxMs: 240000 }); return S.count(bot, nm) >= t
     }
-    case 'mine_ore': return X.mineOre(bot, String(a.ore), n, say)
+    case 'mine_ore': {
+      const ore = String(a.ore || '').toLowerCase()
+      if (/^(stone|cobblestone|rock)$/.test(ore)) return execute(bot, brain, { action: 'collect', args: { item: 'cobblestone', n } }, say, opts)
+      if (/^(wood|log|logs)$/.test(ore)) return execute(bot, brain, { action: 'collect', args: { item: 'logs', n } }, say, opts)
+      return X.mineOre(bot, ore, n, say)
+    }
     case 'craft': return S.craft(bot, String(a.item), n)
     case 'smelt': return S.smelt(bot, String(a.item), n)
     case 'build': return B.buildAny(bot, { kind: a.kind, name: a.name, url: a.url, who: brain.owner && bot.players[brain.owner] }, say)
@@ -122,7 +127,12 @@ async function execute(bot, brain, act, say) {
     case 'sort_inventory': return X.sortInventory(bot)
     case 'stash': return X.stash(bot, say)
     case 'escape_surface': return X.escapeToSurface(bot)
-    case 'goto': if ([a.x, a.y, a.z].some(v => typeof v !== 'number')) return false; return S.goto(bot, new S.goals.GoalNear(a.x, a.y, a.z, 1), 120000)
+    case 'goto': {
+      const x = Number(a.x), y = Number(a.y), z = Number(a.z)
+      if (![x, y, z].every(Number.isFinite)) return false
+      if (!opts.owner && Math.hypot(x - bot.entity.position.x, z - bot.entity.position.z) > 250) { log('AI goto bahut door, mana kiya', x, z); return false }
+      return S.goto(bot, new S.goals.GoalNear(x, y, z, 1), 120000)
+    }
     case 'explore': return S.explore(bot, 40)
     case 'sleep': return brain.trySleep(true)
     case 'wait': await new Promise(r => setTimeout(r, Math.min(30, a.seconds || 5) * 1000)); return true
@@ -130,7 +140,9 @@ async function execute(bot, brain, act, say) {
     case 'new_skill': { const r = await SB.createSkill(bot, String(a.goal || a.name || ''), say); if (r) say(`Skill "${r.name}" seekh liya!`); return !!r }
     case 'run_skill': return SB.useSkill(bot, String(a.name), a.args, say)
     case 'stop': brain.cancelAll(); return true
-    default: return brain.extra ? brain.extra(act) : false
+    default:
+      if (bot.__mem && bot.__mem.data.skills[act.action]) return SB.useSkill(bot, act.action, a, say)   // LLM kabhi skill ka naam seedha action bana deta hai
+      return brain.extra ? brain.extra(act) : false
   }
 }
 module.exports = { decide, execute, lookup, handleRequest, reflect, snapshot }

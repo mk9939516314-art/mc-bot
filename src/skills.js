@@ -38,6 +38,8 @@ function setupMovements(bot) {
     const b = bot.registry.blocksByName[n]; if (b) m.blocksToAvoid.add(b.id)
   }
   for (const n of ['chest', 'barrel', 'crafting_table', 'furnace', 'bed', 'white_bed', 'red_bed', 'spawner']) { const b = bot.registry.blocksByName[n]; if (b) m.blocksCantBreak.add(b.id) }
+  bot.pathfinder.thinkTimeout = 12000   // pahaad/jungle me 'Took too long to decide path' kam ho
+  bot.pathfinder.tickTimeout = 30
   bot.pathfinder.setMovements(m)
   bot.__movements = m
 }
@@ -125,14 +127,14 @@ async function mineUntil(bot, blockNames, itemCounter, target, { maxMs = 240000,
       const d = b.position.distanceTo(bot.entity.position)
       const ex = AIR6.some(v => { const n = bot.blockAt(b.position.offset(v[0], v[1], v[2])); return n && n.boundingBox === 'empty' && !/water|lava/.test(n.name) })
       const up = bot.blockAt(b.position.offset(0, 1, 0))
-      return d + (ex ? 0 : 6) + (up && /water|lava/.test(up.name) ? 60 : 0)
+      return d + Math.abs(b.position.y - bot.entity.position.y) * 2.5 + (ex ? 0 : 6) + (up && /water|lava/.test(up.name) ? 60 : 0)
     }
     const blocks = pos.map(p => bot.blockAt(p)).filter(Boolean).sort((a, b) => cost(a) - cost(b))
     if (bot.inventory.emptySlotCount() < 1) await makeRoom(bot, 2)
     const before = itemCounter()
     const dist0 = blocks[0].position.distanceTo(bot.entity.position)
     try {
-      await withTimeout(bot.collectBlock.collect(blocks[0], { ignoreNoPath: true, count: 1 }), Math.min(120000, 25000 + dist0 * 1200), 'collect timeout')
+      await withTimeout(bot.collectBlock.collect(blocks[0], { ignoreNoPath: true, count: 1 }), Math.min(70000, 20000 + dist0 * 800), 'collect timeout')
     } catch (e) {
       if (e.cancelled) throw e
       log('mine: collect fail', blocks[0].name, 'at', blocks[0].position.toString(), e.message)
@@ -140,6 +142,7 @@ async function mineUntil(bot, blockNames, itemCounter, target, { maxMs = 240000,
       fails++
       if (fails > 12) return false
       await sleep(300)
+      if (fails % 3 === 0) { log('mine: yaha baar baar fail, jagah badal raha hoon'); await explore(bot, 25).catch(() => {}) }
     }
     if (itemCounter() <= before) { // collect chupchap laut aaya: bina ruke dobara ghoomne se memory bhar ke crash hota tha
       skip.add(blocks[0].position.toString()); await sleep(250)
