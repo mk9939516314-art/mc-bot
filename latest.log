@@ -1,10 +1,3 @@
-[2026-12-14T13:53:06.018Z] mine: koi stone nahi mila, explore (fails 0)
-[2026-12-14T13:53:06.921Z] scan slow village 777ms
-[2026-12-14T13:53:07.928Z] mine: koi stone nahi mila, explore (fails 1)
-[2026-12-14T13:53:09.159Z] mine: koi stone nahi mila, explore (fails 2)
-[2026-12-14T13:53:10.416Z] mine: koi stone nahi mila, explore (fails 3)
-[2026-12-14T13:53:11.297Z] scan slow portal 754ms
-[2026-12-14T13:53:12.428Z] mine: koi stone nahi mila, explore (fails 4)
 [2026-12-14T13:53:13.667Z] mine: koi stone nahi mila, explore (fails 5)
 [2026-12-14T13:53:14.893Z] mine: koi stone nahi mila, explore (fails 6)
 [2026-12-14T13:53:15.725Z] scan slow sand 706ms
@@ -298,3 +291,10 @@
 [2026-12-14T14:06:54.882Z] scan slow sand 710ms
 [2026-12-14T14:06:58.919Z] scan slow coal 747ms
 [2026-12-14T14:07:02.902Z] scan slow copper 729ms
+[2026-12-14T14:07:06.919Z] scan slow iron 747ms
+[2026-12-14T14:07:10.933Z] scan slow lapis 761ms
+[2026-12-14T14:07:14.900Z] scan slow gold 729ms
+[2026-12-14T14:07:18.918Z] scan slow redstone 746ms
+[2026-12-14T14:07:22.899Z] scan slow diamond 726ms
+[2026-12-14T14:07:26.912Z] scan slow emerald 738ms
+[2026-12-14T14:07:30.883Z] scan slow debris 708ms
