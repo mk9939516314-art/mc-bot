@@ -247,3 +247,9 @@
 [2026-12-14T13:03:00.120Z] scan slow sand 730ms
 [2026-12-14T13:03:04.137Z] scan slow coal 747ms
 [2026-12-14T13:03:08.110Z] scan slow copper 720ms
+[2026-12-14T13:03:12.119Z] scan slow iron 728ms
+[2026-12-14T13:03:16.123Z] scan slow lapis 731ms
+[2026-12-14T13:03:20.129Z] scan slow gold 737ms
+[2026-12-14T13:03:24.140Z] scan slow redstone 748ms
+[2026-12-14T13:03:28.135Z] scan slow diamond 742ms
+[2026-12-14T13:03:32.187Z] scan slow emerald 783ms
