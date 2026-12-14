@@ -1,10 +1,3 @@
-[2026-12-14T13:18:57.453Z] scan slow portal 798ms
-[2026-12-14T13:19:01.405Z] scan slow sand 749ms
-[2026-12-14T13:19:05.441Z] scan slow coal 784ms
-[2026-12-14T13:19:09.438Z] scan slow copper 780ms
-[2026-12-14T13:19:13.392Z] scan slow iron 735ms
-[2026-12-14T13:19:17.429Z] scan slow lapis 770ms
-[2026-12-14T13:19:21.451Z] scan slow gold 792ms
 [2026-12-14T13:19:25.470Z] scan slow redstone 811ms
 [2026-12-14T13:19:29.440Z] scan slow diamond 780ms
 [2026-12-14T13:19:33.468Z] scan slow emerald 807ms
@@ -298,3 +291,10 @@
 [2026-12-14T13:33:10.217Z] scan slow diamond 822ms
 [2026-12-14T13:33:14.169Z] scan slow emerald 773ms
 [2026-12-14T13:33:18.158Z] scan slow debris 761ms
+[2026-12-14T13:33:22.181Z] scan slow lava 785ms
+[2026-12-14T13:33:26.161Z] scan slow water 765ms
+[2026-12-14T13:33:30.135Z] scan slow trees 738ms
+[2026-12-14T13:33:34.158Z] scan slow spawner 760ms
+[2026-12-14T13:33:38.131Z] scan slow chest 733ms
+[2026-12-14T13:33:42.215Z] scan slow village 817ms
+[2026-12-14T13:33:44.780Z] STATUS hp=20 food=20 pos=(2, 51, 6) doing="lakdi jama" inv=0 home=no explored=4 anchor=7m
