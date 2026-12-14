@@ -1,10 +1,3 @@
-[2026-12-14T14:04:41.079Z] scan slow coal 734ms
-[2026-12-14T14:04:45.142Z] scan slow copper 797ms
-[2026-12-14T14:04:46.402Z] STATUS hp=20 food=20 pos=(-5, 51, 2) doing="aaram" inv=0 home=no explored=4 anchor=5m
-[2026-12-14T14:04:49.107Z] scan slow iron 762ms
-[2026-12-14T14:04:53.071Z] scan slow lapis 726ms
-[2026-12-14T14:04:57.063Z] scan slow gold 717ms
-[2026-12-14T14:04:59.077Z] AI PLAN ["craft","craft","craft","mine_ore"] - Gather wood, craft tools, then mine iron
 [2026-12-14T14:04:59.077Z] AI craft {"item":"planks","n":32}
 [2026-12-14T14:05:01.136Z] scan slow redstone 789ms
 [2026-12-14T14:05:05.106Z] scan slow diamond 758ms
@@ -298,3 +291,10 @@
 [2026-12-14T14:18:53.582Z] scan slow debris 778ms
 [2026-12-14T14:18:57.524Z] scan slow lava 719ms
 [2026-12-14T14:19:01.535Z] scan slow water 730ms
+[2026-12-14T14:19:05.552Z] scan slow trees 747ms
+[2026-12-14T14:19:08.717Z] STUCK AI:escape_surface at (6, 51, -3) in: air below: gray_concrete
+[2026-12-14T14:19:09.531Z] scan slow spawner 726ms
+[2026-12-14T14:19:13.594Z] scan slow chest 788ms
+[2026-12-14T14:19:17.576Z] scan slow village 769ms
+[2026-12-14T14:19:21.548Z] scan slow portal 741ms
+[2026-12-14T14:19:25.597Z] scan slow sand 790ms
