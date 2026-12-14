@@ -205,3 +205,12 @@
 [2026-12-14T13:00:47.996Z] scan slow coal 817ms
 [2026-12-14T13:00:51.955Z] scan slow copper 776ms
 [2026-12-14T13:00:55.988Z] scan slow iron 788ms
+[2026-12-14T13:00:59.977Z] scan slow lapis 777ms
+[2026-12-14T13:01:04.018Z] scan slow gold 817ms
+[2026-12-14T13:01:05.381Z] REFLECT insights= ["Gather at least 16 logs before crafting stone tools to avoid kit cooldown failures.","Iron ore veins are most common between y=56‑64; focus mining in that range.","Repeated kit failures indicate cooldowns are being hit; schedule tasks to allow at least 45‑180 s between identical kit attempts.","AI failed to collect logs and explore; prioritize a dedicated log‑gathering loop before other objectives."] tune= {"torchTarget":40,"exploreBase":80,"nightMining":1}
+[2026-12-14T13:01:05.718Z] AI PLAN ["wait"] - cooldown
+[2026-12-14T13:01:05.718Z] AI wait {"seconds":45}
+[2026-12-14T13:01:08.015Z] scan slow redstone 814ms
+[2026-12-14T13:01:11.968Z] scan slow diamond 767ms
+[2026-12-14T13:01:15.966Z] scan slow emerald 765ms
+[2026-12-14T13:01:19.949Z] scan slow debris 748ms
