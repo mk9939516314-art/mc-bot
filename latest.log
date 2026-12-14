@@ -1,11 +1,3 @@
-[2026-12-14T13:22:07.794Z] STUCK khana jama at (4, 51, 4) in: air below: gray_concrete
-[2026-12-14T13:22:09.653Z] scan slow spawner 831ms
-[2026-12-14T13:22:09.655Z] escape: pit/cave se bahar
-[2026-12-14T13:22:09.656Z] ESCAPE: surface ki taraf
-[2026-12-14T13:22:13.602Z] scan slow chest 781ms
-[2026-12-14T13:22:17.630Z] scan slow village 809ms
-[2026-12-14T13:22:21.585Z] scan slow portal 764ms
-[2026-12-14T13:22:25.587Z] scan slow sand 766ms
 [2026-12-14T13:22:29.583Z] scan slow coal 761ms
 [2026-12-14T13:22:33.577Z] scan slow copper 754ms
 [2026-12-14T13:22:37.587Z] scan slow iron 763ms
@@ -298,3 +290,11 @@
 [2026-12-14T13:36:14.167Z] scan slow copper 727ms
 [2026-12-14T13:36:18.165Z] scan slow iron 725ms
 [2026-12-14T13:36:22.172Z] scan slow lapis 731ms
+[2026-12-14T13:36:26.179Z] scan slow gold 737ms
+[2026-12-14T13:36:30.179Z] scan slow redstone 737ms
+[2026-12-14T13:36:34.167Z] scan slow diamond 724ms
+[2026-12-14T13:36:38.159Z] scan slow emerald 716ms
+[2026-12-14T13:36:42.156Z] scan slow debris 713ms
+[2026-12-14T13:36:44.780Z] STATUS hp=20 food=20 pos=(5, 52, 5) doing="lakdi jama" inv=0 home=no explored=4 anchor=8m
+[2026-12-14T13:36:46.205Z] scan slow lava 731ms
+[2026-12-14T13:36:50.193Z] scan slow water 718ms
