@@ -1,9 +1,3 @@
-[2026-12-14T13:42:54.177Z] scan slow portal 718ms
-[2026-12-14T13:42:58.247Z] scan slow sand 788ms
-[2026-12-14T13:43:02.208Z] scan slow coal 749ms
-[2026-12-14T13:43:06.211Z] scan slow copper 751ms
-[2026-12-14T13:43:10.238Z] scan slow iron 778ms
-[2026-12-14T13:43:14.205Z] scan slow lapis 745ms
 [2026-12-14T13:43:18.165Z] scan slow gold 705ms
 [2026-12-14T13:43:22.154Z] scan slow redstone 694ms
 [2026-12-14T13:43:26.152Z] scan slow diamond 692ms
@@ -298,3 +292,9 @@
 [2026-12-14T13:55:52.238Z] scan slow gold 790ms
 [2026-12-14T13:55:56.225Z] scan slow redstone 776ms
 [2026-12-14T13:56:00.257Z] scan slow diamond 807ms
+[2026-12-14T13:56:04.231Z] scan slow emerald 780ms
+[2026-12-14T13:56:08.258Z] scan slow debris 807ms
+[2026-12-14T13:56:12.243Z] scan slow lava 791ms
+[2026-12-14T13:56:16.249Z] scan slow water 797ms
+[2026-12-14T13:56:20.243Z] scan slow trees 790ms
+[2026-12-14T13:56:24.250Z] scan slow spawner 797ms
