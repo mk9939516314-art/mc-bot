@@ -1,10 +1,3 @@
-[2026-12-14T13:41:34.245Z] scan slow spawner 812ms
-[2026-12-14T13:41:38.199Z] scan slow chest 766ms
-[2026-12-14T13:41:42.185Z] scan slow village 751ms
-[2026-12-14T13:41:45.384Z] STATUS hp=20 food=20 pos=(1, 52, 6) doing="AI: mine_ore" inv=0 home=no explored=4 anchor=7m
-[2026-12-14T13:41:46.167Z] scan slow portal 733ms
-[2026-12-14T13:41:50.191Z] scan slow sand 757ms
-[2026-12-14T13:41:54.174Z] scan slow coal 740ms
 [2026-12-14T13:41:58.168Z] scan slow copper 733ms
 [2026-12-14T13:42:02.178Z] scan slow iron 743ms
 [2026-12-14T13:42:06.211Z] scan slow lapis 775ms
@@ -298,3 +291,10 @@
 [2026-12-14T13:54:32.172Z] scan slow copper 737ms
 [2026-12-14T13:54:36.169Z] scan slow iron 733ms
 [2026-12-14T13:54:40.205Z] scan slow lapis 769ms
+[2026-12-14T13:54:44.217Z] scan slow gold 781ms
+[2026-12-14T13:54:46.363Z] STATUS hp=20 food=20 pos=(-4, 51, -5) doing="AI: collect" inv=0 home=no explored=4 anchor=6m
+[2026-12-14T13:54:48.221Z] scan slow redstone 784ms
+[2026-12-14T13:54:52.230Z] scan slow diamond 793ms
+[2026-12-14T13:54:56.206Z] scan slow emerald 767ms
+[2026-12-14T13:55:00.179Z] scan slow debris 740ms
+[2026-12-14T13:55:04.246Z] scan slow lava 807ms
