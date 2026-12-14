@@ -1,14 +1,3 @@
-[2026-12-14T13:50:14.670Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
-[2026-12-14T13:50:14.671Z] MIND fail wood fails 6 cooldown 900s
-[2026-12-14T13:50:17.644Z] scan slow diamond 763ms
-[2026-12-14T13:50:21.596Z] scan slow emerald 715ms
-[2026-12-14T13:50:25.688Z] scan slow debris 807ms
-[2026-12-14T13:50:29.614Z] scan slow lava 732ms
-[2026-12-14T13:50:33.636Z] scan slow water 753ms
-[2026-12-14T13:50:34.486Z] AI PLAN ["collect"] - need cobblestone to craft stone pickaxe
-[2026-12-14T13:50:34.486Z] AI collect {"item":"cobblestone","n":32}
-[2026-12-14T13:50:35.234Z] mine: koi stone nahi mila, explore (fails 0)
-[2026-12-14T13:50:36.467Z] mine: koi stone nahi mila, explore (fails 1)
 [2026-12-14T13:50:37.623Z] scan slow trees 740ms
 [2026-12-14T13:50:38.467Z] mine: koi stone nahi mila, explore (fails 2)
 [2026-12-14T13:50:39.759Z] mine: koi stone nahi mila, explore (fails 3)
@@ -298,3 +287,14 @@
 [2026-12-14T14:04:20.216Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
 [2026-12-14T14:04:21.102Z] scan slow spawner 757ms
 [2026-12-14T14:04:22.204Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
+[2026-12-14T14:04:23.528Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
+[2026-12-14T14:04:23.629Z] MIND -> sort (14) hp 20 food 20 inv 0
+[2026-12-14T14:04:23.629Z] inventory sorted
+[2026-12-14T14:04:25.101Z] scan slow chest 756ms
+[2026-12-14T14:04:29.061Z] scan slow village 715ms
+[2026-12-14T14:04:33.087Z] scan slow portal 743ms
+[2026-12-14T14:04:37.101Z] scan slow sand 756ms
+[2026-12-14T14:04:41.079Z] scan slow coal 734ms
+[2026-12-14T14:04:45.142Z] scan slow copper 797ms
+[2026-12-14T14:04:46.402Z] STATUS hp=20 food=20 pos=(-5, 51, 2) doing="aaram" inv=0 home=no explored=4 anchor=5m
+[2026-12-14T14:04:49.107Z] scan slow iron 762ms
