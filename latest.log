@@ -214,3 +214,12 @@
 [2026-12-14T13:01:11.968Z] scan slow diamond 767ms
 [2026-12-14T13:01:15.966Z] scan slow emerald 765ms
 [2026-12-14T13:01:19.949Z] scan slow debris 748ms
+[2026-12-14T13:01:23.964Z] scan slow lava 762ms
+[2026-12-14T13:01:27.953Z] scan slow water 752ms
+[2026-12-14T13:01:31.953Z] scan slow trees 751ms
+[2026-12-14T13:01:35.965Z] scan slow spawner 764ms
+[2026-12-14T13:01:36.162Z] MIND -> food (74) hp 20 food 20 inv 0
+[2026-12-14T13:01:40.013Z] scan slow chest 794ms
+[2026-12-14T13:01:42.719Z] STATUS hp=20 food=20 pos=(5, 52, 4) doing="khana jama" inv=0 home=no explored=3 anchor=7m
+[2026-12-14T13:01:44.033Z] scan slow village 805ms
+[2026-12-14T13:01:48.042Z] scan slow portal 787ms
