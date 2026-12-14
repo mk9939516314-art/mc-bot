@@ -1,11 +1,3 @@
-[2026-12-14T13:33:34.158Z] scan slow spawner 760ms
-[2026-12-14T13:33:38.131Z] scan slow chest 733ms
-[2026-12-14T13:33:42.215Z] scan slow village 817ms
-[2026-12-14T13:33:44.780Z] STATUS hp=20 food=20 pos=(2, 51, 6) doing="lakdi jama" inv=0 home=no explored=4 anchor=7m
-[2026-12-14T13:33:46.136Z] scan slow portal 738ms
-[2026-12-14T13:33:50.175Z] scan slow sand 776ms
-[2026-12-14T13:33:54.153Z] scan slow coal 755ms
-[2026-12-14T13:33:58.172Z] scan slow copper 774ms
 [2026-12-14T13:34:02.155Z] scan slow iron 757ms
 [2026-12-14T13:34:06.124Z] scan slow lapis 726ms
 [2026-12-14T13:34:10.128Z] scan slow gold 729ms
@@ -298,3 +290,11 @@
 [2026-12-14T13:47:26.822Z] AI collect_nearby_logs {}
 [2026-12-14T13:47:26.844Z] SAY Collected 0 logs
 [2026-12-14T13:47:28.045Z] scan slow portal 810ms
+[2026-12-14T13:47:32.038Z] scan slow sand 779ms
+[2026-12-14T13:47:36.015Z] scan slow coal 725ms
+[2026-12-14T13:47:40.064Z] scan slow copper 775ms
+[2026-12-14T13:47:44.082Z] scan slow iron 791ms
+[2026-12-14T13:47:45.410Z] STATUS hp=20 food=20 pos=(-5, 53, -5) doing="aaram" inv=0 home=no explored=4 anchor=7m
+[2026-12-14T13:47:48.006Z] scan slow lapis 715ms
+[2026-12-14T13:47:52.064Z] scan slow gold 773ms
+[2026-12-14T13:47:56.073Z] scan slow redstone 781ms
