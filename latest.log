@@ -1,11 +1,3 @@
-[2026-12-14T13:56:52.236Z] scan slow iron 777ms
-[2026-12-14T13:56:56.306Z] scan slow lapis 847ms
-[2026-12-14T13:57:00.277Z] scan slow gold 818ms
-[2026-12-14T13:57:04.330Z] scan slow redstone 871ms
-[2026-12-14T13:57:08.332Z] scan slow diamond 869ms
-[2026-12-14T13:57:12.308Z] scan slow emerald 845ms
-[2026-12-14T13:57:16.240Z] scan slow debris 777ms
-[2026-12-14T13:57:20.233Z] scan slow lava 769ms
 [2026-12-14T13:57:24.265Z] scan slow water 798ms
 [2026-12-14T13:57:28.315Z] scan slow trees 848ms
 [2026-12-14T13:57:32.264Z] scan slow spawner 797ms
@@ -298,3 +290,11 @@
 [2026-12-14T14:11:27.657Z] inventory sorted
 [2026-12-14T14:11:27.757Z] MIND -> explore (5) hp 20 food 20 inv 0
 [2026-12-14T14:11:28.419Z] MIND fail explore fails 7 cooldown 900s
+[2026-12-14T14:11:31.661Z] scan slow coal 731ms
+[2026-12-14T14:11:35.689Z] scan slow copper 756ms
+[2026-12-14T14:11:39.640Z] scan slow iron 707ms
+[2026-12-14T14:11:43.651Z] scan slow lapis 717ms
+[2026-12-14T14:11:47.678Z] scan slow gold 745ms
+[2026-12-14T14:11:47.775Z] STATUS hp=20 food=20 pos=(5, 53, 5) doing="aaram" inv=0 home=no explored=4 anchor=8m
+[2026-12-14T14:11:51.697Z] scan slow redstone 763ms
+[2026-12-14T14:11:55.678Z] scan slow diamond 744ms
