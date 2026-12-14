@@ -104,3 +104,29 @@
 [2026-12-14T12:56:29.001Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
 [2026-12-14T12:56:29.911Z] scan slow gold 784ms
 [2026-12-14T12:56:31.133Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
+[2026-12-14T12:56:32.645Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
+[2026-12-14T12:56:33.890Z] scan slow redstone 755ms
+[2026-12-14T12:56:34.755Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
+[2026-12-14T12:56:36.116Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
+[2026-12-14T12:56:36.217Z] MIND -> wood (88) hp 20 food 20 inv 0
+[2026-12-14T12:56:36.938Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
+[2026-12-14T12:56:37.964Z] scan slow diamond 770ms
+[2026-12-14T12:56:38.957Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
+[2026-12-14T12:56:40.293Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
+[2026-12-14T12:56:41.684Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
+[2026-12-14T12:56:42.559Z] scan slow emerald 745ms
+[2026-12-14T12:56:42.686Z] STATUS hp=20 food=20 pos=(-5, 52, -4) doing="lakdi jama" inv=0 home=no explored=2 anchor=5m
+[2026-12-14T12:56:43.716Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
+[2026-12-14T12:56:45.617Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
+[2026-12-14T12:56:46.766Z] scan slow debris 864ms
+[2026-12-14T12:56:47.736Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
+[2026-12-14T12:56:49.125Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
+[2026-12-14T12:56:49.226Z] MIND -> wood (88) hp 20 food 20 inv 0
+[2026-12-14T12:56:49.968Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
+[2026-12-14T12:56:50.840Z] scan slow lava 744ms
+[2026-12-14T12:56:52.095Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
+[2026-12-14T12:56:53.466Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
+[2026-12-14T12:56:54.850Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
+[2026-12-14T12:56:55.563Z] scan slow water 712ms
+[2026-12-14T12:56:56.939Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
+[2026-12-14T12:56:58.315Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
