@@ -1,19 +1,3 @@
-[2026-12-14T13:50:50.002Z] scan slow village 731ms
-[2026-12-14T13:50:54.047Z] scan slow portal 776ms
-[2026-12-14T13:50:58.040Z] scan slow sand 768ms
-[2026-12-14T13:51:01.973Z] scan slow coal 701ms
-[2026-12-14T13:51:06.025Z] scan slow copper 753ms
-[2026-12-14T13:51:10.002Z] scan slow iron 730ms
-[2026-12-14T13:51:13.992Z] scan slow lapis 719ms
-[2026-12-14T13:51:17.986Z] scan slow gold 712ms
-[2026-12-14T13:51:22.010Z] scan slow redstone 734ms
-[2026-12-14T13:51:23.164Z] REFLECT insights= ["Gather at least 16 logs before crafting stone tools to avoid kit cooldown failures.","Keep a food reserve of at least 16 units to prevent food cooldowns during early runs.","Iron ore is most abundant between y=56‑64; target those layers for efficient mining.","Batch log collection (e.g., 32 logs at once) to reduce repeated collect attempts and cooldowns."] tune= {"torchTarget":40,"exploreBase":80,"nightMining":1,"foodTarget":12}
-[2026-12-14T13:51:23.690Z] AI PLAN ["autopilot"] - Gather stone to craft a pickaxe
-[2026-12-14T13:51:23.690Z] AI autopilot {}
-[2026-12-14T13:51:25.993Z] scan slow diamond 717ms
-[2026-12-14T13:51:30.011Z] scan slow emerald 735ms
-[2026-12-14T13:51:34.020Z] scan slow debris 743ms
-[2026-12-14T13:51:34.117Z] MIND -> food (74) hp 20 food 20 inv 0
 [2026-12-14T13:51:38.022Z] scan slow lava 722ms
 [2026-12-14T13:51:42.088Z] scan slow water 789ms
 [2026-12-14T13:51:46.077Z] scan slow trees 771ms
@@ -298,3 +282,19 @@
 [2026-12-14T14:05:13.103Z] scan slow debris 755ms
 [2026-12-14T14:05:15.439Z] MIND -> wood (88) hp 20 food 20 inv 0
 [2026-12-14T14:05:16.863Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
+[2026-12-14T14:05:17.739Z] scan slow lava 749ms
+[2026-12-14T14:05:18.787Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
+[2026-12-14T14:05:20.111Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
+[2026-12-14T14:05:21.373Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
+[2026-12-14T14:05:22.248Z] scan slow water 748ms
+[2026-12-14T14:05:23.377Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
+[2026-12-14T14:05:24.647Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
+[2026-12-14T14:05:25.936Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
+[2026-12-14T14:05:26.813Z] scan slow trees 750ms
+[2026-12-14T14:05:27.932Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
+[2026-12-14T14:05:27.932Z] MIND fail wood fails 7 cooldown 900s
+[2026-12-14T14:05:27.933Z] SAY RedshotOG, mujhe "lakdi jama" me dikkat aa rahi hai (ped nahi mil rahe). Madad kar sakte ho? (jaise: "mujhe lakdi do" ya "ped dikhao")
+[2026-12-14T14:05:30.838Z] scan slow spawner 775ms
+[2026-12-14T14:05:34.810Z] scan slow chest 746ms
+[2026-12-14T14:05:38.895Z] scan slow village 830ms
+[2026-12-14T14:05:42.802Z] scan slow portal 737ms
