@@ -150,3 +150,10 @@
 [2026-12-14T12:57:43.711Z] scan slow redstone 769ms
 [2026-12-14T12:57:47.698Z] scan slow diamond 756ms
 [2026-12-14T12:57:51.774Z] scan slow emerald 804ms
+[2026-12-14T12:57:55.768Z] scan slow debris 780ms
+[2026-12-14T12:57:58.980Z] STUCK khana jama at (5, 51, 4) in: air below: gray_concrete
+[2026-12-14T12:57:59.755Z] scan slow lava 767ms
+[2026-12-14T12:58:03.786Z] scan slow water 782ms
+[2026-12-14T12:58:07.796Z] scan slow trees 792ms
+[2026-12-14T12:58:11.802Z] scan slow spawner 776ms
+[2026-12-14T12:58:15.801Z] scan slow chest 762ms
