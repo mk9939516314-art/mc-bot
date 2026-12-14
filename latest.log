@@ -157,3 +157,14 @@
 [2026-12-14T12:58:07.796Z] scan slow trees 792ms
 [2026-12-14T12:58:11.802Z] scan slow spawner 776ms
 [2026-12-14T12:58:15.801Z] scan slow chest 762ms
+[2026-12-14T12:58:19.801Z] scan slow village 757ms
+[2026-12-14T12:58:23.800Z] scan slow portal 755ms
+[2026-12-14T12:58:27.877Z] scan slow sand 831ms
+[2026-12-14T12:58:29.926Z] STUCK khana jama at (5, 52, 4) in: air below: air
+[2026-12-14T12:58:31.804Z] scan slow coal 758ms
+[2026-12-14T12:58:31.906Z] escape: pit/cave se bahar
+[2026-12-14T12:58:31.906Z] ESCAPE: surface ki taraf
+[2026-12-14T12:58:35.834Z] scan slow copper 787ms
+[2026-12-14T12:58:39.855Z] scan slow iron 807ms
+[2026-12-14T12:58:42.698Z] STATUS hp=20 food=20 pos=(4, 51, 1) doing="khana jama" inv=0 home=no explored=3 anchor=5m
+[2026-12-14T12:58:43.857Z] scan slow lapis 808ms
