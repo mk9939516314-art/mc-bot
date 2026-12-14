@@ -1,20 +1,3 @@
-[2026-12-14T13:15:30.893Z] scan slow portal 760ms
-[2026-12-14T13:15:31.686Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
-[2026-12-14T13:15:31.787Z] MIND -> food (74) hp 20 food 20 inv 0
-[2026-12-14T13:15:34.952Z] scan slow sand 819ms
-[2026-12-14T13:15:38.946Z] scan slow coal 812ms
-[2026-12-14T13:15:42.956Z] scan slow copper 815ms
-[2026-12-14T13:15:43.104Z] STATUS hp=20 food=20 pos=(2, 51, 0) doing="khana jama" inv=0 home=no explored=4 anchor=3m
-[2026-12-14T13:15:46.955Z] scan slow iron 814ms
-[2026-12-14T13:15:50.965Z] scan slow lapis 809ms
-[2026-12-14T13:15:54.945Z] scan slow gold 789ms
-[2026-12-14T13:15:58.932Z] scan slow redstone 776ms
-[2026-12-14T13:16:02.951Z] scan slow diamond 773ms
-[2026-12-14T13:16:06.980Z] scan slow emerald 795ms
-[2026-12-14T13:16:10.948Z] scan slow debris 763ms
-[2026-12-14T13:16:14.996Z] scan slow lava 791ms
-[2026-12-14T13:16:19.022Z] scan slow water 798ms
-[2026-12-14T13:16:23.041Z] scan slow trees 815ms
 [2026-12-14T13:16:27.036Z] scan slow spawner 802ms
 [2026-12-14T13:16:31.026Z] scan slow chest 773ms
 [2026-12-14T13:16:35.077Z] scan slow village 796ms
@@ -298,3 +281,20 @@
 [2026-12-14T13:29:39.995Z] scan slow redstone 815ms
 [2026-12-14T13:29:43.957Z] scan slow diamond 768ms
 [2026-12-14T13:29:44.252Z] STATUS hp=20 food=20 pos=(-2, 51, -6) doing="AI: collect" inv=0 home=no explored=4 anchor=6m
+[2026-12-14T13:29:45.285Z] AI PLAN ["collect","collect","craft","hunt_food","sort_inventory"] - Gather logs and stone, craft tools, then secure food.
+[2026-12-14T13:29:45.286Z] AI collect {"item":"logs","n":32}
+[2026-12-14T13:29:46.083Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
+[2026-12-14T13:29:47.983Z] scan slow emerald 795ms
+[2026-12-14T13:29:48.809Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
+[2026-12-14T13:29:50.304Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
+[2026-12-14T13:29:51.636Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
+[2026-12-14T13:29:52.544Z] scan slow debris 781ms
+[2026-12-14T13:29:53.775Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
+[2026-12-14T13:29:55.245Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
+[2026-12-14T13:29:56.601Z] scan slow lava 816ms
+[2026-12-14T13:29:57.429Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
+[2026-12-14T13:29:58.824Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
+[2026-12-14T13:29:58.925Z] MIND -> food (74) hp 20 food 20 inv 0
+[2026-12-14T13:30:00.575Z] scan slow water 790ms
+[2026-12-14T13:30:04.564Z] scan slow trees 776ms
+[2026-12-14T13:30:08.581Z] scan slow spawner 793ms
