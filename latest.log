@@ -1,10 +1,3 @@
-[2026-12-14T13:46:23.956Z] scan slow sand 760ms
-[2026-12-14T13:46:27.935Z] scan slow coal 738ms
-[2026-12-14T13:46:31.967Z] scan slow copper 770ms
-[2026-12-14T13:46:35.958Z] scan slow iron 761ms
-[2026-12-14T13:46:39.952Z] scan slow lapis 721ms
-[2026-12-14T13:46:40.778Z] AI PLAN ["collect_nearby_logs"] - Need logs for tools
-[2026-12-14T13:46:40.778Z] AI collect_nearby_logs {}
 [2026-12-14T13:46:40.799Z] SAY Collected 0 logs
 [2026-12-14T13:46:40.900Z] MIND -> sort (14) hp 20 food 20 inv 0
 [2026-12-14T13:46:40.900Z] inventory sorted
@@ -298,3 +291,10 @@
 [2026-12-14T13:59:24.416Z] scan slow diamond 812ms
 [2026-12-14T13:59:28.421Z] scan slow emerald 792ms
 [2026-12-14T13:59:32.399Z] scan slow debris 771ms
+[2026-12-14T13:59:36.417Z] scan slow lava 789ms
+[2026-12-14T13:59:40.379Z] scan slow water 751ms
+[2026-12-14T13:59:44.404Z] scan slow trees 776ms
+[2026-12-14T13:59:46.384Z] STATUS hp=20 food=20 pos=(-4, 52, 0) doing="AI: collect" inv=0 home=no explored=4 anchor=3m
+[2026-12-14T13:59:48.382Z] scan slow spawner 753ms
+[2026-12-14T13:59:52.410Z] scan slow chest 781ms
+[2026-12-14T13:59:56.405Z] scan slow village 775ms
