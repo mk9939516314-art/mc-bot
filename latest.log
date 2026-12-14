@@ -1,29 +1,3 @@
-[2026-12-14T12:54:41.300Z] scan slow trees 745ms
-[2026-12-14T12:54:41.771Z] STATUS hp=20 food=20 pos=(-5, 51, 4) doing="lakdi jama" inv=0 home=no explored=1 anchor=7m
-[2026-12-14T12:54:45.327Z] scan slow spawner 771ms
-[2026-12-14T12:54:49.300Z] scan slow chest 743ms
-[2026-12-14T12:54:53.295Z] scan slow village 738ms
-[2026-12-14T12:54:57.348Z] scan slow portal 791ms
-[2026-12-14T12:55:01.328Z] scan slow sand 771ms
-[2026-12-14T12:55:05.316Z] scan slow coal 759ms
-[2026-12-14T12:55:09.340Z] scan slow copper 783ms
-[2026-12-14T12:55:13.351Z] scan slow iron 777ms
-[2026-12-14T12:55:17.365Z] scan slow lapis 772ms
-[2026-12-14T12:55:21.381Z] scan slow gold 776ms
-[2026-12-14T12:55:25.384Z] scan slow redstone 780ms
-[2026-12-14T12:55:29.366Z] scan slow diamond 760ms
-[2026-12-14T12:55:33.350Z] scan slow emerald 743ms
-[2026-12-14T12:55:37.376Z] scan slow debris 768ms
-[2026-12-14T12:55:41.353Z] scan slow lava 744ms
-[2026-12-14T12:55:41.771Z] STATUS hp=20 food=20 pos=(-1, 51, -6) doing="lakdi jama" inv=0 home=no explored=1 anchor=6m
-[2026-12-14T12:55:45.356Z] scan slow water 746ms
-[2026-12-14T12:55:49.330Z] scan slow trees 720ms
-[2026-12-14T12:55:53.371Z] scan slow spawner 760ms
-[2026-12-14T12:55:57.429Z] scan slow chest 819ms
-[2026-12-14T12:56:01.363Z] scan slow village 742ms
-[2026-12-14T12:56:05.377Z] scan slow portal 747ms
-[2026-12-14T12:56:09.370Z] scan slow sand 740ms
-[2026-12-14T12:56:13.370Z] scan slow coal 734ms
 [2026-12-14T12:56:17.445Z] scan slow copper 809ms
 [2026-12-14T12:56:20.620Z] AI PLAN ["explore"] - Need surface for wood
 [2026-12-14T12:56:20.620Z] AI explore {}
@@ -298,3 +272,29 @@
 [2026-12-14T13:09:37.270Z] scan slow chest 750ms
 [2026-12-14T13:09:41.281Z] scan slow village 761ms
 [2026-12-14T13:09:42.733Z] STATUS hp=20 food=20 pos=(-5, 52, 5) doing="khana jama" inv=0 home=no explored=3 anchor=7m
+[2026-12-14T13:09:45.296Z] scan slow portal 776ms
+[2026-12-14T13:09:49.295Z] scan slow sand 774ms
+[2026-12-14T13:09:53.294Z] scan slow coal 771ms
+[2026-12-14T13:09:54.782Z] AI PLAN ["run_skill","craft"] - Gather logs, craft axe, collect wood, build shelter
+[2026-12-14T13:09:54.782Z] AI run_skill {"name":"collect_nearby_logs","args":{}}
+[2026-12-14T13:09:54.805Z] SAY Collected 0 logs
+[2026-12-14T13:09:54.906Z] AI craft {"item":"wooden_axe","n":1}
+[2026-12-14T13:09:55.068Z] ensureTable inv: empty
+[2026-12-14T13:09:55.068Z] table craft: planks false crafted false inv: empty
+[2026-12-14T13:09:55.109Z] craft: no table for wooden_axe
+[2026-12-14T13:09:55.210Z] MIND -> wood (88) hp 20 food 20 inv 0
+[2026-12-14T13:09:56.833Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
+[2026-12-14T13:09:56.957Z] STUCK lakdi jama at (-5, 52, 5) in: air below: white_stained_glass
+[2026-12-14T13:09:57.831Z] scan slow copper 872ms
+[2026-12-14T13:09:59.082Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
+[2026-12-14T13:10:01.108Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
+[2026-12-14T13:10:02.029Z] scan slow iron 795ms
+[2026-12-14T13:10:03.291Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
+[2026-12-14T13:10:04.743Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
+[2026-12-14T13:10:06.011Z] scan slow lapis 775ms
+[2026-12-14T13:10:06.870Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
+[2026-12-14T13:10:08.323Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
+[2026-12-14T13:10:09.772Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
+[2026-12-14T13:10:10.557Z] scan slow gold 783ms
+[2026-12-14T13:10:10.560Z] escape: pit/cave se bahar
+[2026-12-14T13:10:10.560Z] ESCAPE: surface ki taraf
