@@ -1,17 +1,3 @@
-[2026-12-14T12:58:59.890Z] scan slow emerald 797ms
-[2026-12-14T12:59:03.864Z] scan slow debris 771ms
-[2026-12-14T12:59:07.881Z] scan slow lava 788ms
-[2026-12-14T12:59:11.874Z] scan slow water 780ms
-[2026-12-14T12:59:15.844Z] scan slow trees 750ms
-[2026-12-14T12:59:19.840Z] scan slow spawner 745ms
-[2026-12-14T12:59:23.856Z] scan slow chest 760ms
-[2026-12-14T12:59:27.900Z] scan slow village 804ms
-[2026-12-14T12:59:31.844Z] scan slow portal 748ms
-[2026-12-14T12:59:35.871Z] scan slow sand 775ms
-[2026-12-14T12:59:39.893Z] scan slow coal 797ms
-[2026-12-14T12:59:42.697Z] STATUS hp=20 food=20 pos=(5, 51, 4) doing="khana jama" inv=0 home=no explored=3 anchor=7m
-[2026-12-14T12:59:43.910Z] scan slow copper 796ms
-[2026-12-14T12:59:47.875Z] scan slow iron 761ms
 [2026-12-14T12:59:51.849Z] scan slow lapis 734ms
 [2026-12-14T12:59:55.886Z] scan slow gold 770ms
 [2026-12-14T12:59:55.888Z] HAZARD suffocation hp=20 oxygen=undefined
@@ -298,3 +284,17 @@
 [2026-12-14T13:14:00.080Z] scan slow water 778ms
 [2026-12-14T13:14:04.073Z] scan slow trees 771ms
 [2026-12-14T13:14:08.154Z] scan slow spawner 824ms
+[2026-12-14T13:14:12.149Z] scan slow chest 811ms
+[2026-12-14T13:14:16.148Z] scan slow village 811ms
+[2026-12-14T13:14:20.217Z] scan slow portal 879ms
+[2026-12-14T13:14:24.135Z] scan slow sand 796ms
+[2026-12-14T13:14:28.128Z] scan slow coal 789ms
+[2026-12-14T13:14:32.153Z] scan slow copper 811ms
+[2026-12-14T13:14:32.338Z] MIND fail food fails 1 cooldown 45s
+[2026-12-14T13:14:32.763Z] AI PLAN ["run_skill"] - Gather wood, equip axe, then construct a basic shelter
+[2026-12-14T13:14:32.763Z] AI run_skill {"name":"collect_nearby_logs","args":{}}
+[2026-12-14T13:14:32.785Z] SAY Collected 0 logs
+[2026-12-14T13:14:32.886Z] MIND -> wood (88) hp 20 food 20 inv 0
+[2026-12-14T13:14:34.418Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
+[2026-12-14T13:14:35.825Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
+[2026-12-14T13:14:36.712Z] scan slow iron 762ms
