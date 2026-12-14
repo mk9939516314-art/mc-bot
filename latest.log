@@ -1,17 +1,3 @@
-[2026-12-14T13:37:49.466Z] AI PLAN ["collect_nearby_logs"] - Gather logs efficiently before crafting tools
-[2026-12-14T13:37:49.466Z] AI collect_nearby_logs {}
-[2026-12-14T13:37:50.241Z] scan slow debris 761ms
-[2026-12-14T13:37:50.244Z] SAY Collected 0 logs
-[2026-12-14T13:37:50.345Z] MIND -> wood (88) hp 20 food 20 inv 0
-[2026-12-14T13:37:51.821Z] mine: koi pale_oak_log nahi mila, explore (fails 0)
-[2026-12-14T13:37:53.076Z] mine: koi pale_oak_log nahi mila, explore (fails 1)
-[2026-12-14T13:37:54.213Z] scan slow lava 711ms
-[2026-12-14T13:37:54.996Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
-[2026-12-14T13:37:56.240Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
-[2026-12-14T13:37:57.491Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
-[2026-12-14T13:37:58.322Z] scan slow water 705ms
-[2026-12-14T13:37:59.493Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
-[2026-12-14T13:38:00.685Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
 [2026-12-14T13:38:01.943Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
 [2026-12-14T13:38:01.943Z] MIND fail wood fails 5 cooldown 720s
 [2026-12-14T13:38:01.943Z] SAY RedshotOG, mujhe "lakdi jama" me dikkat aa rahi hai (ped nahi mil rahe). Madad kar sakte ho? (jaise: "mujhe lakdi do" ya "ped dikhao")
@@ -298,3 +284,17 @@
 [2026-12-14T13:50:34.486Z] AI collect {"item":"cobblestone","n":32}
 [2026-12-14T13:50:35.234Z] mine: koi stone nahi mila, explore (fails 0)
 [2026-12-14T13:50:36.467Z] mine: koi stone nahi mila, explore (fails 1)
+[2026-12-14T13:50:37.623Z] scan slow trees 740ms
+[2026-12-14T13:50:38.467Z] mine: koi stone nahi mila, explore (fails 2)
+[2026-12-14T13:50:39.759Z] mine: koi stone nahi mila, explore (fails 3)
+[2026-12-14T13:50:40.948Z] mine: koi stone nahi mila, explore (fails 4)
+[2026-12-14T13:50:41.797Z] scan slow spawner 722ms
+[2026-12-14T13:50:42.809Z] mine: koi stone nahi mila, explore (fails 5)
+[2026-12-14T13:50:44.005Z] mine: koi stone nahi mila, explore (fails 6)
+[2026-12-14T13:50:45.245Z] mine: koi stone nahi mila, explore (fails 7)
+[2026-12-14T13:50:45.954Z] scan slow chest 706ms
+[2026-12-14T13:50:45.959Z] STATUS hp=20 food=20 pos=(1, 51, -1) doing="aaram" inv=0 home=no explored=4 anchor=2m
+[2026-12-14T13:50:50.002Z] scan slow village 731ms
+[2026-12-14T13:50:54.047Z] scan slow portal 776ms
+[2026-12-14T13:50:58.040Z] scan slow sand 768ms
+[2026-12-14T13:51:01.973Z] scan slow coal 701ms
