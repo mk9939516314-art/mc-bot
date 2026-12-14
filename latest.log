@@ -1,18 +1,3 @@
-[2026-12-14T13:36:54.219Z] scan slow trees 742ms
-[2026-12-14T13:36:58.213Z] scan slow spawner 737ms
-[2026-12-14T13:37:02.260Z] scan slow chest 783ms
-[2026-12-14T13:37:06.185Z] scan slow village 707ms
-[2026-12-14T13:37:10.245Z] scan slow portal 767ms
-[2026-12-14T13:37:14.211Z] scan slow sand 732ms
-[2026-12-14T13:37:18.219Z] scan slow coal 740ms
-[2026-12-14T13:37:22.183Z] scan slow copper 703ms
-[2026-12-14T13:37:26.198Z] scan slow iron 719ms
-[2026-12-14T13:37:30.231Z] scan slow lapis 752ms
-[2026-12-14T13:37:34.210Z] scan slow gold 731ms
-[2026-12-14T13:37:38.281Z] scan slow redstone 802ms
-[2026-12-14T13:37:42.215Z] scan slow diamond 736ms
-[2026-12-14T13:37:44.782Z] STATUS hp=20 food=20 pos=(5, 52, 5) doing="lakdi jama" inv=0 home=no explored=4 anchor=8m
-[2026-12-14T13:37:46.228Z] scan slow emerald 748ms
 [2026-12-14T13:37:49.466Z] AI PLAN ["collect_nearby_logs"] - Gather logs efficiently before crafting tools
 [2026-12-14T13:37:49.466Z] AI collect_nearby_logs {}
 [2026-12-14T13:37:50.241Z] scan slow debris 761ms
@@ -298,3 +283,18 @@
 [2026-12-14T13:50:07.077Z] mine: koi pale_oak_log nahi mila, explore (fails 2)
 [2026-12-14T13:50:08.383Z] mine: koi pale_oak_log nahi mila, explore (fails 3)
 [2026-12-14T13:50:09.234Z] scan slow gold 727ms
+[2026-12-14T13:50:10.274Z] mine: koi pale_oak_log nahi mila, explore (fails 4)
+[2026-12-14T13:50:11.504Z] mine: koi pale_oak_log nahi mila, explore (fails 5)
+[2026-12-14T13:50:12.726Z] mine: koi pale_oak_log nahi mila, explore (fails 6)
+[2026-12-14T13:50:13.586Z] scan slow redstone 705ms
+[2026-12-14T13:50:14.670Z] mine: koi pale_oak_log nahi mila, explore (fails 7)
+[2026-12-14T13:50:14.671Z] MIND fail wood fails 6 cooldown 900s
+[2026-12-14T13:50:17.644Z] scan slow diamond 763ms
+[2026-12-14T13:50:21.596Z] scan slow emerald 715ms
+[2026-12-14T13:50:25.688Z] scan slow debris 807ms
+[2026-12-14T13:50:29.614Z] scan slow lava 732ms
+[2026-12-14T13:50:33.636Z] scan slow water 753ms
+[2026-12-14T13:50:34.486Z] AI PLAN ["collect"] - need cobblestone to craft stone pickaxe
+[2026-12-14T13:50:34.486Z] AI collect {"item":"cobblestone","n":32}
+[2026-12-14T13:50:35.234Z] mine: koi stone nahi mila, explore (fails 0)
+[2026-12-14T13:50:36.467Z] mine: koi stone nahi mila, explore (fails 1)
